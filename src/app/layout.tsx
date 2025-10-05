@@ -8,7 +8,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 
 import Footer from "@/components/footer";
-import { Navbar02 } from "@/components/ui/shadcn-io/navbar-02";
+import { Navbar02 } from "@/components/navbar";
 
 
 
