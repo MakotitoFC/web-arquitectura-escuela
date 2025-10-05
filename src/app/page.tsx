@@ -47,47 +47,56 @@ export default function Home() {
   return (
     <main className="w-full">
       <section className="relative w-full min-h-[80vh] overflow-hidden">
-        {SLIDES.map((slide, index: number) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${index === currentSlide ? 'opacity-100' : 'opacity-0'
-              }`}
-            aria-hidden={index !== currentSlide}
-          >
-            <Image
-              src={slide.src}
-              alt={slide.title}
-              fill
-              className="object-cover"
-              priority={index === 0}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
-            <div className="absolute bottom-10 left-10 max-w-xl text-white">
-              <h2 className="text-3xl font-bold drop-shadow-lg">{slide.title}</h2>
-              {slide.description && (
-                <p className="mt-3 text-base leading-relaxed drop-shadow">
-                  {slide.description}
-                </p>
-              )}
+        {SLIDES.map((slide, index: number) => {
+          const isActive = index === currentSlide;
+
+          return (
+            <div
+              key={index}
+              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${isActive ? 'opacity-100' : 'opacity-0'
+                }`}
+              aria-hidden={isActive ? "false" : "true"}
+            >
+              <Image
+                src={slide.src}
+                alt={slide.title}
+                fill
+                className="object-cover"
+                priority={index === 0}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
+              <div className="absolute bottom-10 left-10 max-w-xl text-white">
+                <h2 className="text-3xl font-bold drop-shadow-lg">{slide.title}</h2>
+                {slide.description && (
+                  <p className="mt-3 text-base leading-relaxed drop-shadow">
+                    {slide.description}
+                  </p>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
 
         <div className="absolute right-6 top-1/2 flex -translate-y-1/2 flex-col gap-3">
-          {SLIDES.map((slide, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => handleSelectSlide(index)}
-              className={`h-3 w-3 rounded-full border border-white/80 transition-colors duration-300 ${index === currentSlide ? 'bg-white' : 'bg-white/30'
-                }`}
-              aria-label={`Mostrar diapositiva ${index + 1}`}
-              aria-pressed={index === currentSlide}
-            />
-          ))}
+          {SLIDES.map((_, index) => {
+            const isActive = index === currentSlide;
+
+            return (
+              <button
+                key={index}
+                type="button"
+                onClick={() => handleSelectSlide(index)}
+                className={`h-3 w-3 rounded-full border border-white/80 transition-colors duration-300 ${isActive ? 'bg-white' : 'bg-white/30'
+                  }`}
+                aria-label={`Mostrar diapositiva ${index + 1}`}
+                aria-current={isActive ? 'true' : undefined}
+              />
+            );
+          })}
         </div>
       </section>
       <div className="min-h-screen"></div>
     </main>
   );
 }
+
