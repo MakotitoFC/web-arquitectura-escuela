@@ -43,15 +43,17 @@ export const HORARIOS = [
 ];
 
 export default function PageHorarios() {
+  // Filtrar solo visibles
   const semestresVisibles = SEMESTRES.filter((s) => s.visible);
-  const defaultSemestreId = semestresVisibles[0]?.id ?? null;
 
-  const [semestreId, setSemestreId] = useState<number | null>(defaultSemestreId);
+  // SEMESTRE MÁS RECIENTE (mayor id o mayor nombre)
+  const semestreMasReciente =
+    semestresVisibles.sort((a, b) => b.nombre.localeCompare(a.nombre))[0];
+
+  const [semestreId] = useState<number>(semestreMasReciente.id);
 
   const ciclosDisponibles = HORARIOS.filter((h) => h.semestreId === semestreId);
-  const defaultCicloId = ciclosDisponibles[0]?.id ?? null;
-
-  const [cicloId, setCicloId] = useState<number | null>(defaultCicloId);
+  const [cicloId, setCicloId] = useState<number>(ciclosDisponibles[0]?.id ?? null);
 
   const horarioActual = HORARIOS.find((h) => h.id === cicloId) || null;
 
@@ -66,36 +68,16 @@ export default function PageHorarios() {
           </h1>
 
           <div>
-            <p className="text-lg font-semibold">Semestres disponibles</p>
+            <p className="text-lg font-semibold">
+              Semestre Académico Actual: {semestreMasReciente.nombre}
+            </p>
             <p className="text-sm text-black/60">
-              Horario de los cursos de los diferentes ciclos académicos de la escuela
+              Selecciona el ciclo para visualizar el horario correspondiente.
             </p>
           </div>
         </header>
 
-        {/* SELECT SEMESTRE */}
-        <div className="space-y-1">
-          <label className="font-semibold text-sm">Seleccionar Semestre</label>
-          <select
-            className="border border-black/30 rounded-lg px-3 py-2 w-full bg-white shadow-sm"
-            value={semestreId ?? ""}
-            onChange={(e) => {
-              const newSemestreId = Number(e.target.value);
-              setSemestreId(newSemestreId);
-
-              const ciclos = HORARIOS.filter((h) => h.semestreId === newSemestreId);
-              setCicloId(ciclos[0]?.id ?? null);
-            }}
-          >
-            {semestresVisibles.map((sem) => (
-              <option key={sem.id} value={sem.id}>
-                {sem.nombre}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* SELECT CICLO */}
+        {/* SELECT CICLO — se mantiene igual */}
         <div className="space-y-1">
           <label className="font-semibold text-sm">Seleccionar Ciclo</label>
           <select
