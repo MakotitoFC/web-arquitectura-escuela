@@ -5,13 +5,13 @@ import { useState } from "react";
 // -----------------------------
 // Datos simulando BD
 // -----------------------------
-export const SEMESTRES = [
+const SEMESTRES = [
   { id: 1, nombre: "2025-1", visible: true },
   { id: 2, nombre: "2024-2", visible: true },
   { id: 3, nombre: "2024-1", visible: false },
 ];
 
-export const HORARIOS = [
+const HORARIOS = [
   {
     id: 1,
     semestreId: 1,

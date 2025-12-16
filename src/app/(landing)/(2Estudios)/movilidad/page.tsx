@@ -4,11 +4,10 @@ import Image from "next/image";
 import { useState, useEffect } from "react";
 
 /* 🔗 Link actualizable al último Drive de la Oficina de Relaciones Exteriores */
-export const LINK_DRIVE_OREX =
-  "https://drive.google.com/YOUR_LAST_DRIVE_LINK";
+const LINK_DRIVE_OREX = "https://drive.google.com/YOUR_LAST_DRIVE_LINK";
 
 /* 🎤 Testimonios — simulando BD */
-export const TESTIMONIOS = [
+const TESTIMONIOS = [
   {
     id: 1,
     nombre: "María López",
