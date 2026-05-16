@@ -35,7 +35,6 @@ import {
 
 import { cn } from "@/lib/utils";
 
-// Simple logo component for the navbar
 
 const Logo = (props: React.SVGAttributes<SVGElement>) => {
     return (
@@ -70,7 +69,6 @@ const Logo = (props: React.SVGAttributes<SVGElement>) => {
     );
 };
 
-// Hamburger icon component
 
 const HamburgerIcon = ({
     className,
@@ -106,7 +104,6 @@ const HamburgerIcon = ({
     </svg>
 );
 
-// Types
 
 export interface Navbar02NavItem {
     href?: string;
@@ -132,7 +129,6 @@ export interface Navbar02Props extends React.HTMLAttributes<HTMLElement> {
     navigationLinks?: Navbar02NavItem[];
 }
 
-// Default navigation links
 
 const defaultNavigationLinks: Navbar02NavItem[] = [
     { href: "/", label: "Inicio" },
@@ -176,16 +172,6 @@ const defaultNavigationLinks: Navbar02NavItem[] = [
 
                 description: "Servicios y recursos para la comunidad estudiantil.",
             },
-
-            // {
-
-            //   href: '/infraestructura',
-
-            //   label: 'Infraestructura',
-
-            //   description: 'Instalaciones y equipamiento de nuestra institucion.',
-
-            // },
         ],
     },
 
@@ -274,37 +260,8 @@ const defaultNavigationLinks: Navbar02NavItem[] = [
     },
 
     {
+        href: "/noticias",
         label: "Noticias",
-
-        submenu: true,
-
-        type: "description",
-
-        items: [
-            {
-                href: "/anuncios-oficiales",
-
-                label: "Anuncios oficiales",
-
-                description: "Comunicados y avisos institucionales.",
-            },
-
-            {
-                href: "/eventos",
-
-                label: "Eventos",
-
-                description: "Actividades y eventos proximos.",
-            },
-
-            {
-                href: "/premios",
-
-                label: "Premios",
-
-                description: "Reconocimientos y logros destacados.",
-            },
-        ],
     },
 ];
 
@@ -346,7 +303,6 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
             };
         }, []);
 
-        // Combine refs
 
         const combinedRef = React.useCallback(
             (node: HTMLElement | null) => {
@@ -388,7 +344,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                 <SheetHeader className="p-6 border-b border-black/10">
                                     <SheetTitle className="text-left font-black uppercase tracking-tighter">Menú</SheetTitle>
                                 </SheetHeader>
-                                
+
                                 <div className="px-2 py-4">
                                     <Accordion type="single" collapsible className="w-full">
                                         {navigationLinks.map((link, index) => (
@@ -643,7 +599,6 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
 
 Navbar02.displayName = "Navbar02";
 
-// ListItem component for navigation menu items
 
 const ListItem = React.forwardRef<
     React.ElementRef<"a">,

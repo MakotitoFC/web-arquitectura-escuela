@@ -1,4 +1,4 @@
-﻿import type { ReactNode } from "react";
+import type { ReactNode } from "react";
 
 interface FooterLink {
     href: string;
@@ -14,24 +14,25 @@ const sections: FooterSection[] = [
     {
         title: "Institucional",
         links: [
-            { href: "/(landing)/(1institucional)/facultad", label: "Facultad" },
-            { href: "/(landing)/(1institucional)/docentes", label: "Docentes" },
-            { href: "/(landing)/(1institucional)/infraestructura", label: "Infraestructura" },
+            { href: "/facultad", label: "Facultad" },
+            { href: "/docentes", label: "Docentes" },
+            { href: "/escuela", label: "Escuela" },
         ],
     },
     {
-        title: "Estudios",
+        title: "Académico",
         links: [
-            { href: "/(landing)/(2Estudios)/pregrado", label: "Pregrado" },
-            { href: "/(landing)/(2Estudios)/horarios", label: "Horarios" },
-            { href: "/(landing)/(2Estudios)/cronograma", label: "Cronograma" },
+            { href: "/pregrado", label: "Pregrado" },
+            { href: "/horarios", label: "Horarios" },
+            { href: "/cronograma", label: "Cronograma" },
         ],
     },
     {
-        title: "Contacto",
+        title: "Explorar",
         links: [
-            { href: "mailto:tdsgunt@unitru.edu.pe", label: "tdsgunt@unitru.edu.pe" },
-            { href: "tel:+5144209020", label: "(044) 209020" },
+            { href: "/noticias", label: "Noticias" },
+            { href: "/trabajos-academicos", label: "Galería" },
+            { href: "/investigaciones", label: "Investigación" },
         ],
     },
 ];
