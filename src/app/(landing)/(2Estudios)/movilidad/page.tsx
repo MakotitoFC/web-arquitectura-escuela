@@ -15,7 +15,7 @@ const TESTIMONIOS = [
     pais: "México",
     comentario:
       "Una experiencia increíble que me permitió crecer personal y académicamente.",
-    foto: "/impacto (1).jpg",
+    foto: "/Impacto (1).jpg",
   },
   {
     id: 2,
@@ -24,7 +24,7 @@ const TESTIMONIOS = [
     pais: "Chile",
     comentario:
       "Aprendí nuevas metodologías y viví una etapa inolvidable en mi formación.",
-    foto: "/impacto (2).jpg",
+    foto: "/Impacto (2).jpg",
   },
   {
     id: 3,
@@ -33,7 +33,7 @@ const TESTIMONIOS = [
     pais: "Brasil",
     comentario:
       "El intercambio me abrió puertas y fortaleció mi visión profesional.",
-    foto: "/impacto (3).jpg",
+    foto: "/Impacto (3).jpg",
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ const TESTIMONIOS = [
     pais: "Brasil",
     comentario:
       "El intercambio me abrió puertas y fortaleció mi visión profesional.",
-    foto: "/impacto (4).jpg",
+    foto: "/Impacto (4).jpg",
   },
   {
     id: 5,
@@ -51,7 +51,7 @@ const TESTIMONIOS = [
     pais: "Brasil",
     comentario:
       "El intercambio me abrió puertas y fortaleció mi visión profesional.",
-    foto: "/impacto (5).jpg",
+    foto: "/Impacto (5).jpg",
   },
 ];
 
