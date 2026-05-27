@@ -1,37 +1,47 @@
 ﻿"use client";
 
 import Image from "next/image";
+import Link from "next/link";
+
+const YOUTUBE_FALLBACK_URL = "https://www.youtube.com/";
 
 const servicios = [
   {
     titulo: "Bienestar y Tutoría",
     descripcion:
       "Acompañamiento personalizado para el desarrollo académico y emocional del estudiantado.",
+    href: "/bienestar-tutoria",
   },
   {
     titulo: "Laboratorios y Talleres",
     descripcion:
       "Acceso a espacios especializados para experimentar, prototipar y fortalecer competencias técnicas.",
+    href: "/escuela/instalaciones",
   },
   {
     titulo: "Movilidad y Convenios",
     descripcion:
       "Programas de intercambio y pasantías con universidades aliadas a nivel nacional e internacional.",
+    href: "/movilidad",
   },
   {
     titulo: "Bolsa de Prácticas",
     descripcion:
       "Oportunidades de inserción laboral en estudios de arquitectura y empresas del sector.",
+    href: "https://www.facebook.com/use.unt",
+    external: true,
   },
   {
     titulo: "Vida Universitaria",
     descripcion:
       "Actividades culturales, deportivas y proyectos colaborativos para fortalecer la comunidad estudiantil.",
+    href: "/galeria",
   },
   {
     titulo: "Recursos Digitales",
     descripcion:
       "Biblioteca virtual, repositorios y herramientas tecnológicas para apoyar el aprendizaje continuo.",
+    href: "/recursos-digitales",
   },
 ] as const;
 
@@ -51,9 +61,12 @@ export default function EstudiantesPage() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {servicios.map((servicio, index) => (
-            <article
+            <Link
               key={`${servicio.titulo}-${index}`}
-              className="group relative flex min-h-[24rem] flex-col overflow-hidden rounded-[1.75rem] border border-black/10 shadow-[0_18px_36px_rgba(15,23,42,0.25)]"
+              href={servicio.href}
+              target={servicio.external ? "_blank" : undefined}
+              rel={servicio.external ? "noopener noreferrer" : undefined}
+              className="group relative flex min-h-[24rem] flex-col overflow-hidden rounded-[1.75rem] border border-black/10 shadow-[0_18px_36px_rgba(15,23,42,0.25)] outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-black/40"
             >
               <Image
                 src="/arqui-banner.jpeg"
@@ -72,7 +85,7 @@ export default function EstudiantesPage() {
                   {servicio.descripcion}
                 </p>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>

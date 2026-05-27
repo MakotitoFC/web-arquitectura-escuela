@@ -226,37 +226,8 @@ const defaultNavigationLinks: Navbar02NavItem[] = [
     },
 
     {
-        label: "Galeria",
-
-        submenu: true,
-
-        type: "description",
-
-        items: [
-            {
-                href: "/trabajos-academicos",
-
-                label: "Trabajos academicos",
-
-                description: "Muestras de trabajos y proyectos estudiantiles.",
-            },
-
-            {
-                href: "/investigaciones",
-
-                label: "Investigaciones",
-
-                description: "Proyectos y publicaciones destacadas.",
-            },
-
-            {
-                href: "/seminarios",
-
-                label: "Seminarios",
-
-                description: "Eventos formativos y charlas academicas.",
-            },
-        ],
+        href: "/galeria",
+        label: "Galería",
     },
 
     {
