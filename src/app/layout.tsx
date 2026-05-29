@@ -1,21 +1,11 @@
 import type { Metadata } from "next";
-// import { Geist, Geist_Mono } from "next/font/google";
-import { Bricolage_Grotesque } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
-// import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 import Image from "next/image";
 import type { ReactNode } from "react";
 
 import Footer from "@/components/footer";
 import { Navbar02 } from "@/components/navbar";
-
-
-
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Arquitectura y Urbanismo UNT",
@@ -32,16 +22,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning >
-      <body
-        // className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-        className={`${bricolage.variable} antialiased`}
-      >
-        {/* Header sticky con navegacion */}
-        <header className="sticky top-0 z-50 w-full bg-white border-b border-accent shadow-sm">
-          <div className="max-w-7xl mx-auto px-4 py-3 md:py-4">
-            <div className="flex items-center justify-between gap-4">
-              {/* Logo Arquitectura */}
-              <div className="flex items-center gap-2 md:gap-4 shrink-0">
+      <body className="antialiased bg-background text-foreground">
+        <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#f5f3ee]">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:py-4">
+            <div className="flex shrink-0 items-center gap-3">
                 <Image
                   src="/arqui-logo.svg"
                   alt="Logo Facultad de Arquitectura y Urbanismo"
@@ -50,15 +34,14 @@ export default function RootLayout({
                   className="h-10 w-auto md:h-12"
                   priority
                 />
-                <div className="text-[10px] md:text-xs font-semibold uppercase leading-tight text-left hidden sm:block">
+                <div className="hidden text-[10px] font-bold uppercase leading-tight tracking-[0.12em] text-[#0d0d0d] sm:block">
                   <span className="block">Facultad de Arquitectura</span>
                   <span className="block">y Urbanismo</span>
                 </div>
               </div>
 
-              {/* Logo UNT */}
-              <div className="flex items-center gap-2 md:gap-4 shrink-0">
-                <div className="text-[10px] md:text-xs font-semibold uppercase leading-tight text-right hidden sm:block">
+              <div className="flex shrink-0 items-center gap-3">
+                <div className="hidden text-right text-[9px] font-bold uppercase leading-tight tracking-[0.1em] text-[#0d0d0d]/70 sm:block">
                   <span className="block">Universidad Nacional</span>
                   <span className="block">de Trujillo</span>
                 </div>
@@ -72,22 +55,15 @@ export default function RootLayout({
                 />
               </div>
             </div>
-          </div>
-          
-          {/* Navbar Container */}
-          <div className="max-w-7xl mx-auto px-4 pb-2 md:pb-0">
+          <div className="mx-auto max-w-7xl px-4 pb-2 md:pb-0">
             <Navbar02 />
           </div>
         </header>
 
-        {/* Contenido de las paginas hijas */}
-        <div className="">
-          {children}
-        </div>
+        <div>{children}</div>
 
         <Footer />
         <Toaster />
-        {/* </ThemeProvider> */}
       </body>
     </html>
   );

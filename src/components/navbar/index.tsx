@@ -1,13 +1,10 @@
 "use client";
 
 import * as React from "react";
-
-import { useEffect, useState, useRef } from "react";
-
+import { useEffect, useRef, useState } from "react";
 import { BookOpenIcon, InfoIcon, LifeBuoyIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-
 import {
     NavigationMenu,
     NavigationMenuContent,
@@ -17,14 +14,12 @@ import {
     NavigationMenuTrigger,
     navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion";
-
 import {
     Sheet,
     SheetContent,
@@ -34,7 +29,6 @@ import {
 } from "@/components/ui/sheet";
 
 import { cn } from "@/lib/utils";
-
 
 const Logo = (props: React.SVGAttributes<SVGElement>) => {
     return (
@@ -55,7 +49,6 @@ const Logo = (props: React.SVGAttributes<SVGElement>) => {
                 transform="rotate(-38.5799 88.1023 144.792)"
                 fill="currentColor"
             />
-
             <rect
                 x="85.3459"
                 y="244.537"
@@ -68,7 +61,6 @@ const Logo = (props: React.SVGAttributes<SVGElement>) => {
         </svg>
     );
 };
-
 
 const HamburgerIcon = ({
     className,
@@ -91,12 +83,10 @@ const HamburgerIcon = ({
             d="M4 12L20 12"
             className="origin-center -translate-y-[7px] transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-x-0 group-aria-expanded:translate-y-0 group-aria-expanded:rotate-[315deg]"
         />
-
         <path
             d="M4 12H20"
             className="origin-center transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.8)] group-aria-expanded:rotate-45"
         />
-
         <path
             d="M4 12H20"
             className="origin-center translate-y-[7px] transition-all duration-300 ease-[cubic-bezier(.5,.85,.25,1.1)] group-aria-expanded:translate-y-0 group-aria-expanded:rotate-[135deg]"
@@ -104,23 +94,15 @@ const HamburgerIcon = ({
     </svg>
 );
 
-
 export interface Navbar02NavItem {
     href?: string;
-
     label: string;
-
     submenu?: boolean;
-
     type?: "description" | "simple" | "icon";
-
     items?: Array<{
         href: string;
-
         label: string;
-
         description?: string;
-
         icon?: string;
     }>;
 }
@@ -129,107 +111,71 @@ export interface Navbar02Props extends React.HTMLAttributes<HTMLElement> {
     navigationLinks?: Navbar02NavItem[];
 }
 
-
 const defaultNavigationLinks: Navbar02NavItem[] = [
     { href: "/", label: "Inicio" },
-
     {
         label: "Institucional",
-
         submenu: true,
-
         type: "description",
-
         items: [
             {
                 href: "/facultad",
-
                 label: "Facultad",
-
                 description: "Historia, valores e identidad de la facultad.",
             },
-
             {
                 href: "/escuela",
-
                 label: "Escuela",
-
                 description: "Detalles de la organizacion academica y administrativa.",
             },
-
             {
                 href: "/docentes",
-
                 label: "Docentes",
-
                 description: "Informacion sobre el cuerpo docente y sus perfiles.",
             },
-
             {
                 href: "/estudiantes",
-
                 label: "Estudiantes",
-
                 description: "Servicios y recursos para la comunidad estudiantil.",
             },
         ],
     },
-
     {
         label: "Estudios",
-
         submenu: true,
-
         type: "description",
-
         items: [
             {
                 href: "/pregrado",
-
                 label: "Pregrado",
-
                 description: "Oferta academica de pregrado y requisitos.",
             },
-
             {
                 href: "/tramites",
-
                 label: "Tramites",
-
                 description: "Guias para realizar tramites y solicitudes.",
             },
-
             {
                 href: "/horarios",
-
                 label: "Horarios",
-
                 description: "Consulta de horarios de clases y actividades.",
             },
-
             {
                 href: "/movilidad",
-
                 label: "Movilidad",
-
                 description: "Programas de intercambio y movilidad estudiantil.",
             },
-
             {
                 href: "/cronograma",
-
                 label: "Cronograma",
-
                 description: "Calendario academico y fechas importantes.",
             },
         ],
     },
-
     {
         href: "/galeria",
         label: "Galería",
     },
-
     {
         href: "/noticias",
         label: "Noticias",
@@ -237,43 +183,26 @@ const defaultNavigationLinks: Navbar02NavItem[] = [
 ];
 
 export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
-    (
-        {
-            className,
-
-            navigationLinks = defaultNavigationLinks,
-
-            ...props
-        },
-
-        ref,
-    ) => {
+    ({ className, navigationLinks = defaultNavigationLinks, ...props }, ref) => {
         const [isMobile, setIsMobile] = useState(false);
-
         const containerRef = useRef<HTMLElement>(null);
 
         useEffect(() => {
             const checkWidth = () => {
                 if (containerRef.current) {
-                    const width = containerRef.current.offsetWidth;
-
-                    setIsMobile(width < 768); // 768px is md breakpoint
+                    setIsMobile(containerRef.current.offsetWidth < 768);
                 }
             };
 
             checkWidth();
-
             const resizeObserver = new ResizeObserver(checkWidth);
 
             if (containerRef.current) {
                 resizeObserver.observe(containerRef.current);
             }
 
-            return () => {
-                resizeObserver.disconnect();
-            };
+            return () => resizeObserver.disconnect();
         }, []);
-
 
         const combinedRef = React.useCallback(
             (node: HTMLElement | null) => {
@@ -291,18 +220,15 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
         return (
             <header
                 ref={combinedRef}
-                className={cn(
-                    "w-full bg-transparent px-0 [&_*]:no-underline",
-                    className,
-                )}
+                className={cn("w-full bg-transparent px-0 [&_*]:no-underline", className)}
                 {...props}
             >
-                <div className="container mx-auto flex h-12 md:h-16 max-w-screen-2xl items-center justify-center">
+                <div className="container mx-auto flex h-12 max-w-screen-2xl items-center justify-center md:h-16">
                     {isMobile ? (
                         <Sheet>
                             <SheetTrigger asChild>
                                 <Button
-                                    className="group h-9 w-9 hover:bg-[#fef4d8] hover:text-black"
+                                    className="group h-9 w-9 font-sans hover:bg-[#fef4d8] hover:text-black"
                                     variant="ghost"
                                     size="icon"
                                     aria-label="Abrir menú"
@@ -311,9 +237,9 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                 </Button>
                             </SheetTrigger>
 
-                            <SheetContent side="right" className="w-[300px] bg-[#fef4d8] border-l-black/10 p-0">
-                                <SheetHeader className="p-6 border-b border-black/10">
-                                    <SheetTitle className="text-left font-black uppercase tracking-tighter">Menú</SheetTitle>
+                            <SheetContent side="right" className="w-[300px] border-l border-black/10 bg-[#f5f3ee] p-0 font-sans text-[#0d0d0d]">
+                                <SheetHeader className="border-b border-black/10 p-6">
+                                    <SheetTitle className="text-left font-sans text-xs font-bold uppercase tracking-[0.16em]">Menú</SheetTitle>
                                 </SheetHeader>
 
                                 <div className="px-2 py-4">
@@ -322,16 +248,16 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                             <AccordionItem key={index} value={`item-${index}`} className="border-none">
                                                 {link.submenu ? (
                                                     <>
-                                                        <AccordionTrigger className="px-4 py-3 text-sm font-bold uppercase tracking-widest hover:bg-black/5 rounded-xl transition-all">
+                                                        <AccordionTrigger className="rounded-xl px-4 py-3 text-sm font-sans font-bold uppercase tracking-widest transition-all hover:bg-black/5">
                                                             {link.label}
                                                         </AccordionTrigger>
                                                         <AccordionContent className="pb-2">
-                                                            <div className="flex flex-col gap-1 ml-4 mt-1 border-l-2 border-black/10 pl-4">
+                                                            <div className="ml-4 mt-1 flex flex-col gap-1 border-l border-black/10 pl-4">
                                                                 {link.items?.map((item, itemIndex) => (
                                                                     <a
                                                                         key={itemIndex}
                                                                         href={item.href}
-                                                                        className="px-4 py-2 text-sm font-medium text-black/70 hover:text-black hover:bg-black/5 rounded-lg transition-colors no-underline"
+                                                                        className="rounded-lg px-4 py-2 text-sm font-sans font-medium text-black/70 no-underline transition-colors hover:bg-black/5 hover:text-black"
                                                                     >
                                                                         {item.label}
                                                                     </a>
@@ -342,7 +268,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                                 ) : (
                                                     <a
                                                         href={link.href}
-                                                        className="flex w-full px-4 py-3 text-sm font-bold uppercase tracking-widest hover:bg-black/5 rounded-xl transition-all no-underline"
+                                                        className="flex w-full rounded-xl px-4 py-3 text-sm font-sans font-bold uppercase tracking-widest no-underline transition-all hover:bg-black/5"
                                                     >
                                                         {link.label}
                                                     </a>
@@ -369,20 +295,17 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                             : undefined;
 
                                     const secondaryItems =
-                                        link.items?.filter(
-                                            (_, itemIndex) => itemIndex !== highlightIndex,
-                                        ) ?? [];
+                                        link.items?.filter((_, itemIndex) => itemIndex !== highlightIndex) ?? [];
 
                                     const panelWidthClass = "w-[720px] max-w-[90vw]";
-                                    const contentAlignmentClasses =
-                                        "md:left-1/2 md:-translate-x-1/2 md:transform";
+                                    const contentAlignmentClasses = "md:left-1/2 md:-translate-x-1/2 md:transform";
                                     const triggerClasses = cn(
                                         navigationMenuTriggerStyle(),
-                                        "cursor-pointer bg-transparent text-foreground hover:bg-[#fef4d8] focus:bg-[#fef4d8] data-[state=open]:bg-[#fef4d8] [&>svg]:hidden",
+                                        "cursor-pointer font-sans bg-transparent text-foreground hover:bg-[#fef4d8] focus:bg-[#fef4d8] data-[state=open]:bg-[#fef4d8] [&>svg]:hidden",
                                     );
                                     const standaloneLinkClasses = cn(
                                         navigationMenuTriggerStyle(),
-                                        "cursor-pointer bg-transparent text-foreground hover:bg-[#fef4d8] focus:bg-[#fef4d8]",
+                                        "cursor-pointer font-sans bg-transparent text-foreground hover:bg-[#fef4d8] focus:bg-[#fef4d8]",
                                     );
 
                                     const secondarySplitIndex =
@@ -411,29 +334,24 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                                     <NavigationMenuContent
                                                         className={cn(
                                                             contentAlignmentClasses,
-                                                            "md:bg-transparent md:p-0 md:shadow-none md:border-none",
+                                                            "md:border-none md:bg-transparent md:p-0 md:shadow-none",
                                                         )}
                                                     >
                                                         {link.type === "description" && highlightItem ? (
-                                                            <div
-                                                                className={cn(
-                                                                    panelWidthClass,
-                                                                    "rounded-2xl border border-border/50 bg-background/95 shadow-lg",
-                                                                )}
-                                                            >
+                                                            <div className={cn(panelWidthClass, "rounded-none border border-black/10 bg-[#f5f3ee] shadow-[0_12px_30px_rgba(0,0,0,0.08)]")}>
                                                                 <div className="grid gap-6 p-6 lg:grid-cols-[260px_1fr]">
                                                                     <NavigationMenuLink asChild>
                                                                         <a
                                                                             href={highlightItem.href ?? "#"}
-                                                                            className="flex h-full select-none flex-col justify-between rounded-xl border border-border/40 bg-[#fef4d8] p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                                                                            className="flex h-full select-none flex-col justify-between rounded-none border border-black/10 bg-white p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d94e5a]/25"
                                                                         >
                                                                             <div>
-                                                                                <Logo className="mb-4 h-8 w-8 text-primary" />
-                                                                                <div className="text-lg font-semibold leading-tight">
+                                                                                <Logo className="mb-4 h-8 w-8 text-[#d94e5a]" />
+                                                                                <div className="font-sans text-2xl font-normal leading-tight text-[#0d0d0d]">
                                                                                     {highlightItem.label}
                                                                                 </div>
                                                                                 {highlightItem.description && (
-                                                                                    <p className="mt-3 text-sm leading-snug text-muted-foreground">
+                                                                                    <p className="mt-3 text-xs leading-snug tracking-[0.08em] text-black/55">
                                                                                         {highlightItem.description}
                                                                                     </p>
                                                                                 )}
@@ -443,14 +361,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
 
                                                                     <div className="flex flex-col gap-6">
                                                                         {secondaryFirstColumn.length > 0 && (
-                                                                            <div
-                                                                                className={cn(
-                                                                                    "grid gap-3",
-                                                                                    secondarySecondColumn.length > 0
-                                                                                        ? "md:grid-cols-2"
-                                                                                        : "md:grid-cols-1",
-                                                                                )}
-                                                                            >
+                                                                            <div className={cn("grid gap-3", secondarySecondColumn.length > 0 ? "md:grid-cols-2" : "md:grid-cols-1")}>
                                                                                 {secondaryFirstColumn.map((item) => (
                                                                                     <ListItem
                                                                                         key={item.href ?? item.label}
@@ -482,13 +393,8 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                                                 </div>
                                                             </div>
                                                         ) : link.type === "simple" ? (
-                                                            <div
-                                                                className={cn(
-                                                                    panelWidthClass,
-                                                                    "flex flex-col gap-5 rounded-2xl border border-border/50 bg-background/95 p-6 shadow-lg",
-                                                                )}
-                                                            >
-                                                                <div className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                                                            <div className={cn(panelWidthClass, "flex flex-col gap-5 rounded-none border border-black/10 bg-[#f5f3ee] p-6 shadow-[0_12px_30px_rgba(0,0,0,0.08)]")}>
+                                                                <div className="font-sans text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                                                                     {link.label}
                                                                 </div>
                                                                 <div className="grid gap-4 md:grid-cols-2">
@@ -505,12 +411,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                                                 </div>
                                                             </div>
                                                         ) : link.type === "icon" ? (
-                                                            <div
-                                                                className={cn(
-                                                                    panelWidthClass,
-                                                                    "rounded-2xl border border-border/50 bg-background/95 p-6 shadow-lg",
-                                                                )}
-                                                            >
+                                                            <div className={cn(panelWidthClass, "rounded-none border border-black/10 bg-[#f5f3ee] p-6 shadow-[0_12px_30px_rgba(0,0,0,0.08)]")}>
                                                                 <div className="grid gap-4 md:grid-cols-2">
                                                                     {link.items?.map((item) => (
                                                                         <ListItem
@@ -526,12 +427,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                                                 </div>
                                                             </div>
                                                         ) : (
-                                                            <div
-                                                                className={cn(
-                                                                    panelWidthClass,
-                                                                    "rounded-2xl border border-border/50 bg-background/95 p-6 shadow-lg",
-                                                                )}
-                                                            >
+                                                            <div className={cn(panelWidthClass, "rounded-none border border-black/10 bg-[#f5f3ee] p-6 shadow-[0_12px_30px_rgba(0,0,0,0.08)]")}>
                                                                 <div className="grid gap-4 md:grid-cols-2">
                                                                     {link.items?.map((item) => (
                                                                         <ListItem
@@ -549,10 +445,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                                     </NavigationMenuContent>
                                                 </>
                                             ) : (
-                                                <NavigationMenuLink
-                                                    href={link.href}
-                                                    className={standaloneLinkClasses}
-                                                >
+                                                <NavigationMenuLink href={link.href} className={standaloneLinkClasses}>
                                                     {link.label}
                                                 </NavigationMenuLink>
                                             )}
@@ -570,18 +463,13 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
 
 Navbar02.displayName = "Navbar02";
 
-
 const ListItem = React.forwardRef<
     React.ElementRef<"a">,
     React.ComponentPropsWithoutRef<"a"> & {
         title: string;
-
         href?: string;
-
         icon?: string;
-
         type?: "description" | "simple" | "icon";
-
         children?: React.ReactNode;
     }
 >(({ className, title, children, icon, type, ...props }, ref) => {
@@ -591,20 +479,17 @@ const ListItem = React.forwardRef<
         switch (iconName) {
             case "BookOpenIcon":
                 return <BookOpenIcon className="h-6 w-6" />;
-
             case "LifeBuoyIcon":
                 return <LifeBuoyIcon className="h-6 w-6" />;
-
             case "InfoIcon":
                 return <InfoIcon className="h-6 w-6" />;
-
             default:
                 return null;
         }
     };
 
     const baseClasses =
-        "group block h-full select-none rounded-xl border border-transparent bg-background/95 p-4 leading-none transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/30 hover:bg-[#fef4d8] focus:bg-[#fef4d8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 cursor-pointer";
+        "group block h-full select-none rounded-xl border border-transparent bg-background/95 p-4 leading-none transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-primary/30 hover:bg-[#fef4d8] focus:bg-[#fef4d8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/25 cursor-pointer font-sans";
 
     const variantClasses =
         type === "simple"
@@ -615,24 +500,16 @@ const ListItem = React.forwardRef<
 
     return (
         <NavigationMenuLink asChild>
-            <a
-                ref={ref}
-                className={cn(baseClasses, variantClasses, className)}
-                {...props}
-            >
+            <a ref={ref} className={cn(baseClasses, variantClasses, className)} {...props}>
                 {type === "icon" && icon ? (
                     <div className="flex items-center gap-4">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#fef4d8] text-primary">
                             {renderIconComponent(icon)}
                         </div>
-
                         <div className="space-y-2">
-                            <div className="text-base font-semibold leading-tight">
-                                {title}
-                            </div>
-
+                            <div className="font-sans text-base font-semibold leading-tight">{title}</div>
                             {children && (
-                                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                                <p className="line-clamp-2 font-sans text-xs leading-snug text-black/55">
                                     {children}
                                 </p>
                             )}
@@ -640,10 +517,9 @@ const ListItem = React.forwardRef<
                     </div>
                 ) : (
                     <div className="space-y-2">
-                        <div className="text-base font-semibold leading-tight">{title}</div>
-
+                        <div className="font-sans text-base font-semibold leading-tight">{title}</div>
                         {children && (
-                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                            <p className="line-clamp-2 font-sans text-xs leading-snug text-black/55">
                                 {children}
                             </p>
                         )}
