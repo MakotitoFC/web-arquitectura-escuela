@@ -353,15 +353,15 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                                                             className="flex h-full select-none flex-col justify-between rounded-none border border-black/10 bg-white p-6 text-left transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d94e5a]/25"
                                                                         >
                                                                             <div>
-                                                                                <Logo className="mb-4 h-8 w-8 text-[#d94e5a]" />
-                                                                                <div className="font-sans text-2xl font-normal leading-tight text-[#0d0d0d]">
+                                                                                    <Logo className="mb-4 h-8 w-8 text-[#d94e5a]" />
+                                                                                    <div className="font-sans text-2xl font-semibold leading-tight text-[#0d0d0d]">
                                                                                     {highlightItem.label}
                                                                                 </div>
-                                                                                {highlightItem.description && (
-                                                                                    <p className="mt-3 text-xs leading-snug tracking-[0.08em] text-black/55">
-                                                                                        {highlightItem.description}
-                                                                                    </p>
-                                                                                )}
+                                                                                    {highlightItem.description && (
+                                                                                        <p className="mt-3 text-xs font-medium leading-snug tracking-[0.08em] text-black/55">
+                                                                                            {highlightItem.description}
+                                                                                        </p>
+                                                                                    )}
                                                                             </div>
                                                                         </a>
                                                                     </NavigationMenuLink>
