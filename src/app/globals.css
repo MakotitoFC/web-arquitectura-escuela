@@ -9,7 +9,8 @@
   --color-primary: var(--primary);
   --color-cta: var(--cta);
   --color-cta-gold: var(--cta-gold);
-  --font-sans: Arial, sans-serif;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
   --font-mono: "Courier New", monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -122,8 +123,24 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: Georgia, serif;
+    font-family: var(--font-sans);
     background: #f5f3ee;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-display {
+    font-family: var(--font-serif);
+    font-weight: 700;
+  }
+
+  .hero-font-reset,
+  .hero-font-reset * {
+    font-family: Georgia, serif !important;
   }
 
   ::selection {

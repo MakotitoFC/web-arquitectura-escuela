@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Libre_Baskerville, Manrope } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 import Image from "next/image";
@@ -6,6 +7,17 @@ import type { ReactNode } from "react";
 
 import Footer from "@/components/footer";
 import { Navbar02 } from "@/components/navbar";
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
+
+const libreBaskerville = Libre_Baskerville({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
   title: "Arquitectura y Urbanismo UNT",
@@ -21,8 +33,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning >
-      <body className="antialiased bg-background text-foreground">
+    <html lang="es" suppressHydrationWarning className={`${manrope.variable} ${libreBaskerville.variable}`}>
+      <body className="antialiased bg-background text-foreground font-sans">
         <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#f5f3ee]">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:py-4">
             <div className="flex shrink-0 items-center gap-3">
@@ -61,7 +73,9 @@ export default function RootLayout({
           </div>
         </header>
 
-        <div>{children}</div>
+        <div className="mx-auto min-h-screen max-w-[calc(100vw-1.5rem)] px-2 sm:max-w-[calc(100vw-2rem)] sm:px-3 lg:max-w-[calc(100vw-2.5rem)] lg:px-4">
+          {children}
+        </div>
 
         <Footer />
         <Toaster />

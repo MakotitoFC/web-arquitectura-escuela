@@ -195,7 +195,7 @@ export default function Home() {
 
   return (
     <main className="bg-[#f5f3ee] text-[#0d0d0d]">
-      <section className="relative min-h-[74vh] overflow-hidden border-b border-black/10 lg:min-h-[78vh]">
+      <section className="hero-font-reset relative -mx-2 min-h-[74vh] overflow-hidden border-b border-black/10 sm:-mx-3 lg:-mx-4 lg:min-h-[78vh]">
         {SLIDES.map((slide, index: number) => {
           const isActive = index === currentSlide;
 

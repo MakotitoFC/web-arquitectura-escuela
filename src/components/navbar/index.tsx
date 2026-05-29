@@ -222,7 +222,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
         return (
             <header
                 ref={combinedRef}
-                className={cn("w-full bg-transparent px-0 [&_*]:no-underline", className)}
+                className={cn("w-full bg-transparent px-0 font-sans [&_*]:no-underline", className)}
                 {...props}
             >
                 <div className="container mx-auto flex h-12 max-w-screen-2xl items-center justify-center md:h-16">
@@ -305,14 +305,14 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                     const triggerClasses = cn(
                                         navigationMenuTriggerStyle(),
                                         isActiveLink
-                                            ? "cursor-pointer rounded-none border-b border-[#d94e5a] bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#d94e5a] hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent [&>svg]:hidden"
-                                            : "cursor-pointer rounded-none border-b border-transparent bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#0d0d0d] hover:border-[#d94e5a] hover:bg-transparent hover:text-[#d94e5a] focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:text-[#d94e5a] data-[state=open]:border-[#d94e5a] [&>svg]:hidden",
+                                            ? "cursor-pointer rounded-none border-b border-[#d94e5a] bg-transparent px-0 py-1 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#d94e5a] hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent [&>svg]:hidden"
+                                            : "cursor-pointer rounded-none border-b border-transparent bg-transparent px-0 py-1 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0d0d0d] hover:border-[#d94e5a] hover:bg-transparent hover:text-[#d94e5a] focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:text-[#d94e5a] data-[state=open]:border-[#d94e5a] [&>svg]:hidden",
                                     );
                                     const standaloneLinkClasses = cn(
                                         navigationMenuTriggerStyle(),
                                         isActiveLink
-                                            ? "cursor-pointer rounded-none border-b border-[#d94e5a] bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#d94e5a] hover:bg-transparent focus:bg-transparent"
-                                            : "cursor-pointer rounded-none border-b border-transparent bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#0d0d0d] hover:border-[#d94e5a] hover:bg-transparent hover:text-[#d94e5a] focus:bg-transparent",
+                                            ? "cursor-pointer rounded-none border-b border-[#d94e5a] bg-transparent px-0 py-1 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#d94e5a] hover:bg-transparent focus:bg-transparent"
+                                            : "cursor-pointer rounded-none border-b border-transparent bg-transparent px-0 py-1 font-sans text-[12px] font-semibold uppercase tracking-[0.08em] text-[#0d0d0d] hover:border-[#d94e5a] hover:bg-transparent hover:text-[#d94e5a] focus:bg-transparent",
                                     );
 
                                     const secondarySplitIndex =
