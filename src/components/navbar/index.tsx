@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { BookOpenIcon, InfoIcon, LifeBuoyIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -186,6 +187,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
     ({ className, navigationLinks = defaultNavigationLinks, ...props }, ref) => {
         const [isMobile, setIsMobile] = useState(false);
         const containerRef = useRef<HTMLElement>(null);
+        const pathname = usePathname();
 
         useEffect(() => {
             const checkWidth = () => {
@@ -237,7 +239,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                 </Button>
                             </SheetTrigger>
 
-                            <SheetContent side="right" className="w-[300px] border-l border-black/10 bg-[#f5f3ee] p-0 font-sans text-[#0d0d0d]">
+                                <SheetContent side="right" className="w-[300px] border-l border-black/10 bg-[#f5f3ee] p-0 font-sans text-[#0d0d0d]">
                                 <SheetHeader className="border-b border-black/10 p-6">
                                     <SheetTitle className="text-left font-sans text-xs font-bold uppercase tracking-[0.16em]">Menú</SheetTitle>
                                 </SheetHeader>
@@ -280,9 +282,10 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                             </SheetContent>
                         </Sheet>
                     ) : (
-                        <NavigationMenu className="flex">
-                            <NavigationMenuList className="gap-1">
+                            <NavigationMenu className="flex">
+                                <NavigationMenuList className="gap-6 xl:gap-10">
                                 {navigationLinks.map((link, index) => {
+                                        const isActiveLink = link.href === pathname;
                                     const highlightIndex = link.items?.length
                                         ? link.label === "Institucional"
                                             ? link.items.findIndex((item) => item.label === "Escuela")
@@ -301,11 +304,15 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                                     const contentAlignmentClasses = "md:left-1/2 md:-translate-x-1/2 md:transform";
                                     const triggerClasses = cn(
                                         navigationMenuTriggerStyle(),
-                                        "cursor-pointer font-sans bg-transparent text-foreground hover:bg-[#fef4d8] focus:bg-[#fef4d8] data-[state=open]:bg-[#fef4d8] [&>svg]:hidden",
+                                        isActiveLink
+                                            ? "cursor-pointer rounded-none border-b border-[#d94e5a] bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#d94e5a] hover:bg-transparent focus:bg-transparent data-[state=open]:bg-transparent [&>svg]:hidden"
+                                            : "cursor-pointer rounded-none border-b border-transparent bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#0d0d0d] hover:border-[#d94e5a] hover:bg-transparent hover:text-[#d94e5a] focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:text-[#d94e5a] data-[state=open]:border-[#d94e5a] [&>svg]:hidden",
                                     );
                                     const standaloneLinkClasses = cn(
                                         navigationMenuTriggerStyle(),
-                                        "cursor-pointer font-sans bg-transparent text-foreground hover:bg-[#fef4d8] focus:bg-[#fef4d8]",
+                                        isActiveLink
+                                            ? "cursor-pointer rounded-none border-b border-[#d94e5a] bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#d94e5a] hover:bg-transparent focus:bg-transparent"
+                                            : "cursor-pointer rounded-none border-b border-transparent bg-transparent px-0 py-1 font-sans text-[12px] font-normal uppercase tracking-[0.08em] text-[#0d0d0d] hover:border-[#d94e5a] hover:bg-transparent hover:text-[#d94e5a] focus:bg-transparent",
                                     );
 
                                     const secondarySplitIndex =

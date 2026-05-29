@@ -15,7 +15,7 @@ const SLIDE_DURATION = 7000;
 const SLIDES: Slide[] = [
   {
     src: '/arqui-banner.jpeg',
-    title: 'Facultad de Arquitectura y Urbanismo',
+    title: 'Escuela de Arquitectura y Urbanismo',
     description: 'Innovacion, investigacion y compromiso con el entorno urbano.',
   },
   {
@@ -140,7 +140,7 @@ export default function Home() {
     if (index === 0) {
       return (
         <>
-          <span className="block">Facultad de Arquitectura y</span>
+          <span className="block">Escuela de Arquitectura y</span>
           <span className="block text-[#d94e5a] italic">Urbanismo</span>
         </>
       );
@@ -206,7 +206,7 @@ export default function Home() {
               aria-hidden={isActive ? 'false' : 'true'}
             >
               <div className="grid h-full min-h-[74vh] md:grid-cols-2 lg:min-h-[78vh]">
-                <div className="flex flex-col justify-between border-b border-black/10 px-6 py-10 md:border-b-0 md:border-r md:px-10 md:py-12 lg:px-12 lg:py-14">
+                <div className="flex flex-col justify-between border-b border-black/10 px-6 py-10 md:border-b-0 md:border-r md:px-10 md:py-12 lg:px-10 lg:py-14">
                   <div className="max-w-2xl">
                     <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-[#d94e5a]">
                       — Universidad Nacional de Trujillo · 2026
@@ -225,7 +225,7 @@ export default function Home() {
 
                     <div className="flex flex-wrap gap-3">
                       <button className="border border-black bg-black px-7 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]">
-                        Explorar facultad
+                        Explorar escuela
                       </button>
                       <button className="border border-black px-7 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-black hover:text-[#f5f3ee]">
                         Ver galería →
@@ -291,7 +291,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="border-b border-black/10 px-6 py-4 md:px-10">
+      <div className="border-b border-black/10 px-6 py-3 md:px-10 lg:px-10">
         <p className="text-[9px] uppercase tracking-[0.18em] text-black/45">Carrusel institucional</p>
       </div>
 
@@ -314,7 +314,7 @@ export default function Home() {
       </section>
 
       <section className="border-b border-black/10">
-        <div className="flex items-end justify-between gap-6 border-b border-black/10 px-6 py-8 md:px-10">
+        <div className="flex items-end justify-between gap-6 border-b border-black/10 px-6 py-8 md:px-10 lg:px-10">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em]">Noticias recientes</span>
           <a href="/noticias" className="text-[11px] uppercase tracking-[0.14em] text-[#d94e5a]">Ver todas →</a>
         </div>
@@ -359,7 +359,7 @@ export default function Home() {
       </section>
 
       <section className="border-b border-black/10">
-        <div className="flex items-end justify-between gap-6 border-b border-black/10 px-6 py-8 md:px-10">
+        <div className="flex items-end justify-between gap-6 border-b border-black/10 px-6 py-8 md:px-10 lg:px-10">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em]">Programas académicos</span>
           <a href="/pregrado" className="text-[11px] uppercase tracking-[0.14em] text-[#d94e5a]">Estudios →</a>
         </div>
@@ -380,8 +380,8 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-black/10">
-        <div className="flex items-end justify-between gap-6 border-b border-black/10 px-6 py-8 md:px-10">
+      <section className="mb-10 border-b border-black/10 md:mb-14">
+        <div className="flex items-end justify-between gap-6 border-b border-black/10 px-6 py-6 md:px-10 lg:px-10">
           <span className="text-[11px] font-bold uppercase tracking-[0.2em]">Galería académica</span>
           <a href="/galeria" className="text-[11px] uppercase tracking-[0.14em] text-[#d94e5a]">Ver galería →</a>
         </div>
