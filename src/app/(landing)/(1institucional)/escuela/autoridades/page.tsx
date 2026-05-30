@@ -30,74 +30,100 @@ const RESOURCES = [
 
 export default function AutoridadesEscuelaPage() {
     return (
-        <main className="w-full bg-background text-foreground">
-            <section className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-12 md:grid-cols-[minmax(0,0.68fr)_minmax(0,0.32fr)] md:px-12 md:py-16">
-                <article className="space-y-8">
-                    <header className="space-y-4">
-                        <h1 className="text-2xl font-semibold uppercase">Autoridades</h1>
-                        <p className="text-base leading-relaxed text-muted-foreground">
-                            Descripcion breve del equipo directivo y sus responsabilidades dentro de la escuela. Este espacio destaca la experiencia, trayectoria y compromiso de las autoridades para garantizar la calidad academica y la gestion institucional.
-                        </p>
-                    </header>
+        <main className="w-full bg-[#f5f3ee] text-foreground">
+            <div className="border-b border-black/10 bg-[#0d0d0d] px-6 py-2 md:px-12">
+                <span className="inline-flex rounded-[3px] border border-[#8ebfa8] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8ebfa8]">
+                    Escuela
+                </span>
+            </div>
 
-                    <div className="space-y-6">
-                        {TEAM.map((member) => (
+            <section className="mx-auto w-full max-w-7xl px-6 py-8 md:px-12 md:py-10">
+                <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+                    <div className="space-y-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">
+                            Institucional
+                        </p>
+                        <h1 className="text-3xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">
+                            Autoridades
+                        </h1>
+                        <div className="h-0.5 w-10 bg-[#f2d785]" />
+                    </div>
+                </div>
+
+                <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+                    <article className="space-y-4">
+                        {TEAM.map((member, index) => (
                             <div
                                 key={member.role}
-                                className="grid gap-3 rounded-md border border-border bg-card p-4 shadow-sm sm:grid-cols-[minmax(0,200px)_1fr]"
+                                className="overflow-hidden rounded-[1.5rem] border border-black/10 bg-white shadow-[0_16px_36px_rgba(13,13,13,0.08)]"
                             >
-                                <div>
-                                    <p className="text-sm font-semibold uppercase tracking-wide">{member.role}</p>
-                                    <p className="mt-1 text-lg font-medium">{member.name}</p>
+                                <div className="grid gap-0 md:grid-cols-[220px_1fr]">
+                                    <div className={`flex items-center justify-center px-6 py-8 text-white ${index % 2 === 0 ? "bg-[#2d4a3e]" : "bg-[#3a4a2d]"}`}>
+                                        <div className="space-y-2 text-center">
+                                            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/10 text-lg font-bold">
+                                                {member.name
+                                                    .split(" ")
+                                                    .slice(0, 2)
+                                                    .map((part) => part[0])
+                                                    .join("")}
+                                            </div>
+                                            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white/80">
+                                                {member.role}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-3 px-6 py-6 md:px-8">
+                                        <p className="text-lg font-semibold leading-tight text-foreground">
+                                            {member.name}
+                                        </p>
+                                        <ul className="space-y-2 text-sm text-foreground/72">
+                                            <li>{member.email}</li>
+                                            <li>{member.phone}</li>
+                                        </ul>
+                                    </div>
                                 </div>
-                                <ul className="text-sm text-muted-foreground">
-                                    <li>
-                                        <span className="font-semibold">Correo:</span> {member.email}
-                                    </li>
-                                    <li>
-                                        <span className="font-semibold">Telefono:</span> {member.phone}
-                                    </li>
-                                </ul>
                             </div>
                         ))}
-                    </div>
+                    </article>
 
-                    <div className="rounded-md bg-muted/60 p-4 text-sm">
-                        <p className="font-semibold">Revisar organigrama</p>
-                        <p className="mt-1">
-                            Consulta el organigrama actualizado para conocer la estructura completa de la escuela y sus unidades de apoyo.
-                        </p>
-                    </div>
-                </article>
+                    <aside className="space-y-4">
+                        <div className="rounded-[1.5rem] border border-black/10 bg-[#0d0d0d] p-6 text-white shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8ebfa8]">
+                                Horario de oficina
+                            </p>
+                            <p className="mt-3 text-sm leading-7 text-white/78">
+                                Lunes a viernes de 8:00 a.m. a 1:00 p.m. y de 3:00 p.m. a 5:00 p.m.<br />
+                                Campus Universitario, pabellon de Arquitectura.
+                            </p>
+                        </div>
 
-                <aside className="space-y-8 rounded-lg bg-muted/40 p-6 md:space-y-10">
-                    <div>
-                        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Horario de oficina</h2>
-                        <p className="mt-3 text-sm leading-relaxed">
-                            Lunes a viernes de 8:00 a.m. a 1:00 p.m. y de 3:00 p.m. a 5:00 p.m.<br />
-                            Campus Universitario, pabellon de Arquitectura.
-                        </p>
-                    </div>
-                    <div className="space-y-3">
-                        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Contacto</h2>
-                        <ul className="space-y-2 text-sm">
-                            <li>Correo: escuela.arquitectura@unitru.edu.pe</li>
-                            <li>Telefono: +51 44 209020 anexo 123</li>
-                        </ul>
-                    </div>
-                    <div className="space-y-3">
-                        <h2 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">Paginas relacionadas</h2>
-                        <ul className="space-y-1 text-sm">
-                            {RESOURCES.map((resource) => (
-                                <li key={resource.label}>
-                                    <a href={resource.href} className="underline-offset-4 hover:underline">
-                                        {resource.label}
-                                    </a>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </aside>
+                        <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">
+                                Contacto
+                            </p>
+                            <ul className="mt-3 space-y-2 text-sm leading-7 text-foreground/72">
+                                <li>Correo: escuela.arquitectura@unitru.edu.pe</li>
+                                <li>Telefono: +51 44 209020 anexo 123</li>
+                            </ul>
+                        </div>
+
+                        <div className="rounded-[1.5rem] border border-black/10 bg-[#f9f4e8] p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0d0d0d]">
+                                Paginas relacionadas
+                            </p>
+                            <ul className="mt-3 space-y-2 text-sm text-foreground/72">
+                                {RESOURCES.map((resource) => (
+                                    <li key={resource.label}>
+                                        <a href={resource.href} className="underline-offset-4 hover:underline">
+                                            {resource.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </aside>
+                </div>
             </section>
         </main>
     );

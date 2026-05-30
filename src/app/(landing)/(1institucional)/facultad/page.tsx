@@ -8,8 +8,14 @@ const contact = "Horario de atencion: 7:00am - 2:45pm de lunes a viernes.\n(044)
 
 export default function FacultadPage() {
     return (
-        <div className="bg-[#fef4d8] w-full">
-            <section className="relative h-[26vh] min-h-[200px] w-full overflow-hidden">
+        <main className="w-full bg-[#f5f3ee] text-foreground">
+            <div className="border-b border-black/10 bg-[#0d0d0d] px-6 py-2 md:px-12">
+                <span className="inline-flex rounded-[3px] border border-[#f2d785] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#f2d785]">
+                    Facultad
+                </span>
+            </div>
+
+            <section className="relative h-[24vh] min-h-[220px] w-full overflow-hidden">
                 <Image
                     src="/arqui-banner.jpeg"
                     alt="Banner Facultad de Ingenieria"
@@ -17,51 +23,62 @@ export default function FacultadPage() {
                     height={500}
                     width={500}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(13,13,13,0.72),rgba(13,13,13,0.18)_52%,transparent)]" />
             </section>
 
-            <section className=" mx-auto w-full max-w-6xl px-6 py-24 md:px-12">
-                <div className="flex flex-col lg:flex-row lg:items-start lg:gap-16">
-                    <article className="w-full max-w-3xl space-y-8 lg:max-w-[60ch]">
-                        <header className="space-y-2">
-                            <h1 className="text-3xl font-bold uppercase text-foreground">Facultad de Ingenieria</h1>
-                        </header>
+            <section className="mx-auto w-full max-w-7xl px-6 py-10 md:px-12 md:py-12">
+                <div className="mb-8 space-y-3">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">
+                        Institucional
+                    </p>
+                    <h1 className="text-3xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">
+                        Facultad de Ingenieria
+                    </h1>
+                    <div className="h-0.5 w-10 bg-[#f2d785]" />
+                </div>
 
-                        <div className="space-y-6 text-base leading-relaxed text-muted-foreground">
-                            <section>
-                                <h2 className="text-lg font-semibold text-foreground">Mision</h2>
-                                <p className="mt-2 text-justify">
-                                    {mission}
-                                </p>
-                            </section>
+                <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+                    <article className="space-y-6">
+                        <section className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)] md:p-8">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">
+                                Mision
+                            </p>
+                            <p className="mt-4 text-justify text-[15px] leading-8 text-foreground/78">
+                                {mission}
+                            </p>
+                        </section>
 
-                            <section>
-                                <h2 className="text-lg font-semibold text-foreground">Vision</h2>
-                                <p className="mt-2 text-justify">
-                                    {vision}
-                                </p>
-                            </section>
-
-                            <section>
-                                <h2 className="text-lg font-semibold text-foreground">Autoridades</h2>
-                                <p className="mt-2">
-                                    En la actualidad se encuentra bajo responsabilidad de su decano, el Dr.
-                                    Miguel Armando Benites Gutierrez.
-                                </p>
-                            </section>
-
-                            <section>
-                                <h2 className="text-lg font-semibold text-foreground">Informacion de contacto</h2>
-                                <p className="mt-2 whitespace-pre-line">
-                                    {contact}
-                                </p>
-                            </section>
-                        </div>
+                        <section className="rounded-[1.5rem] border border-black/10 bg-[#f9f4e8] p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)] md:p-8">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8ebfa8]">
+                                Vision
+                            </p>
+                            <p className="mt-4 text-justify text-[15px] leading-8 text-foreground/78">
+                                {vision}
+                            </p>
+                        </section>
                     </article>
 
-                    <aside className="hidden flex-1 lg:block" aria-hidden="true" />
+                    <aside className="space-y-6">
+                        <section className="rounded-[1.5rem] border border-black/10 bg-[#0d0d0d] p-6 text-white shadow-[0_16px_36px_rgba(13,13,13,0.08)] md:p-8">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f2d785]">
+                                Autoridades
+                            </p>
+                            <p className="mt-4 text-sm leading-7 text-white/78">
+                                En la actualidad se encuentra bajo responsabilidad de su decano, el Dr. Miguel Armando Benites Gutierrez.
+                            </p>
+                        </section>
+
+                        <section className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)] md:p-8">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">
+                                Informacion de contacto
+                            </p>
+                            <p className="mt-4 whitespace-pre-line text-sm leading-7 text-foreground/78">
+                                {contact}
+                            </p>
+                        </section>
+                    </aside>
                 </div>
             </section>
-        </div>
+        </main>
     );
 }

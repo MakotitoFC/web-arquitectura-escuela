@@ -1,16 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect } from "react";
-import { 
-  Mail, 
-  X, 
-  ExternalLink, 
-  ChevronRight, 
-  GraduationCap, 
-  BookOpen, 
-  Link as LinkIcon 
-} from "lucide-react";
+import { useState } from "react";
+import { ChevronRight, ExternalLink, GraduationCap, Mail, X } from "lucide-react";
 
 const DOCENTES = [
   {
@@ -23,13 +15,13 @@ const DOCENTES = [
     biografia: "Arquitecto con amplia trayectoria en gestión académica y diseño arquitectónico. Especialista en planificación urbana y sostenibilidad ambiental.",
     titulos: [
       "Arquitecto - Universidad Nacional de Trujillo",
-      "Magíster en Ciencias con mención en Gestión Ambiental - UNT"
+      "Magíster en Ciencias con mención en Gestión Ambiental - UNT",
     ],
     publicaciones: [
       { id: 1, titulo: "Estrategias de Diseño Bioclimático", descripcion: "Análisis de la arquitectura tradicional en la costa norte peruana.", url: "#" },
-      { id: 2, titulo: "Planificación Urbana Sostenible", descripcion: "Modelos de crecimiento para ciudades intermedias.", url: "#" }
+      { id: 2, titulo: "Planificación Urbana Sostenible", descripcion: "Modelos de crecimiento para ciudades intermedias.", url: "#" },
     ],
-    orcid: "https://orcid.org/0000-0001-XXXX-XXXX"
+    orcid: "https://orcid.org/0000-0001-XXXX-XXXX",
   },
   {
     nombre: "Adriana Nora Scaletti Cárdenas",
@@ -42,12 +34,12 @@ const DOCENTES = [
     titulos: [
       "Doctora en Historia del Arte y Gestión Cultural",
       "Magíster en Restauración de Monumentos",
-      "Arquitecta - URP"
+      "Arquitecta - URP",
     ],
     publicaciones: [
-      { id: 1, titulo: "Restauración de Monumentos Virreinales", descripcion: "Estudio sobre técnicas constructivas tradicionales.", url: "#" }
+      { id: 1, titulo: "Restauración de Monumentos Virreinales", descripcion: "Estudio sobre técnicas constructivas tradicionales.", url: "#" },
     ],
-    orcid: "https://orcid.org/0000-0002-YYYY-YYYY"
+    orcid: "https://orcid.org/0000-0002-YYYY-YYYY",
   },
   {
     nombre: "Daniela Paredes",
@@ -59,81 +51,78 @@ const DOCENTES = [
     biografia: "Especialista en diseño de interiores y mobiliario. Su práctica se centra en la relación entre el espacio y el usuario a través de la materialidad.",
     titulos: [
       "Magíster en Diseño de Interiores",
-      "Arquitecta - UNT"
+      "Arquitecta - UNT",
     ],
     publicaciones: [],
-    orcid: ""
+    orcid: "",
   },
-];
+] as const;
 
 export default function DocentesPage() {
-  const [selectedDocente, setSelectedDocente] = useState<typeof DOCENTES[0] | null>(null);
+  const [selectedDocente, setSelectedDocente] = useState<(typeof DOCENTES)[number] | null>(null);
 
-  const openModal = (docente: typeof DOCENTES[0]) => {
+  const openModal = (docente: (typeof DOCENTES)[number]) => {
     setSelectedDocente(docente);
-    document.body.style.overflow = 'hidden';
+    document.body.style.overflow = "hidden";
   };
 
   const closeModal = () => {
     setSelectedDocente(null);
-    document.body.style.overflow = 'unset';
+    document.body.style.overflow = "unset";
   };
 
   return (
-    <main className="w-full bg-[#fef4d8] text-foreground min-h-screen">
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-20 md:px-12">
-        <header className="space-y-6 text-center">
-          <h1 className="text-4xl font-black uppercase tracking-tighter text-black">
-            Docentes
-          </h1>
-          <div className="h-1.5 w-24 bg-[#d7ac63] mx-auto" />
-          <p className="max-w-2xl mx-auto text-lg text-gray-700 leading-relaxed">
+    <main className="min-h-screen w-full bg-[#f5f3ee] text-foreground">
+      <div className="border-b border-black/10 bg-[#0d0d0d] px-6 py-2 md:px-12">
+        <span className="inline-flex rounded-[3px] border border-[#8ebfa8] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8ebfa8]">
+          Docentes
+        </span>
+      </div>
+
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 py-10 md:px-12 md:py-12">
+        <header className="space-y-4 text-center">
+          <h1 className="text-3xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">Docentes</h1>
+          <div className="mx-auto h-0.5 w-10 bg-[#f2d785]" />
+          <p className="mx-auto max-w-2xl text-sm leading-7 text-foreground/72 md:text-base">
             Profesionales comprometidos con la excelencia académica y la formación 
             integral de los futuros arquitectos del país.
           </p>
         </header>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {DOCENTES.map((docente, index) => (
             <article
               key={`${docente.nombre}-${index}`}
               onClick={() => openModal(docente)}
-              className="group cursor-pointer relative flex flex-col overflow-hidden rounded-[2.5rem] bg-white shadow-xl border border-black/5 transition-all hover:shadow-2xl hover:-translate-y-2"
+              className="group relative cursor-pointer overflow-hidden rounded-[1.5rem] border border-black/10 bg-white shadow-[0_16px_36px_rgba(13,13,13,0.08)] transition duration-500 hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(13,13,13,0.14)]"
             >
-              {/* Imagen del Docente */}
-              <div className="relative h-80 overflow-hidden">
-                <Image
-                  src={docente.imagen}
-                  alt={docente.nombre}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-                
-                {/* Badge de Cargo */}
-                <div className="absolute top-6 right-6">
-                  <span className="bg-[#d7ac63] text-black text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
-                    {docente.grado.split(' - ')[1] || docente.grado}
+              <div className={`relative h-72 overflow-hidden ${index % 3 === 0 ? "bg-[#8ebfa8]" : index % 3 === 1 ? "bg-[#d94e5a]" : "bg-[#4a3a2d]"}`}>
+                <Image src={docente.imagen} alt={docente.nombre} fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(13,13,13,0.82),rgba(13,13,13,0.18)_52%,transparent)]" />
+
+                <div className="absolute left-4 top-4">
+                  <span className="rounded-full border border-white/15 bg-[#f2d785] px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.12em] text-[#7a5c00] shadow-lg">
+                    {docente.grado.split(" - ")[1] || docente.grado}
                   </span>
+                </div>
+
+                <div className="absolute right-4 top-4 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/85 backdrop-blur">
+                  {docente.tipo}
+                </div>
+
+                <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                  <div className="h-0.5 w-12 bg-[#d94e5a]" />
+                  <p className="mt-3 text-xl font-semibold leading-tight text-white">{docente.nombre}</p>
                 </div>
               </div>
 
-              {/* Información Breve */}
-              <div className="p-8 space-y-4">
+              <div className="flex items-center justify-between gap-4 px-6 py-5">
                 <div className="space-y-1">
-                  <h2 className="text-2xl font-black text-black leading-tight group-hover:text-[#d7ac63] transition-colors">
-                    {docente.nombre}
-                  </h2>
-                  <p className="text-xs font-bold uppercase tracking-widest text-gray-500">
-                    {docente.cargo}
-                  </p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">{docente.cargo}</p>
+                  <p className="text-sm font-medium text-foreground/65">{docente.correo}</p>
                 </div>
-                
-                <div className="flex items-center justify-between pt-4 border-t border-black/5">
-                  <span className="text-xs font-bold text-gray-400">{docente.tipo}</span>
-                  <div className="p-2 bg-[#fdf1d4] rounded-full group-hover:bg-[#d7ac63] transition-colors">
-                    <ChevronRight className="w-4 h-4 text-[#d7ac63] group-hover:text-white" />
-                  </div>
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f2d785] text-[#7a5c00] transition-colors group-hover:bg-[#d94e5a] group-hover:text-white">
+                  <ChevronRight className="h-4 w-4" />
                 </div>
               </div>
             </article>
@@ -141,109 +130,93 @@ export default function DocentesPage() {
         </div>
       </section>
 
-      {/* Modal de Detalle */}
       {selectedDocente && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-300">
           <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={closeModal} />
-          
-          <div className="relative w-full max-w-5xl bg-white rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col md:grid md:grid-cols-12 max-h-[95vh] md:max-h-[90vh]">
-            {/* Botón Cerrar */}
-            <button 
+
+          <div className="relative flex max-h-[95vh] w-full max-w-5xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl md:grid md:max-h-[90vh] md:grid-cols-12">
+            <button
               onClick={closeModal}
-              className="absolute top-6 right-6 z-[110] p-2 bg-black/10 hover:bg-black/20 rounded-full transition-colors"
+              className="absolute right-4 top-4 z-[110] rounded-full bg-black/10 p-2 transition-colors hover:bg-black/20 md:right-6 md:top-6"
             >
-              <X className="w-6 h-6 text-black" />
+              <X className="h-6 w-6 text-black" />
             </button>
 
-            {/* Panel de Imagen Lateral */}
-            <div className="md:col-span-5 relative h-[300px] md:h-full bg-black shrink-0">
-              <Image 
-                src={selectedDocente.imagen} 
-                alt={selectedDocente.nombre} 
-                fill 
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent md:bg-gradient-to-r" />
+            <div className="relative h-[300px] shrink-0 bg-black md:col-span-5 md:h-full">
+              <Image src={selectedDocente.imagen} alt={selectedDocente.nombre} fill className="object-cover" />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(13,13,13,0.62),transparent_55%)] md:bg-[linear-gradient(to_right,rgba(13,13,13,0.62),transparent_55%)]" />
             </div>
 
-            {/* Panel de Información Detallada */}
-            <div className="md:col-span-7 overflow-y-auto bg-[#fdfaf1]">
-              {/* Header del Perfil */}
-              <div className="bg-[#d7ac63] p-8 md:p-10 text-white space-y-2">
-                <h3 className="text-3xl md:text-4xl font-black uppercase leading-tight">{selectedDocente.nombre}</h3>
-                <p className="text-sm md:text-base font-bold uppercase tracking-widest text-black/60">
+            <div className="overflow-y-auto bg-[#fdfaf1] md:col-span-7">
+              <div className="space-y-2 bg-[#d94e5a] p-8 text-white md:p-10">
+                <h3 className="text-3xl font-bold uppercase leading-tight md:text-4xl">{selectedDocente.nombre}</h3>
+                <p className="text-sm font-bold uppercase tracking-[0.14em] text-black/55">
                   {selectedDocente.cargo} — {selectedDocente.grado}
                 </p>
               </div>
 
-              <div className="p-8 md:p-10 space-y-12">
-                {/* Contacto */}
+              <div className="space-y-10 p-8 md:p-10">
                 <div className="space-y-6">
-                  <h4 className="flex items-center gap-3 font-black uppercase tracking-widest text-sm text-black">
+                  <h4 className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] text-black">
                     <span className="h-0.5 w-8 bg-black/20" /> Contacto
                   </h4>
-                  <div className="flex items-center gap-4 group">
-                    <div className="p-3 bg-green-500 rounded-full shadow-lg group-hover:scale-110 transition-transform">
-                      <Mail className="w-5 h-5 text-white" />
+                  <div className="flex items-center gap-4">
+                    <div className="rounded-full bg-green-500 p-3 shadow-lg">
+                      <Mail className="h-5 w-5 text-white" />
                     </div>
-                    <a href={`mailto:${selectedDocente.correo}`} className="text-lg font-bold text-gray-700 hover:text-[#d7ac63] transition-colors">
+                    <a href={`mailto:${selectedDocente.correo}`} className="text-lg font-semibold text-gray-700 transition-colors hover:text-[#d94e5a]">
                       {selectedDocente.correo}
                     </a>
                   </div>
                 </div>
 
-                {/* Títulos */}
                 <div className="space-y-6">
-                  <h4 className="flex items-center gap-3 font-black uppercase tracking-widest text-sm text-black">
+                  <h4 className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] text-black">
                     <span className="h-0.5 w-8 bg-black/20" /> Títulos
                   </h4>
                   <ul className="space-y-3">
                     {selectedDocente.titulos.map((titulo, i) => (
-                      <li key={i} className="flex gap-4 items-start">
-                        <GraduationCap className="w-5 h-5 text-[#d7ac63] shrink-0 mt-1" />
-                        <span className="text-gray-700 font-medium leading-relaxed">{titulo}</span>
+                      <li key={i} className="flex items-start gap-4">
+                        <GraduationCap className="mt-1 h-5 w-5 shrink-0 text-[#d94e5a]" />
+                        <span className="font-medium leading-relaxed text-gray-700">{titulo}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Publicaciones */}
                 {selectedDocente.publicaciones.length > 0 && (
                   <div className="space-y-6 pb-6">
-                    <h4 className="flex items-center gap-3 font-black uppercase tracking-widest text-sm text-black">
+                    <h4 className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.14em] text-black">
                       <span className="h-0.5 w-8 bg-black/20" /> Publicaciones
                     </h4>
                     <div className="space-y-4">
                       {selectedDocente.publicaciones.map((pub) => (
-                        <div key={pub.id} className="p-6 bg-white border border-black/5 rounded-3xl shadow-sm space-y-2 group/pub transition-all hover:border-[#d7ac63]">
-                          <div className="flex justify-between items-start gap-4">
-                            <h5 className="font-black text-black leading-tight">{pub.titulo}</h5>
-                            <a href={pub.url} target="_blank" className="p-2 hover:bg-[#fdf1d4] rounded-full transition-colors">
-                              <ExternalLink className="w-4 h-4 text-gray-400 group-hover/pub:text-[#d7ac63]" />
+                        <div key={pub.id} className="group/pub space-y-2 rounded-[1.25rem] border border-black/5 bg-white p-6 shadow-sm transition-all hover:border-[#d94e5a]">
+                          <div className="flex items-start justify-between gap-4">
+                            <h5 className="font-bold leading-tight text-black">{pub.titulo}</h5>
+                            <a href={pub.url} target="_blank" className="rounded-full p-2 transition-colors hover:bg-[#fdf1d4]">
+                              <ExternalLink className="h-4 w-4 text-gray-400 group-hover/pub:text-[#d94e5a]" />
                             </a>
                           </div>
-                          <p className="text-sm text-gray-500 font-medium leading-relaxed">
-                            {pub.descripcion}
-                          </p>
+                          <p className="text-sm font-medium leading-relaxed text-gray-500">{pub.descripcion}</p>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {/* Botones de Perfil Externo */}
                 <div className="flex flex-wrap gap-4 pt-4">
                   {selectedDocente.orcid && (
-                    <a 
-                      href={selectedDocente.orcid} 
+                    <a
+                      href={selectedDocente.orcid}
                       target="_blank"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-white border-2 border-red-500 text-red-500 font-black text-xs uppercase tracking-widest rounded-xl hover:bg-red-500 hover:text-white transition-all"
+                      className="inline-flex items-center gap-2 rounded-xl border-2 border-[#d94e5a] bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#d94e5a] transition-all hover:bg-[#d94e5a] hover:text-white"
                     >
-                      Orcid <ExternalLink className="w-3 h-3" />
+                      Orcid <ExternalLink className="h-3 w-3" />
                     </a>
                   )}
-                  <button className="inline-flex items-center gap-2 px-6 py-3 bg-red-500 text-white font-black text-xs uppercase tracking-widest rounded-xl shadow-lg hover:scale-105 transition-all active:scale-95">
-                    Ver CV UNT <ExternalLink className="w-3 h-3" />
+                  <button className="inline-flex items-center gap-2 rounded-xl bg-[#d94e5a] px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-lg transition-all hover:scale-105 active:scale-95">
+                    Ver CV UNT <ExternalLink className="h-3 w-3" />
                   </button>
                 </div>
               </div>

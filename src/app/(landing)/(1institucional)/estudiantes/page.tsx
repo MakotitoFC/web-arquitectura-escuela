@@ -1,9 +1,7 @@
 ﻿"use client";
 
-import Image from "next/image";
 import Link from "next/link";
-
-const YOUTUBE_FALLBACK_URL = "https://www.youtube.com/";
+import { BookOpen, Globe2, GraduationCap, HeartPulse, LibraryBig, Users } from "lucide-react";
 
 const servicios = [
   {
@@ -47,43 +45,57 @@ const servicios = [
 
 export default function EstudiantesPage() {
   return (
-    <main className="w-full bg-[#fef4d8] text-foreground">
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-12 px-6 py-24 md:px-12">
-        <header className="space-y-6">
-          <h1 className="text-3xl font-bold uppercase text-foreground">
+    <main className="w-full bg-[#f5f3ee] text-foreground">
+      <div className="border-b border-black/10 bg-[#0d0d0d] px-6 py-2 md:px-12">
+        <span className="inline-flex rounded-[3px] border border-[#f2d785] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#f2d785]">
+          Estudiantes
+        </span>
+      </div>
+
+      <section className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 py-10 md:px-12 md:py-12">
+        <header className="space-y-4">
+          <h1 className="text-3xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">
             Estudiantes
           </h1>
-          <p className="max-w-2xl text-sm text-foreground/80 md:text-base">
+          <div className="h-0.5 w-10 bg-[#f2d785]" />
+          <p className="max-w-2xl text-sm leading-7 text-foreground/72 md:text-base">
             Conoce los servicios y recursos disponibles para potenciar tu
             experiencia universitaria y consolidar tu trayectoria profesional.
           </p>
         </header>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {servicios.map((servicio, index) => (
             <Link
               key={`${servicio.titulo}-${index}`}
               href={servicio.href}
               target={servicio.external ? "_blank" : undefined}
               rel={servicio.external ? "noopener noreferrer" : undefined}
-              className="group relative flex min-h-[24rem] flex-col overflow-hidden rounded-[1.75rem] border border-black/10 shadow-[0_18px_36px_rgba(15,23,42,0.25)] outline-none transition-transform duration-300 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-black/40"
+              className="group relative flex min-h-[18rem] flex-col overflow-hidden rounded-[1.5rem] border border-black/10 bg-black shadow-[0_18px_36px_rgba(13,13,13,0.12)] outline-none transition duration-500 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#d94e5a]/40"
             >
-              <Image
-                src="/arqui-banner.jpeg"
-                alt={`Imagen representativa de ${servicio.titulo}`}
-                fill
-                sizes="(min-width: 1280px) 22vw, (min-width: 768px) 36vw, 90vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <span className="absolute inset-0 bg-black/10 transition duration-300 group-hover:bg-black/30" />
-              <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent" />
-              <div className="relative mt-auto flex flex-col gap-2 p-6 text-white">
-                <h2 className="text-lg font-semibold leading-tight md:text-xl">
+              <div className={`absolute inset-0 ${index % 3 === 0 ? "bg-[#2d4a3e]" : index % 3 === 1 ? "bg-[#3a2d4a]" : "bg-[#2d3a4a]"}`} />
+              <span className="absolute inset-0 bg-[linear-gradient(to_top,rgba(13,13,13,0.84),rgba(13,13,13,0.18)_55%,transparent)]" />
+              <span className="absolute inset-0 opacity-20 [background-image:repeating-linear-gradient(90deg,transparent,transparent_38px,rgba(242,215,133,0.3)_38px,rgba(242,215,133,0.3)_39px)]" />
+
+              <div className="relative flex h-full flex-col justify-between p-6 text-white">
+                <div className="flex items-start justify-between gap-3">
+                  <span className={`flex h-11 w-11 items-center justify-center rounded-full ${index % 2 === 0 ? "bg-[#d94e5a]" : "bg-[#8ebfa8]"} text-white shadow-lg`}>
+                    {index === 0 ? <HeartPulse className="h-5 w-5" /> : index === 1 ? <BookOpen className="h-5 w-5" /> : index === 2 ? <Globe2 className="h-5 w-5" /> : index === 3 ? <LibraryBig className="h-5 w-5" /> : index === 4 ? <GraduationCap className="h-5 w-5" /> : <Users className="h-5 w-5" />}
+                  </span>
+                  <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-white/80 backdrop-blur">
+                    Servicio
+                  </span>
+                </div>
+
+                <div className="space-y-3">
+                  <div className="h-0.5 w-12 bg-[#f2d785]" />
+                  <h2 className="text-lg font-semibold leading-tight text-white md:text-xl">
                   {servicio.titulo}
-                </h2>
-                <p className="text-sm text-white/85 md:text-base">
+                  </h2>
+                  <p className="text-sm leading-7 text-white/84 md:text-base">
                   {servicio.descripcion}
-                </p>
+                  </p>
+                </div>
               </div>
             </Link>
           ))}
