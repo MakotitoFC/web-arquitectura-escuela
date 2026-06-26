@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 
@@ -42,21 +43,25 @@ const NEWS = [
     category: "Eventos",
     title: "Exposición: Visiones Urbanas Trujillo 2050",
     date: "25 Abril, 2025",
+    href: "/eventos",
   },
   {
     category: "Premios",
     title: "Estudiante FAU gana primer lugar en concurso nacional de diseño urbano",
     date: "10 Abril, 2025",
+    href: "/premios",
   },
   {
     category: "Investigaciones",
     title: "Publicación: Arquitectura del agua en el desierto costero peruano",
     date: "15 Marzo, 2025",
+    href: "/investigaciones",
   },
   {
     category: "Anuncios Oficiales",
     title: "Matrícula Semestre 2025-I: fechas y procedimiento",
     date: "01 Marzo, 2025",
+    href: "/anuncios-oficiales",
   },
 ];
 
@@ -68,6 +73,7 @@ const PROGRAMS = [
     description:
       "Programa de 10 ciclos que integra diseño, tecnología constructiva, urbanismo y gestión del patrimonio.",
     link: "Ver malla curricular →",
+    href: "/pregrado",
   },
   {
     number: "02",
@@ -76,6 +82,7 @@ const PROGRAMS = [
     description:
       "Líneas de investigación activas en urbanismo sostenible, patrimonio, representación gráfica y tecnología.",
     link: "Ver investigaciones →",
+    href: "/investigaciones",
   },
   {
     number: "03",
@@ -84,6 +91,7 @@ const PROGRAMS = [
     description:
       "Intercambios nacionales e internacionales con universidades aliadas. Asesoría en la Oficina de Relaciones Exteriores.",
     link: "Ver convenios →",
+    href: "/movilidad",
   },
 ];
 
@@ -92,21 +100,25 @@ const GALLERY = [
     title: "Investigaciones",
     tone: "from-[#5a7f6d] to-[#8ebfa8]",
     shape: "house",
+    href: "/investigaciones",
   },
   {
     title: "Seminarios",
     tone: "from-[#5d3f45] to-[#d94e5a]/55",
     shape: "circle",
+    href: "/seminarios",
   },
   {
     title: "Trabajos académicos",
     tone: "from-[#324862] to-[#5d81aa]",
     shape: "window",
+    href: "/trabajos-academicos",
   },
   {
     title: "Tesis & proyectos",
     tone: "from-[#6d5a30] to-[#f2d785]/70",
     shape: "triangle",
+    href: "/investigaciones",
   },
 ];
 
@@ -195,7 +207,7 @@ export default function Home() {
 
   return (
     <main className="bg-[#f5f3ee] text-[#0d0d0d]">
-      <section className="hero-font-reset relative -mx-2 min-h-[74vh] overflow-hidden border-b border-black/10 sm:-mx-3 lg:-mx-4 lg:min-h-[78vh]">
+      <section className="hero-font-reset relative -mx-2 min-h-[74vh] overflow-x-hidden border-b border-black/10 sm:-mx-3 lg:-mx-4 lg:min-h-[78vh]">
         {SLIDES.map((slide, index: number) => {
           const isActive = index === currentSlide;
 
@@ -211,7 +223,7 @@ export default function Home() {
                     <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-[#d94e5a]">
                       — Universidad Nacional de Trujillo · 2026
                     </p>
-                    <h2 className="max-w-xl text-[3.5rem] font-normal leading-[0.9] tracking-[-0.04em] md:text-[5.5rem] lg:text-[6.2rem]">
+                    <h2 className="max-w-xl text-[2.4rem] font-normal leading-[0.9] tracking-[-0.04em] md:text-[5.5rem] lg:text-[6.2rem]">
                       {renderHighlightedTitle(index)}
                     </h2>
                   </div>
@@ -223,13 +235,19 @@ export default function Home() {
                       </p>
                     )}
 
-                    <div className="flex flex-wrap gap-3">
-                      <button className="border border-black bg-black px-7 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]">
+                    <div className="z-10 flex flex-wrap gap-3">
+                      <Link
+                        href="/escuela"
+                        className="border border-black bg-black px-7 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
+                      >
                         Explorar escuela
-                      </button>
-                      <button className="border border-black px-7 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-black hover:text-[#f5f3ee]">
+                      </Link>
+                      <Link
+                        href="/galeria"
+                        className="border border-black px-7 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-black transition-colors hover:bg-black hover:text-[#f5f3ee]"
+                      >
                         Ver galería →
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </div>
@@ -273,7 +291,7 @@ export default function Home() {
           );
         })}
 
-        <div className="absolute right-6 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-2 md:right-10">
+        <div className="absolute bottom-6 right-6 z-20 flex flex-col gap-2 md:right-10 md:top-1/2 md:-translate-y-1/2">
           {SLIDES.map((_, index) => {
             const isActive = index === currentSlide;
 
@@ -320,7 +338,7 @@ export default function Home() {
         </div>
 
         <div className="grid md:grid-cols-[2fr_1fr]">
-          <article className="border-b border-black/10 md:border-b-0 md:border-r md:border-black/10">
+          <Link href="/anuncios-oficiales" className="block border-b border-black/10 md:border-b-0 md:border-r md:border-black/10">
             <div className="relative min-h-[320px] overflow-hidden bg-[linear-gradient(135deg,#2d4a3a_0%,#8ebfa8_100%)]">
               <div className="absolute inset-0 opacity-30">
                 <svg viewBox="0 0 500 320" className="h-full w-full">
@@ -344,15 +362,15 @@ export default function Home() {
                 La Facultad suscribió un acuerdo tripartito que abre líneas de investigación aplicada en construcción sostenible y acceso a materiales de última generación para estudiantes y docentes.
               </p>
             </div>
-          </article>
+          </Link>
 
           <aside className="divide-y divide-black/10">
             {NEWS.map((news) => (
-              <article key={news.title} className="p-6">
+              <Link key={news.title} href={news.href} className="block p-6 transition-colors hover:bg-black/5">
                 <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#d94e5a]">{news.category}</p>
                 <h4 className="mt-2 text-[1.05rem] leading-snug">{news.title}</h4>
                 <p className="mt-2 text-[10px] uppercase tracking-[0.1em] text-black/45">{news.date}</p>
-              </article>
+              </Link>
             ))}
           </aside>
         </div>
@@ -374,7 +392,7 @@ export default function Home() {
               <div className={`mt-4 h-[2px] w-10 ${program.accent}`} />
               <h3 className="mt-5 text-2xl font-normal leading-tight">{program.title}</h3>
               <p className="mt-4 max-w-sm text-sm leading-7 text-black/55">{program.description}</p>
-              <p className="mt-6 text-[10px] font-bold uppercase tracking-[0.14em] text-[#d94e5a]">{program.link}</p>
+              <Link href={program.href} className="mt-6 inline-block text-[10px] font-bold uppercase tracking-[0.14em] text-[#d94e5a] transition-colors hover:text-[#0d0d0d]">{program.link}</Link>
             </article>
           ))}
         </div>
@@ -388,7 +406,7 @@ export default function Home() {
 
         <div className="grid md:grid-cols-4">
           {GALLERY.map((item, index) => (
-            <article key={item.title} className={`border-b border-black/10 ${index < GALLERY.length - 1 ? 'md:border-r md:border-black/10' : ''}`}>
+            <Link key={item.title} href={item.href} className={`block border-b border-black/10 ${index < GALLERY.length - 1 ? 'md:border-r md:border-black/10' : ''}`}>
               <div className={`relative flex h-40 items-center justify-center overflow-hidden bg-gradient-to-br ${item.tone}`}>
                 <div className="absolute inset-0 opacity-20">
                   <svg viewBox="0 0 200 140" className="h-full w-full">
@@ -415,7 +433,7 @@ export default function Home() {
                   {item.title}
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </section>

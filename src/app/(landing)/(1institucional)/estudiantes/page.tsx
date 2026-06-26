@@ -41,7 +41,7 @@ const servicios = [
       "Biblioteca virtual, repositorios y herramientas tecnológicas para apoyar el aprendizaje continuo.",
     href: "/recursos-digitales",
   },
-] as const;
+];
 
 export default function EstudiantesPage() {
   return (

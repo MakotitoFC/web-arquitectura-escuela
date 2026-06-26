@@ -60,9 +60,9 @@ export function Footer({ children }: FooterProps) {
                 </div>
 
                 <div className="flex gap-6 text-[10px] font-medium uppercase tracking-[0.12em] text-[#f5f3ee]/55">
-                    <a href="/noticias" className="transition-colors hover:text-[#f5f3ee]">Contacto</a>
-                    <a href="/noticias" className="transition-colors hover:text-[#f5f3ee]">Intranet</a>
-                    <a href="/noticias" className="transition-colors hover:text-[#f5f3ee]">Secretaría</a>
+                    <a href="#" className="transition-colors hover:text-[#f5f3ee]">Contacto</a>
+                    <a href="#" className="transition-colors hover:text-[#f5f3ee]">Intranet</a>
+                    <a href="#" className="transition-colors hover:text-[#f5f3ee]">Secretaría</a>
                 </div>
             </div>
         </footer>
