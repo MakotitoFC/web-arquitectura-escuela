@@ -87,37 +87,46 @@ export default function TramitesPage() {
   };
 
   return (
-    <main className="w-full bg-[#fef4d8] text-foreground min-h-screen">
-      <section className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-16 md:px-12">
-        <header className="space-y-6 text-center">
-          <h1 className="text-4xl font-bold uppercase tracking-wide text-foreground">
+    <main className="w-full bg-[#f5f3ee] text-foreground">
+      <div className="border-b border-black/10 bg-[#0d0d0d] px-6 py-2 md:px-12">
+        <span className="inline-flex rounded-[3px] border border-[#8ebfa8] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8ebfa8]">
+          Trámites
+        </span>
+      </div>
+
+      <section className="mx-auto w-full max-w-7xl px-6 py-10 md:px-12 md:py-12">
+        <header className="mb-8 space-y-3">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">
+            Estudios
+          </p>
+          <h1 className="text-3xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">
             Trámites y Atención
           </h1>
-          <div className="h-1 w-20 bg-black mx-auto" />
+          <div className="h-0.5 w-10 bg-[#f2d785]" />
         </header>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid gap-10 md:grid-cols-2 md:gap-12 items-center">
           <div className="space-y-8">
-            <div className="bg-white/50 backdrop-blur-sm p-8 rounded-2xl border border-black/10 shadow-sm space-y-6">
-              <p className="text-lg md:text-xl text-gray-800 leading-relaxed font-medium">
+            <div className="rounded-[1.5rem] border border-black/10 bg-white p-8 shadow-[0_16px_36px_rgba(13,13,13,0.08)] space-y-6">
+              <p className="text-[15px] leading-8 text-foreground/78">
                 La Escuela de Arquitectura está atenta a lo que necesites con los trámites, 
                 comunícate con la secretaría de Escuela.
               </p>
               
               <div className="space-y-4">
-                <div className="flex items-center gap-4 group">
-                  <div className="p-3 bg-black text-white rounded-full">
-                    <Phone className="w-5 h-5" />
+                <div className="flex items-center gap-4">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0d0d0d] text-white">
+                    <Phone className="h-5 w-5" />
                   </div>
-                  <div className="flex-1">
-                    <p className="text-sm text-gray-500 uppercase font-bold tracking-wider">Teléfono</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-lg font-semibold">{phoneNumber}</span>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-black/45">Teléfono</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-base font-semibold">{phoneNumber}</span>
                       <button 
                         onClick={copyToClipboard}
-                        className="p-2 hover:bg-black/5 rounded-lg transition-colors flex items-center gap-2 text-sm font-medium"
+                        className="flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] transition-colors hover:bg-black/5"
                       >
-                        {copied ? <Check className="w-4 h-4 text-green-600" /> : <Copy className="w-4 h-4" />}
+                        {copied ? <Check className="h-3.5 w-3.5 text-green-600" /> : <Copy className="h-3.5 w-3.5" />}
                         {copied ? "Copiado" : "Copiar"}
                       </button>
                     </div>
@@ -125,38 +134,38 @@ export default function TramitesPage() {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="p-3 bg-black text-white rounded-full">
-                    <MapPin className="w-5 h-5" />
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0d0d0d] text-white">
+                    <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-sm text-gray-500 uppercase font-bold tracking-wider">Oficina</p>
-                    <p className="text-lg font-semibold">{officeAddress}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-black/45">Oficina</p>
+                    <p className="text-base font-semibold">{officeAddress}</p>
                   </div>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="relative h-40 rounded-xl overflow-hidden shadow-md">
+              <div className="relative h-40 overflow-hidden rounded-[1.5rem] border border-black/10">
                 <Image 
                   src="/Impacto (1).jpg" 
                   alt="Oficina de Arquitectura 1" 
                   fill 
-                  className="object-cover hover:scale-110 transition-transform duration-500"
+                  className="object-cover transition-transform duration-500 hover:scale-110"
                 />
               </div>
-              <div className="relative h-40 rounded-xl overflow-hidden shadow-md">
+              <div className="relative h-40 overflow-hidden rounded-[1.5rem] border border-black/10">
                 <Image 
                   src="/Impacto (2).jpg" 
                   alt="Oficina de Arquitectura 2" 
                   fill 
-                  className="object-cover hover:scale-110 transition-transform duration-500"
+                  className="object-cover transition-transform duration-500 hover:scale-110"
                 />
               </div>
             </div>
           </div>
 
-          <div className="relative h-[500px] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+          <div className="relative h-[450px] overflow-hidden rounded-[1.5rem] border border-black/10 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
             <Image 
               src="/arqui-banner.jpeg" 
               alt="Secretaría de Arquitectura" 

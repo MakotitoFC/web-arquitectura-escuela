@@ -164,9 +164,15 @@ export default function Page() {
   const [activeTab, setActiveTab] = useState(1);
 
   return (
-    <main className="w-full bg-[#fef4d8] text-foreground min-h-screen font-sans">
+    <main className="w-full bg-[#f5f3ee] text-foreground">
+      <div className="border-b border-black/10 bg-[#0d0d0d] px-6 py-2 md:px-12">
+        <span className="inline-flex rounded-[3px] border border-[#8ebfa8] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.16em] text-[#8ebfa8]">
+          Pregrado
+        </span>
+      </div>
+
       {/* Banner */}
-      <section className="relative w-full h-64 flex items-center justify-center">
+      <section className="relative h-[24vh] min-h-[220px] w-full overflow-hidden">
         <Image
           src="/arqui-banner.jpeg"
           alt="Banner Arquitectura"
@@ -174,16 +180,22 @@ export default function Page() {
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-black/20" />
-        <h1 className="relative text-3xl font-bold uppercase text-white bg-black/40 px-8 py-3 rounded-xl backdrop-blur">
-          Arquitectura y Urbanismo
-        </h1>
-
+        <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(13,13,13,0.72),rgba(13,13,13,0.18)_52%,transparent)]" />
       </section>
 
       {/* Tabs Navigation */}
-      <section className="mx-auto max-w-5xl px-6 md:px-12 py-10">
-        <div className="flex flex-wrap justify-center gap-4">
+      <section className="mx-auto w-full max-w-7xl px-6 py-10 md:px-12">
+        <header className="mb-8 space-y-3">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a]">
+            Estudios
+          </p>
+          <h1 className="text-3xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">
+            Arquitectura y Urbanismo
+          </h1>
+          <div className="h-0.5 w-10 bg-[#f2d785]" />
+        </header>
+
+        <div className="flex flex-wrap justify-center gap-4 border-b border-black/10 pb-6">
           {[
             { id: 1, label: "Información" },
             { id: 2, label: "Temas Clave" },
@@ -194,10 +206,10 @@ export default function Page() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`
-                px-6 py-2 rounded-full font-semibold transition-all 
+                px-6 py-2 rounded-full font-semibold text-[11px] uppercase tracking-[0.1em] transition-all 
                 ${activeTab === tab.id
-                  ? "bg-black text-white shadow-md scale-105"
-                  : "bg-white/70 text-gray-800 hover:bg-white shadow"
+                  ? "bg-[#0d0d0d] text-[#f5f3ee]"
+                  : "border border-black/20 text-black/60 hover:bg-black/5"
                 }
               `}
             >
@@ -209,14 +221,14 @@ export default function Page() {
       </section>
 
       {/* Tabs Content */}
-      <section className="mx-auto max-w-5xl px-6 md:px-12 pb-20">
+      <section className="mx-auto w-full max-w-7xl px-6 pb-20 md:px-12">
 
         {/* TAB 1 – Información */}
         {activeTab === 1 && (
-          <div className="space-y-6 animate-fadeIn">
-            <h2 className="text-xl font-semibold">• Información de la carrera</h2>
+          <div className="space-y-6 animate-fadeIn mt-8">
+            <h2 className="text-xl font-semibold">Información de la carrera</h2>
 
-            <p className="text-justify leading-relaxed text-gray-700">
+            <p className="text-justify leading-8 text-[15px] text-foreground/78">
               La Arquitectura y Urbanismo integran una serie de conocimientos, los
               cuales han sido la base del progreso tecnológico a fin de proyectar
               infraestructura moderna e inteligente, construcciones con instalaciones
@@ -232,7 +244,7 @@ export default function Page() {
               arquitectónico.
             </p>
 
-            <p className="text-justify leading-relaxed text-gray-700">
+            <p className="text-justify leading-8 text-[15px] text-foreground/78">
               Esto posibilita un desarrollo urbano-arquitectónico sustentado en la
               planificación territorial y con estudios medioambientales que no afecten a
               la población, sino que, por el contrario, respeten y analicen las
@@ -241,13 +253,15 @@ export default function Page() {
             </p>
             {/* Imagen decorativa */}
             <div className="w-full flex justify-center">
-              <Image
-                src="/arqui-banner.jpeg"
-                alt="Arquitectura Información"
-                width={700}
-                height={400}
-                className="rounded-xl shadow-lg object-cover"
-              />
+              <div className="overflow-hidden rounded-[1.5rem] border border-black/10">
+                <Image
+                  src="/arqui-banner.jpeg"
+                  alt="Arquitectura Información"
+                  width={700}
+                  height={400}
+                  className="object-cover"
+                />
+              </div>
             </div>
 
             {/* Botón para ir a malla */}
@@ -256,7 +270,7 @@ export default function Page() {
                 onClick={() => {
                   document.getElementById("malla-curricular")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="px-8 py-3 bg-black text-white rounded-full font-semibold hover:scale-105 transition"
+                className="border border-black bg-black px-8 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
               >
                 ¿Qué vas a aprender?
               </button>
@@ -268,61 +282,61 @@ export default function Page() {
 
         {/* TAB 2 – Temas Clave con Tarjetas */}
         {activeTab === 2 && (
-          <div className="space-y-6 animate-fadeIn">
+          <div className="space-y-6 animate-fadeIn mt-8">
             <h2 className="text-xl font-semibold">Temas y Competencias Clave</h2>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
 
               {/* Card 1 */}
-              <div className="bg-white p-5 rounded-xl shadow border-l-4 border-black">
-                <Landmark className="w-8 h-8 text-black mb-2" />
-                <h4 className="font-bold text-gray-800 mb-1">Infraestructura Moderna</h4>
-                <p className="text-sm text-gray-700">
+              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                <Landmark className="h-8 w-8 text-[#d94e5a] mb-3" />
+                <h4 className="text-base font-semibold text-foreground mb-1">Infraestructura Moderna</h4>
+                <p className="text-sm leading-7 text-foreground/72">
                   Construcciones con instalaciones civiles avanzadas y sistemas sanitarios y eléctricos de primera clase.
                 </p>
               </div>
 
               {/* Card 2 */}
-              <div className="bg-white p-5 rounded-xl shadow border-l-4 border-black">
-                <Ruler className="w-8 h-8 text-black mb-2" />
-                <h4 className="font-bold text-gray-800 mb-1">Análisis del Terreno</h4>
-                <p className="text-sm text-gray-700">
+              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                <Ruler className="h-8 w-8 text-[#d94e5a] mb-3" />
+                <h4 className="text-base font-semibold text-foreground mb-1">Análisis del Terreno</h4>
+                <p className="text-sm leading-7 text-foreground/72">
                   Evaluación del terreno y recursos disponibles en zonas urbanas y rurales.
                 </p>
               </div>
 
               {/* Card 3 */}
-              <div className="bg-white p-5 rounded-xl shadow border-l-4 border-black">
-                <Hammer className="w-8 h-8 text-black mb-2" />
-                <h4 className="font-bold text-gray-800 mb-1">Diseño Constructivo</h4>
-                <p className="text-sm text-gray-700">
+              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                <Hammer className="h-8 w-8 text-[#d94e5a] mb-3" />
+                <h4 className="text-base font-semibold text-foreground mb-1">Diseño Constructivo</h4>
+                <p className="text-sm leading-7 text-foreground/72">
                   Estructuras interiores y exteriores con materiales modernos y prefabricados.
                 </p>
               </div>
 
               {/* Card 4 */}
-              <div className="bg-white p-5 rounded-xl shadow border-l-4 border-black">
-                <Shield className="w-8 h-8 text-black mb-2" />
-                <h4 className="font-bold text-gray-800 mb-1">Seguridad y Normativa</h4>
-                <p className="text-sm text-gray-700">
+              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                <Shield className="h-8 w-8 text-[#d94e5a] mb-3" />
+                <h4 className="text-base font-semibold text-foreground mb-1">Seguridad y Normativa</h4>
+                <p className="text-sm leading-7 text-foreground/72">
                   Seguridad en la construcción, seguridad vial y normativa técnica aplicada.
                 </p>
               </div>
 
               {/* Card 5 */}
-              <div className="bg-white p-5 rounded-xl shadow border-l-4 border-black">
-                <Palette className="w-8 h-8 text-black mb-2" />
-                <h4 className="font-bold text-gray-800 mb-1">Estilos Arquitectónicos</h4>
-                <p className="text-sm text-gray-700">
+              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                <Palette className="h-8 w-8 text-[#d94e5a] mb-3" />
+                <h4 className="text-base font-semibold text-foreground mb-1">Estilos Arquitectónicos</h4>
+                <p className="text-sm leading-7 text-foreground/72">
                   Estilos, estructuras especiales y tendencias contemporáneas.
                 </p>
               </div>
 
               {/* Card 6 */}
-              <div className="bg-white p-5 rounded-xl shadow border-l-4 border-black">
-                <Cpu className="w-8 h-8 text-black mb-2" />
-                <h4 className="font-bold text-gray-800 mb-1">Tecnologías Digitales</h4>
-                <p className="text-sm text-gray-700">
+              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                <Cpu className="h-8 w-8 text-[#d94e5a] mb-3" />
+                <h4 className="text-base font-semibold text-foreground mb-1">Tecnologías Digitales</h4>
+                <p className="text-sm leading-7 text-foreground/72">
                   Visitas virtuales, modelado previo y herramientas digitales aplicadas al diseño.
                 </p>
               </div>
@@ -333,10 +347,10 @@ export default function Page() {
 
         {/* TAB 3 – Impacto Social */}
         {activeTab === 3 && (
-          <div className="space-y-6 animate-fadeIn">
+          <div className="space-y-6 animate-fadeIn mt-8">
             <h2 className="text-xl font-semibold">Impacto y Aporte Social</h2>
 
-            <p className="text-justify leading-relaxed text-gray-700">
+            <p className="text-justify leading-8 text-[15px] text-foreground/78">
               La aportación de los arquitectos en nuestra sociedad es evidente a través de sus obras,
               siempre orientadas al servicio público o privado, ya sea desarrolladas por iniciativa
               del Estado o de particulares. Conforme a la magnitud y complejidad del proyecto, se
@@ -430,30 +444,29 @@ export default function Page() {
 
         {/* TAB 4 – Perfil del Egresado */}
         {activeTab === 4 && (
-          <div className="space-y-4 text-gray-700 leading-relaxed">
-            <h2 className="text-xl font-semibold">Perfil del Egresado de Arquitectura y Urbanismo</h2>
-            <div className="border-l-4 border-black pl-3">
+          <div className="mt-8 space-y-4 text-foreground/78 leading-8 text-[15px]">
+            <h2 className="text-xl font-semibold text-foreground">Perfil del Egresado de Arquitectura y Urbanismo</h2>
+            <div className="border-l-4 border-[#d94e5a] pl-4">
               • Diseña, gestiona e investiga proyectos urbano–arquitectónicos con visión inclusiva e innovadora.
             </div>
 
-            <div className="border-l-4 border-black pl-3">
+            <div className="border-l-4 border-[#8ebfa8] pl-4">
               • Aplica teorías, métodos y normas del diseño arquitectónico con criterio técnico.
             </div>
 
-            <div className="border-l-4 border-black pl-3">
+            <div className="border-l-4 border-[#f2d785] pl-4">
               • Analiza el impacto social y ambiental de los proyectos que desarrolla.
             </div>
 
-            <div className="border-l-4 border-black pl-3">
+            <div className="border-l-4 border-[#0d0d0d] pl-4">
               • Muestra ética profesional, pensamiento crítico y compromiso socioambiental.
             </div>
           </div>
 
         )}
-        {/* NUEVA SECCIÓN – MALLA CURRICULAR */}
         {/* MALLA CURRICULAR – CARRUSEL */}
-        <section id="malla-curricular" className="mt-20">
-          <h2 className="text-2xl font-bold text-center mb-10 uppercase">
+        <section id="malla-curricular" className="mt-20 border-t border-black/10 pt-12">
+          <h2 className="text-2xl font-bold text-center mb-10 uppercase tracking-[0.04em]">
             Malla Curricular de Arquitectura (Pregrado)
           </h2>
 
@@ -462,7 +475,7 @@ export default function Page() {
             <a
               href="/malla-arquitectura.pdf"
               download
-              className="px-6 py-2 bg-black text-white font-semibold rounded-lg shadow hover:opacity-90"
+              className="border border-black bg-black px-7 py-3 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
             >
               Descargar Malla
             </a>
@@ -477,19 +490,19 @@ export default function Page() {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {anio.ciclos.map((ciclo, i) => (
-                      <div key={i} className="bg-white shadow-xl rounded-xl p-4 border-t-4 border-black">
-                        <h4 className="text-center font-bold text-lg bg-black text-white py-1 rounded-md mb-4">
+                      <div key={i} className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                        <h4 className="text-center font-bold text-lg rounded-[0.5rem] bg-[#0d0d0d] py-2 text-[#f5f3ee] mb-4 uppercase tracking-[0.06em]">
                           {ciclo.ciclo} — {ciclo.creditos} Créditos
                         </h4>
 
-                        <div className="space-y-4">
+                        <div className="space-y-3">
                           {ciclo.cursos.map((curso, idx) => (
                             <div
                               key={idx}
-                              className={`${COLOR_TIPOS[curso.tipo]} text-white p-3 rounded-lg shadow`}
+                              className={`${COLOR_TIPOS[curso.tipo]} text-white rounded-[0.75rem] p-3`}
                             >
-                              <p className="font-semibold">{curso.nombre}</p>
-                              <p className="text-sm opacity-80">{curso.codigo} / {curso.creditos} créditos</p>
+                              <p className="font-semibold text-sm">{curso.nombre}</p>
+                              <p className="text-[11px] opacity-80">{curso.codigo} / {curso.creditos} créditos</p>
                             </div>
                           ))}
                         </div>
@@ -504,14 +517,14 @@ export default function Page() {
             <div className="flex justify-between mt-6">
               <button
                 onClick={() => setActiveTab((prev) => Math.max(prev - 1, 1))}
-                className="px-4 py-2 bg-black text-white rounded-lg"
+                className="border border-black bg-black px-6 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
               >
                 ◀
               </button>
 
               <button
                 onClick={() => setActiveTab((prev) => Math.min(prev + 1, MALLA_ARQ.length))}
-                className="px-4 py-2 bg-black text-white rounded-lg"
+                className="border border-black bg-black px-6 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
               >
                 ▶
               </button>
@@ -519,12 +532,12 @@ export default function Page() {
 
             {/* Leyenda */}
             <div className="mt-10 text-center">
-              <h3 className="font-bold text-lg mb-4">Leyenda</h3>
+              <h3 className="font-bold text-lg mb-4 uppercase tracking-[0.06em]">Leyenda</h3>
               <div className="flex justify-center gap-6 flex-wrap">
-                <span className="flex items-center gap-2"><div className="w-4 h-4 bg-yellow-500" /> Curso General</span>
-                <span className="flex items-center gap-2"><div className="w-4 h-4 bg-blue-600" /> Curso Específico</span>
-                <span className="flex items-center gap-2"><div className="w-4 h-4 bg-purple-600" /> Especialidad</span>
-                <span className="flex items-center gap-2"><div className="w-4 h-4 bg-green-600" /> Electivo</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-yellow-500" /> Curso General</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-blue-600" /> Curso Específico</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-purple-600" /> Especialidad</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-green-600" /> Electivo</span>
               </div>
             </div>
           </div>
