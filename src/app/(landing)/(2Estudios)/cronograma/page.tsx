@@ -145,6 +145,7 @@ export default function PageCronograma() {
             <a
               href={a.link}
               target="_blank"
+              rel="noopener noreferrer"
               className="absolute top-3 right-3 flex items-center gap-1.5 border border-white/20 bg-black/60 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#f5f3ee] backdrop-blur-sm transition-colors hover:bg-black"
             >
               <svg

@@ -207,7 +207,7 @@ export default function Home() {
 
   return (
     <main className="bg-[#f5f3ee] text-[#0d0d0d]">
-      <section className="hero-font-reset relative -mx-2 min-h-[74vh] overflow-x-hidden border-b border-black/10 sm:-mx-3 lg:-mx-4 lg:min-h-[78vh]">
+      <section className="hero-font-reset relative min-h-[74vh] overflow-hidden border-b border-black/10 lg:min-h-[78vh]">
         {SLIDES.map((slide, index: number) => {
           const isActive = index === currentSlide;
 
@@ -217,8 +217,8 @@ export default function Home() {
               className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${isActive ? 'opacity-100' : 'opacity-0'}`}
               aria-hidden={isActive ? 'false' : 'true'}
             >
-              <div className="grid h-full min-h-[74vh] md:grid-cols-2 lg:min-h-[78vh]">
-                <div className="flex flex-col justify-between border-b border-black/10 px-6 py-10 md:border-b-0 md:border-r md:px-10 md:py-12 lg:px-10 lg:py-14">
+              <div className="grid md:h-full md:min-h-[74vh] md:grid-cols-2 lg:min-h-[78vh]">
+                <div className="flex flex-col justify-between border-b border-black/10 px-6 py-6 md:border-b-0 md:border-r md:px-10 md:py-12 lg:px-10 lg:py-14">
                   <div className="max-w-2xl">
                     <p className="mb-6 text-[10px] font-bold uppercase tracking-[0.22em] text-[#d94e5a]">
                       — Universidad Nacional de Trujillo · 2026
@@ -254,7 +254,7 @@ export default function Home() {
 
                 <div
                   ref={heroImageRef}
-                  className="relative min-h-[38vh] overflow-hidden bg-[#c8c4b8] md:min-h-full"
+                  className="relative h-[30vh] overflow-hidden bg-[#c8c4b8] md:min-h-full"
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}
                   onPointerUp={handlePointerUp}

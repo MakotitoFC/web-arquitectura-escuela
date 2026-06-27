@@ -141,6 +141,7 @@ export default function PageMovilidad() {
                 <a
                   href="https://www.unitru.edu.pe/vri/internacionalizacion"
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="border border-black bg-black px-5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a] text-center"
                 >
                   Página oficial
@@ -149,6 +150,7 @@ export default function PageMovilidad() {
                 <a
                   href={LINK_DRIVE_OREX}
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="border border-[#d94e5a] bg-[#d94e5a] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#0d0d0d] hover:border-[#0d0d0d] text-center"
                 >
                   Último Drive publicado

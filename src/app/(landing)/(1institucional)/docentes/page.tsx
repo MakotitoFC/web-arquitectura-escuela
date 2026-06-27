@@ -194,7 +194,7 @@ export default function DocentesPage() {
                         <div key={pub.id} className="group/pub space-y-2 rounded-[1.25rem] border border-black/5 bg-white p-6 shadow-sm transition-all hover:border-[#d94e5a]">
                           <div className="flex items-start justify-between gap-4">
                             <h5 className="font-bold leading-tight text-black">{pub.titulo}</h5>
-                            <a href={pub.url} target="_blank" className="rounded-full p-2 transition-colors hover:bg-[#fdf1d4]">
+                            <a href={pub.url} target="_blank" rel="noopener noreferrer" className="rounded-full p-2 transition-colors hover:bg-[#fdf1d4]">
                               <ExternalLink className="h-4 w-4 text-gray-400 group-hover/pub:text-[#d94e5a]" />
                             </a>
                           </div>
@@ -210,6 +210,7 @@ export default function DocentesPage() {
                     <a
                       href={selectedDocente.orcid}
                       target="_blank"
+                      rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-xl border-2 border-[#d94e5a] bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] text-[#d94e5a] transition-all hover:bg-[#d94e5a] hover:text-white"
                     >
                       Orcid <ExternalLink className="h-3 w-3" />
