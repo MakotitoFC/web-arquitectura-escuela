@@ -91,7 +91,7 @@ export default function InstalacionesEscuelaPage() {
 
             <section className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-6 py-10 md:px-12 md:py-12">
                 <header className="space-y-3">
-                    <h1 className="text-3xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">Instalaciones</h1>
+                    <h1 className="break-words text-2xl font-bold uppercase tracking-[0.04em] text-foreground md:text-4xl">Instalaciones</h1>
                     <div className="h-0.5 w-10 bg-[#f2d785]" />
                     <p className="max-w-2xl text-sm leading-7 text-foreground/72 md:text-base">
                         Explora los ambientes diseñados para potenciar tu creatividad y formación profesional técnica.
@@ -111,9 +111,9 @@ export default function InstalacionesEscuelaPage() {
                                     <div className="space-y-6">
                                         <div className="space-y-2">
                                             <p className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${isEven ? 'text-[#8ebfa8]' : 'text-[#7a5c00]'}`}>Ambiente</p>
-                                            <h2 className="text-3xl font-bold uppercase leading-tight tracking-[0.04em] md:text-4xl">
+                                            <h2 className="break-words text-xl font-bold uppercase leading-tight md:tracking-[0.04em] md:text-4xl">
                                                 {item.title.split(' ').map((word, i) => (
-                                                    <span key={i} className="block">{word}</span>
+                                                    <span key={i} className="block break-all [overflow-wrap:anywhere]">{word}</span>
                                                 ))}
                                             </h2>
                                         </div>
