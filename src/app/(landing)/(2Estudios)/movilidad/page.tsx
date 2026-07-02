@@ -122,10 +122,10 @@ export default function PageMovilidad() {
                 Te orienta en trámites internos, emisión de documentos y requisitos académicos.
               </p>
               <a
-                href="#secretaria" 
+                href="/tramites" 
                 className="inline-block border border-black bg-black px-5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
               >
-                Ver horarios de atención
+                Ir a Trámites
               </a>
             </div>
 
@@ -236,9 +236,12 @@ export default function PageMovilidad() {
               {actual.universidad} — {actual.pais}
             </p>
 
-            <button className="mt-5 inline-flex items-center gap-2 border border-white/30 bg-white/15 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:bg-white/25">
-              Ver historia completa
-            </button>
+            <a
+              href="/noticias"
+              className="mt-5 inline-flex items-center gap-2 border border-white/30 bg-white/15 px-5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-white backdrop-blur-sm transition-colors hover:bg-white/25"
+            >
+              Ver noticias
+            </a>
           </div>
         </div>
 

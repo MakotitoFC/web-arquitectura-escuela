@@ -1,74 +1,27 @@
-/*import React from 'react'
-
-const page = () => {
-    return (
-        <div>page</div>
-    )
-}
-
-export default page*/
-
-/*"use client";
-
-import Link from "next/link";
-
-const tramites = [
-  {
-    title: "Diploma del grado académico de bachiller",
-    href: "/tramites/bachiller",
-  },
-  {
-    title:
-      "Legalización de copia de grado o título (expide la Oficina Central de Registro)",
-    href: "/tramites/legalizacion",
-  },
-  {
-    title:
-      "Proceso no automatizado de graduación: Obtención de título profesional",
-    href: "/tramites/titulo-profesional",
-  },
-  {
-    title: "Solicitud varias o especiales / Solicitud en blanco",
-    href: "/tramites/solicitudes",
-  },
-] as const;
-
-export default function TramitesPage() {
-  return (
-    <main className="w-full bg-[#fef4d8] text-foreground">
-      <section className="mx-auto flex w-full max-w-5xl flex-col gap-10 px-6 py-16 md:px-12">
-        <header className="space-y-4">
-          <h1 className="text-3xl font-bold uppercase tracking-wide text-foreground">
-            Grados y Títulos
-          </h1>
-
-          <p className="text-gray-700 text-sm md:text-base">
-            Selecciona un trámite para ver los requisitos, pasos y formatos correspondientes.
-          </p>
-        </header>
-
-        <div className="space-y-4">
-          {tramites.map((item) => (
-            <Link
-              key={item.title}
-              href={item.href}
-              className="block w-full rounded-xl border border-black/20 bg-white px-6 py-4 text-base font-medium text-foreground shadow-sm transition hover:-translate-y-1 hover:border-black/40 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-300"
-            >
-              {item.title}
-            </Link>
-          ))}
-        </div>
-      </section>
-    </main>
-  );
-}*/
-
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { Copy, Check, Phone, MapPin } from "lucide-react";
+import { Copy, Check, Phone, MapPin, FileText, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
+
+const TRAMITES_FRECUENTES = [
+  {
+    titulo: "Constancia de Estudios",
+    pasos: "1. Solicitar formato en Secretaría. 2. Cancelar derecho de trámite en el banco. 3. Presentar solicitud sellada en Secretaría con 3 días de anticipación."
+  },
+  {
+    titulo: "Matrícula Extemporánea",
+    pasos: "1. Redactar solicitud dirigida al Director de Escuela. 2. Adjuntar voucher de pago por derecho de matrícula extemporánea. 3. Esperar resolución y recabar matrícula."
+  },
+  {
+    titulo: "Solicitud de Bachiller Automático",
+    pasos: "1. Verificar haber aprobado todos los créditos del plan de estudios. 2. Solicitar en Secretaría la emisión del diploma. 3. Recabar el diploma después de 30 días hábiles."
+  },
+  {
+    titulo: "Trámite de Título Profesional",
+    pasos: "1. Solicitar en Secretaría la modalidad de titulación. 2. Presentar los requisitos según la modalidad elegida. 3. Seguir el cronograma establecido por la facultad."
+  }
+];
 
 export default function TramitesPage() {
   const [copied, setCopied] = useState(false);
@@ -105,12 +58,57 @@ export default function TramitesPage() {
           <div className="h-0.5 w-10 bg-[#f2d785]" />
         </header>
 
-        <div className="grid gap-10 md:grid-cols-2 md:gap-12 items-center">
-          <div className="space-y-8">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-12 items-start">
+          <div className="space-y-8 md:col-span-7">
+            <div className="space-y-6">
+              <div className="flex items-center gap-3">
+                <h2 className="text-xl font-bold uppercase tracking-[0.04em] text-foreground">
+                  Trámites Frecuentes
+                </h2>
+                <div className="h-px flex-1 bg-black/10" />
+              </div>
+
+              <div className="space-y-4">
+                {TRAMITES_FRECUENTES.map((tramite, i) => (
+                  <div
+                    key={i}
+                    className="rounded-[1.25rem] border border-black/10 bg-white p-6 shadow-[0_8px_24px_rgba(13,13,13,0.06)] space-y-3"
+                  >
+                    <div className="flex items-start gap-3">
+                      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f2d785]">
+                        <ChevronRight className="h-4 w-4 text-[#0d0d0d]" />
+                      </div>
+                      <h3 className="text-base font-bold text-foreground">{tramite.titulo}</h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-foreground/65 pl-11">
+                      {tramite.pasos}
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="rounded-[1.25rem] border border-[#d94e5a]/20 bg-white p-5 shadow-[0_8px_24px_rgba(13,13,13,0.06)]">
+                <p className="text-sm leading-relaxed text-foreground/75">
+                  Descarga el{" "}
+                  <a
+                    href="/documentos/FUT.pdf"
+                    download
+                    className="inline-flex items-center gap-1 font-bold text-[#d94e5a] underline underline-offset-4 decoration-2 decoration-[#d94e5a]/30 hover:decoration-[#d94e5a] transition-all"
+                  >
+                    <FileText className="h-4 w-4" />
+                    FUT
+                  </a>{" "}
+                  (Formato Único de Trámite) necesario para iniciar tus solicitudes.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 space-y-6">
             <div className="rounded-[1.5rem] border border-black/10 bg-white p-8 shadow-[0_16px_36px_rgba(13,13,13,0.08)] space-y-6">
               <p className="text-[15px] leading-8 text-foreground/78">
-                La Escuela de Arquitectura está atenta a lo que necesites con los trámites, 
-                comunícate con la secretaría de Escuela.
+                Para trámites más complejos o consultas especiales, acércate a la{" "}
+                <strong>Secretaría de la Escuela de Arquitectura</strong>.
               </p>
               
               <div className="space-y-4">
@@ -143,39 +141,6 @@ export default function TramitesPage() {
                   </div>
                 </div>
               </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="relative h-40 overflow-hidden rounded-[1.5rem] border border-black/10">
-                <Image 
-                  src="/Impacto (1).jpg" 
-                  alt="Oficina de Arquitectura 1" 
-                  fill 
-                  className="object-cover transition-transform duration-500 hover:scale-110"
-                />
-              </div>
-              <div className="relative h-40 overflow-hidden rounded-[1.5rem] border border-black/10">
-                <Image 
-                  src="/Impacto (2).jpg" 
-                  alt="Oficina de Arquitectura 2" 
-                  fill 
-                  className="object-cover transition-transform duration-500 hover:scale-110"
-                />
-              </div>
-            </div>
-          </div>
-
-          <div className="relative h-[450px] overflow-hidden rounded-[1.5rem] border border-black/10 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-            <Image 
-              src="/arqui-banner.jpeg" 
-              alt="Secretaría de Arquitectura" 
-              fill 
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-8">
-              <p className="text-white text-sm italic">
-                "Comprometidos con tu formación académica y profesional."
-              </p>
             </div>
           </div>
         </div>
