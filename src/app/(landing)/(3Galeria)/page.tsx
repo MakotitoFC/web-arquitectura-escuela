@@ -4,7 +4,7 @@ import React, { Suspense, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
-import { Search, Filter, ArrowRight, BookOpen, Calendar as CalendarIcon, Layers, Grid, Files } from "lucide-react";
+import { Search, Filter, ArrowRight, BookOpen, Calendar as CalendarIcon, Layers, Grid, Files, ExternalLink } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 // Datos combinados de las sub-secciones (muestra)
@@ -15,6 +15,7 @@ const GALLERY_ITEMS = [
         title: 'La arquitectura del agua en el desierto costero',
         date: '15 Marzo, 2024',
         description: 'Estudio sobre las técnicas prehispánicas de manejo hídrico y su aplicación en el diseño urbano contemporáneo.',
+        link: "#",
         slides: [
             {
                 image: '/Impacto (3).jpg',
@@ -36,6 +37,7 @@ const GALLERY_ITEMS = [
         title: 'Exposición: Visiones Urbanas Trujillo 2050',
         date: '25 Abril, 2024',
         description: 'Una mirada prospectiva sobre el crecimiento de nuestra metrópoli. Maquetas y paneles presentados por estudiantes.',
+        link: "#",
         slides: [
             {
                 image: '/arqui-banner.jpeg',
@@ -57,6 +59,7 @@ const GALLERY_ITEMS = [
         title: 'Propuesta: Regeneración del centro histórico',
         date: '10 Enero, 2024',
         description: 'Proyecto final de curso orientado a la recuperación de espacios públicos mediante micro-intervenciones.',
+        link: "#",
         slides: [
             {
                 image: '/Impacto (5).jpg',
@@ -211,24 +214,35 @@ function GaleriaContent() {
             {selectedItem && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
                     <div className="absolute inset-0 bg-black/90" onClick={() => { setSelectedItem(null); document.body.style.overflow='unset'; }} />
-                    <div className="relative w-full max-w-6xl bg-white rounded-[20px] overflow-hidden shadow-2xl p-6">
-                        <button onClick={() => { setSelectedItem(null); document.body.style.overflow='unset'; }} className="absolute top-6 right-6 z-10 p-2 bg-black/10 rounded-full">×</button>
-                        <div className="grid md:grid-cols-2 gap-6">
-                            <div className="relative h-72 md:h-auto rounded-lg overflow-hidden bg-black">
-                                <Image src={selectedItem.slides[currentImgIndex].image} alt={selectedItem.title} fill className="object-cover" />
-                            </div>
-                            <div className="p-6 flex flex-col gap-6">
+                    <div className="relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-[20px] bg-white shadow-2xl md:grid md:max-h-[85vh] md:grid-cols-2">
+                        <button onClick={() => { setSelectedItem(null); document.body.style.overflow='unset'; }} className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/10 text-xl transition-colors hover:bg-black/20 md:right-6 md:top-6">×</button>
+
+                        <div className="relative h-72 shrink-0 md:h-full">
+                            <Image src={selectedItem.slides[currentImgIndex].image} alt={selectedItem.title} fill className="object-cover" />
+                        </div>
+
+                        <div className="overflow-y-auto p-6 md:p-10">
+                            <div className="space-y-6">
                                 <div>
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">{selectedItem.category}</span>
-                                    <h2 className="text-3xl font-black uppercase mt-2">{selectedItem.title}</h2>
+                                    <h2 className="mt-2 text-2xl font-black uppercase leading-tight md:text-3xl">{selectedItem.title}</h2>
                                 </div>
-                                <p className="text-base text-slate-600 leading-relaxed">{selectedItem.description}</p>
-                                <p className="text-sm font-medium text-slate-500 leading-relaxed">
-                                    {selectedItem.slides[currentImgIndex].description}
-                                </p>
-                                <div className="flex items-center gap-3">
+
+                                <p className="text-sm leading-relaxed text-slate-600 md:text-base">{selectedItem.description}</p>
+
+                                <a
+                                    href={selectedItem.link}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-slate-50 px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.14em] text-[#d94e5a] transition-colors hover:bg-[#d94e5a] hover:text-white"
+                                >
+                                    <ExternalLink className="h-3.5 w-3.5" />
+                                    Ver proyecto
+                                </a>
+
+                                <div className="flex flex-wrap items-center gap-3">
                                     {selectedItem.slides.map((slide, i) => (
-                                        <button key={slide.image} onClick={() => setCurrentImgIndex(i)} className={`relative w-12 h-12 rounded-md overflow-hidden border ${currentImgIndex===i? 'ring-2 ring-black' : 'border-black/10'}`}>
+                                        <button key={slide.image} onClick={() => setCurrentImgIndex(i)} className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 transition-all md:h-16 md:w-16 ${currentImgIndex === i ? 'border-[#d94e5a] ring-1 ring-[#d94e5a]' : 'border-black/10 opacity-70 hover:opacity-100'}`}>
                                             <Image src={slide.image} alt={`thumb-${i}`} fill className="object-cover" />
                                         </button>
                                     ))}
@@ -253,6 +267,7 @@ type GalleryItem = {
     title: string;
     date: string;
     description: string;
+    link: string;
     slides: GallerySlide[];
 };
 

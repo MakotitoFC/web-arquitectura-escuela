@@ -3,16 +3,9 @@
 import React, { Suspense, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
-import { Search, Filter, ArrowRight, X, Calendar, Clock } from "lucide-react";
+import { Search, Filter, ArrowRight, X, Calendar, User } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import useEmblaCarousel from "embla-carousel-react";
-import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-} from "@/components/ui/dialog";
 
 const HERO_SLIDES = [
     {
@@ -39,7 +32,9 @@ const NEWS_DATA = [
         date: "04/12/2024",
         description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
         image: "/Impacto (2).jpg",
-        fullCategory: "Eventos"
+        fullCategory: "Eventos",
+        autor: "Redacción FA-UNT",
+        cuerpo: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur."
     },
     {
         id: 2,
@@ -48,7 +43,9 @@ const NEWS_DATA = [
         date: "20/11/2024",
         description: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
         image: "/Impacto (3).jpg",
-        fullCategory: "Premios"
+        fullCategory: "Premios",
+        autor: "Redacción FA-UNT",
+        cuerpo: "At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae."
     },
     {
         id: 3,
@@ -57,7 +54,9 @@ const NEWS_DATA = [
         date: "06/11/2024",
         description: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
         image: "/Impacto (4).jpg",
-        fullCategory: "Eventos"
+        fullCategory: "Eventos",
+        autor: "Redacción FA-UNT",
+        cuerpo: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam."
     },
     {
         id: 4,
@@ -66,7 +65,9 @@ const NEWS_DATA = [
         date: "01/11/2024",
         description: "Sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.",
         image: "/Impacto (5).jpg",
-        fullCategory: "Anuncios Oficiales"
+        fullCategory: "Anuncios Oficiales",
+        autor: "Redacción FA-UNT",
+        cuerpo: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur."
     },
     {
         id: 5,
@@ -75,7 +76,9 @@ const NEWS_DATA = [
         date: "25/10/2024",
         description: "Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae.",
         image: "/Impacto (6).jpg",
-        fullCategory: "Anuncios Oficiales"
+        fullCategory: "Anuncios Oficiales",
+        autor: "Redacción FA-UNT",
+        cuerpo: "Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
     },
     {
         id: 6,
@@ -84,7 +87,9 @@ const NEWS_DATA = [
         date: "15/10/2024",
         description: "Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
         image: "/Impacto (7).jpg",
-        fullCategory: "Premios"
+        fullCategory: "Premios",
+        autor: "Redacción FA-UNT",
+        cuerpo: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt."
     },
 ];
 
@@ -144,7 +149,7 @@ function NoticiasContent() {
     });
 
     return (
-        <main className={`min-h-screen bg-white font-sans text-[#333] transition-all duration-500 ${selectedNews ? 'blur-md' : 'blur-0'}`}>
+        <main className="min-h-screen bg-white font-sans text-[#333]">
 
             <section className="relative w-full h-[60vh] md:h-[80vh] overflow-hidden" ref={emblaRef}>
                 <div className="flex h-full">
@@ -271,79 +276,62 @@ function NoticiasContent() {
                 )}
             </section>
 
-            <Dialog open={!!selectedNews} onOpenChange={(open) => !open && setSelectedNews(null)}>
-                <DialogContent className="max-w-[95vw] lg:max-w-7xl p-0 overflow-hidden rounded-[20px] border-none shadow-2xl bg-white focus:outline-none">
-                    {selectedNews && (
-                        <div className="flex flex-col lg:flex-row h-full max-h-[92vh] overflow-hidden">
-                            <div className="relative w-full lg:w-[55%] h-[35vh] lg:h-auto overflow-hidden">
-                                <Image
-                                    src={selectedNews.image}
-                                    alt={selectedNews.title}
-                                    fill
-                                    className="object-cover transition-transform duration-1000 hover:scale-105"
-                                />
-                                <div className="absolute top-8 left-8">
-                                    <span className="bg-white/95 backdrop-blur-md px-6 py-2.5 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] shadow-2xl">
-                                        {selectedNews.fullCategory}
-                                    </span>
-                                </div>
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+            {/* Modal de noticia */}
+            {selectedNews && (
+                <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
+                    <div className="absolute inset-0 bg-black/90" onClick={() => setSelectedNews(null)} />
+                    <div className="relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-[20px] bg-white shadow-2xl md:grid md:h-[85vh] md:max-h-[85vh] md:grid-cols-2">
+                        <button onClick={() => setSelectedNews(null)} className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/10 text-xl transition-colors hover:bg-black/20 md:right-6 md:top-6">×</button>
+
+                        <div className="relative h-72 shrink-0 md:h-full">
+                            <Image src={selectedNews.image} alt={selectedNews.title} fill className="object-cover" />
+                            <div className="absolute left-6 top-6">
+                                <span className="rounded-2xl bg-white/95 px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl backdrop-blur-md">
+                                    {selectedNews.fullCategory}
+                                </span>
                             </div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+                        </div>
 
-                            <div className="w-full lg:w-[45%] p-10 lg:p-16 overflow-y-auto bg-white flex flex-col gap-10 [&::-webkit-scrollbar]:hidden [scrollbar-width:none] [-ms-overflow-style:none]">
-                                <div className="flex flex-col gap-4">
+                        <div className="overflow-y-auto md:h-full p-6 md:p-10">
+                            <div className="space-y-6">
+                                <div>
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">
-                                        Facultad de Arquitectura / {selectedNews.fullCategory}
+                                        {selectedNews.category}
                                     </span>
-
-                                    <DialogHeader className="p-0 text-left">
-                                        {/* 2. Titular */}
-                                        <DialogTitle className="text-4xl md:text-5xl lg:text-6xl font-black leading-[0.95] tracking-tighter uppercase italic text-[#111]">
-                                            {selectedNews.title}
-                                        </DialogTitle>
-                                    </DialogHeader>
+                                    <h2 className="mt-2 text-2xl font-black uppercase leading-tight md:text-3xl">
+                                        {selectedNews.title}
+                                    </h2>
                                 </div>
 
-                                <div className="border-l-4 border-black pl-6 py-2">
-                                    <p className="text-xl md:text-2xl font-bold text-[#333] leading-tight tracking-tight">
+                                <div className="border-l-4 border-black pl-4">
+                                    <p className="text-base font-bold leading-relaxed text-[#333] md:text-lg">
                                         {selectedNews.description}
                                     </p>
                                 </div>
 
-                                <div className="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest pb-6 border-b border-slate-100">
-                                    <div className="flex items-center gap-4">
-                                        <div className="flex items-center gap-2">
-                                            <Calendar className="w-3.5 h-3.5" /> {selectedNews.date}
-                                        </div>
-                                        <span className="w-1 h-1 bg-slate-300 rounded-full" />
-                                        <span>Redacción FA-UNT</span>
-                                    </div>
+                                <div className="flex flex-wrap items-center gap-4 text-[10px] font-black uppercase tracking-widest text-slate-400">
                                     <div className="flex items-center gap-2">
-                                        <Clock className="w-3.5 h-3.5" /> 5 min lectura
+                                        <Calendar className="h-3.5 w-3.5" />
+                                        {selectedNews.date}
+                                    </div>
+                                    <span className="h-1 w-1 rounded-full bg-slate-300" />
+                                    <div className="flex items-center gap-2">
+                                        <User className="h-3.5 w-3.5" />
+                                        {selectedNews.autor}
                                     </div>
                                 </div>
 
-                                <div className="space-y-6 text-slate-600 text-base md:text-lg leading-relaxed font-medium first-letter:text-5xl first-letter:font-black first-letter:text-black first-letter:mr-3 first-letter:float-left">
-                                    <p>
-                                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-                                        Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-                                        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-                                    </p>
-                                    <p>
-                                        Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium,
-                                        totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
-                                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.
-                                    </p>
-                                    <p>
-                                        Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus,
-                                        omnis voluptas assumenda est, omnis dolor repellendus.
-                                    </p>
+                                <div className="space-y-4 text-sm leading-relaxed text-slate-600 md:text-base">
+                                    {selectedNews.cuerpo.split('\n').map((parrafo, i) => (
+                                        <p key={i}>{parrafo}</p>
+                                    ))}
                                 </div>
                             </div>
                         </div>
-                    )}
-                </DialogContent>
-            </Dialog>
+                    </div>
+                </div>
+            )}
         </main>
     );
 }
