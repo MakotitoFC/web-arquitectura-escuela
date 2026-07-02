@@ -171,17 +171,17 @@ const defaultNavigationLinks: Navbar02NavItem[] = [
     type: 'description',
     items: [
       {
-        href: '/anuncios-oficiales',
+        href: '/noticias?categoria=Anuncios Oficiales',
         label: 'Anuncios oficiales',
         description: 'Comunicados y avisos institucionales.',
       },
       {
-        href: '/eventos',
+        href: '/noticias?categoria=Eventos',
         label: 'Eventos',
         description: 'Actividades y eventos proximos.',
       },
       {
-        href: '/premios',
+        href: '/noticias?categoria=Premios',
         label: 'Premios',
         description: 'Reconocimientos y logros destacados.',
       },

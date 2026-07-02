@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { Search, Filter, ArrowRight, X, Calendar, Clock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import useEmblaCarousel from "embla-carousel-react";
@@ -92,9 +93,18 @@ const CATEGORIES = ["Todos", "Anuncios Oficiales", "Eventos", "Premios"];
 export default function NoticiasPage() {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const [activeCategory, setActiveCategory] = useState("Todos");
+    const searchParams = useSearchParams();
+    const [activeCategory, setActiveCategory] = useState(() => {
+        const category = searchParams.get("categoria");
+        return CATEGORIES.includes(category ?? "") ? category ?? "Todos" : "Todos";
+    });
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedNews, setSelectedNews] = useState<typeof NEWS_DATA[0] | null>(null);
+
+    useEffect(() => {
+        const category = searchParams.get("categoria");
+        setActiveCategory(CATEGORIES.includes(category ?? "") ? category ?? "Todos" : "Todos");
+    }, [searchParams]);
 
     useEffect(() => {
         if (!emblaApi) return;

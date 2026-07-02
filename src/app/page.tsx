@@ -43,25 +43,25 @@ const NEWS = [
     category: "Eventos",
     title: "Exposición: Visiones Urbanas Trujillo 2050",
     date: "25 Abril, 2025",
-    href: "/eventos",
+    href: "/noticias?categoria=Eventos",
   },
   {
     category: "Premios",
     title: "Estudiante FAU gana primer lugar en concurso nacional de diseño urbano",
     date: "10 Abril, 2025",
-    href: "/premios",
+    href: "/noticias?categoria=Premios",
   },
   {
     category: "Investigaciones",
     title: "Publicación: Arquitectura del agua en el desierto costero peruano",
     date: "15 Marzo, 2025",
-    href: "/investigaciones",
+    href: "/galeria?categoria=Investigaciones",
   },
   {
     category: "Anuncios Oficiales",
     title: "Matrícula Semestre 2025-I: fechas y procedimiento",
     date: "01 Marzo, 2025",
-    href: "/anuncios-oficiales",
+    href: "/noticias?categoria=Anuncios Oficiales",
   },
 ];
 
@@ -82,7 +82,7 @@ const PROGRAMS = [
     description:
       "Líneas de investigación activas en urbanismo sostenible, patrimonio, representación gráfica y tecnología.",
     link: "Ver investigaciones →",
-    href: "/investigaciones",
+    href: "/galeria?categoria=Investigaciones",
   },
   {
     number: "03",
@@ -100,25 +100,25 @@ const GALLERY = [
     title: "Investigaciones",
     tone: "from-[#5a7f6d] to-[#8ebfa8]",
     shape: "house",
-    href: "/investigaciones",
+    href: "/galeria?categoria=Investigaciones",
   },
   {
     title: "Seminarios",
     tone: "from-[#5d3f45] to-[#d94e5a]/55",
     shape: "circle",
-    href: "/seminarios",
+    href: "/galeria?categoria=Seminarios",
   },
   {
     title: "Trabajos académicos",
     tone: "from-[#324862] to-[#5d81aa]",
     shape: "window",
-    href: "/trabajos-academicos",
+    href: "/galeria?categoria=Trabajos Académicos",
   },
   {
     title: "Tesis & proyectos",
     tone: "from-[#6d5a30] to-[#f2d785]/70",
     shape: "triangle",
-    href: "/investigaciones",
+    href: "/galeria?categoria=Trabajos Académicos",
   },
 ];
 
@@ -340,7 +340,7 @@ export default function Home() {
         </div>
 
         <div className="grid md:grid-cols-[2fr_1fr]">
-          <Link href="/anuncios-oficiales" className="block border-b border-black/10 md:border-b-0 md:border-r md:border-black/10">
+          <Link href="/noticias?categoria=Anuncios Oficiales" className="block border-b border-black/10 md:border-b-0 md:border-r md:border-black/10">
             <div className="relative min-h-[320px] overflow-hidden bg-[linear-gradient(135deg,#2d4a3a_0%,#8ebfa8_100%)]">
               <div className="absolute inset-0 opacity-30">
                 <svg viewBox="0 0 500 320" className="h-full w-full">

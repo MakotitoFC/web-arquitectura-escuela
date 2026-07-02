@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
 import { Search, Filter, ArrowRight, BookOpen, Calendar as CalendarIcon, Layers, Grid, Files } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -88,10 +89,19 @@ const CATEGORIES = [
 export default function GaleriaPage() {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
     const [selectedIndex, setSelectedIndex] = useState(0);
-    const [activeCategory, setActiveCategory] = useState('Todos');
+    const searchParams = useSearchParams();
+    const [activeCategory, setActiveCategory] = useState(() => {
+        const category = searchParams.get('categoria');
+        return CATEGORIES.some((item) => item.key === category) ? category : 'Todos';
+    });
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedItem, setSelectedItem] = useState<typeof GALLERY_ITEMS[0] | null>(null);
     const [currentImgIndex, setCurrentImgIndex] = useState(0);
+
+    useEffect(() => {
+        const category = searchParams.get('categoria');
+        setActiveCategory(CATEGORIES.some((item) => item.key === category) ? category : 'Todos');
+    }, [searchParams]);
 
     useEffect(() => {
         if (!emblaApi) return;

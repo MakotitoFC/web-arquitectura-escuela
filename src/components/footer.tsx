@@ -31,8 +31,8 @@ const sections: FooterSection[] = [
         title: "Explorar",
         links: [
             { href: "/noticias", label: "Noticias" },
-            { href: "/trabajos-academicos", label: "Galería" },
-            { href: "/investigaciones", label: "Investigación" },
+            { href: "/galeria", label: "Galería" },
+            { href: "/galeria?categoria=Investigaciones", label: "Investigación" },
         ],
     },
 ];
@@ -53,11 +53,7 @@ export function Footer({ children }: FooterProps) {
                     {children && <div className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#f5f3ee]/45">{children}</div>}
                 </div>
 
-                <div className="hidden flex-1 justify-center md:flex">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-[#f5f3ee]/45">
-                        Escuela de Arquitectura y Urbanismo — Universidad Nacional de Trujillo
-                    </p>
-                </div>
+                
 
                 <div className="flex gap-6 text-[10px] font-medium uppercase tracking-[0.12em] text-[#f5f3ee]/55">
                     <a href="#" className="transition-colors hover:text-[#f5f3ee]">Contacto</a>
