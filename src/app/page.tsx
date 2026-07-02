@@ -211,11 +211,15 @@ export default function Home() {
         {SLIDES.map((slide, index: number) => {
           const isActive = index === currentSlide;
 
+          if (!isActive) {
+            return null;
+          }
+
           return (
             <div
               key={index}
-              className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${isActive ? 'opacity-100' : 'opacity-0'}`}
-              aria-hidden={isActive ? 'false' : 'true'}
+              className="relative transition-opacity duration-700 ease-in-out"
+              aria-hidden="false"
             >
               <div className="grid md:h-full md:min-h-[74vh] md:grid-cols-2 lg:min-h-[78vh]">
                 <div className="flex flex-col justify-between border-b border-black/10 px-6 py-6 md:border-b-0 md:border-r md:px-10 md:py-12 lg:px-10 lg:py-14">
@@ -309,9 +313,7 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="border-b border-black/10 px-6 py-3 md:px-10 lg:px-10">
-        <p className="text-[9px] uppercase tracking-[0.18em] text-black/45">Carrusel institucional</p>
-      </div>
+
 
       <section className="border-b border-black/10">
         <div className="grid md:grid-cols-4">
