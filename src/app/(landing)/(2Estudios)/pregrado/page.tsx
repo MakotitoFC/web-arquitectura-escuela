@@ -21,10 +21,10 @@ import { useState } from "react";
 
 // COLORES SEGÚN TIPO DE CURSO
 const COLOR_TIPOS = {
-  general: "bg-yellow-500",
-  especifico: "bg-blue-600",
-  especialidad: "bg-purple-600",
-  electivo: "bg-green-600",
+  general: "bg-[#f2d785] text-[#0d0d0d]",
+  especifico: "bg-[#8ebfa8] text-[#0d0d0d]",
+  especialidad: "bg-[#d94e5a] text-white",
+  electivo: "bg-[#5a7f6d] text-white",
 };
 
 // MALLA CURRICULAR (10 ciclos = 5 años)
@@ -359,7 +359,7 @@ export default function Page() {
             {/* Mosaico de imágenes */}
             {/* Mosaico interactivo */}
             {/* Mosaico interactivo */}
-            <div className="grid grid-cols-3 gap-4 mt-10">
+            <div className="grid grid-cols-1 gap-4 mt-10 md:grid-cols-3">
               {[
                 {
                   src: "/Impacto (1).jpg",
@@ -425,13 +425,13 @@ export default function Page() {
           transition-all duration-500 
           bg-black/70 
           flex flex-col justify-center 
-          px-6 text-white
+          px-6 text-[#f5f3ee]
           overflow-hidden
           opacity-0 group-hover:opacity-100
         "
                   >
-                    <h4 className="text-lg font-bold mb-1">{item.titulo}</h4>
-                    <p className="text-sm opacity-90">{item.desc}</p>
+                    <h4 className="mb-1 text-lg font-bold text-[#f5f3ee] drop-shadow-sm">{item.titulo}</h4>
+                    <p className="text-sm text-[#f5f3ee]/90 drop-shadow-sm">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -499,7 +499,7 @@ export default function Page() {
                           {ciclo.cursos.map((curso, idx) => (
                             <div
                               key={idx}
-                              className={`${COLOR_TIPOS[curso.tipo]} text-white rounded-[0.75rem] p-3`}
+                                className={`${COLOR_TIPOS[curso.tipo]} rounded-[0.75rem] p-3`}
                             >
                               <p className="font-semibold text-sm">{curso.nombre}</p>
                               <p className="text-[11px] opacity-80">{curso.codigo} / {curso.creditos} créditos</p>
@@ -534,10 +534,10 @@ export default function Page() {
             <div className="mt-10 text-center">
               <h3 className="font-bold text-lg mb-4 uppercase tracking-[0.06em]">Leyenda</h3>
               <div className="flex justify-center gap-6 flex-wrap">
-                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-yellow-500" /> Curso General</span>
-                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-blue-600" /> Curso Específico</span>
-                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-purple-600" /> Especialidad</span>
-                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-green-600" /> Electivo</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#f2d785]" /> Curso General</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#8ebfa8]" /> Curso Específico</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#d94e5a]" /> Especialidad</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#2d4a3e]" /> Electivo</span>
               </div>
             </div>
           </div>

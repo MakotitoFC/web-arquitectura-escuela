@@ -151,7 +151,7 @@ export default function InstalacionesEscuelaPage() {
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-300">
                     <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={closeModal} />
                     
-                    <div className="relative flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl md:grid md:h-[90vh] md:max-h-[90vh] md:min-h-0 md:grid-cols-12 md:items-stretch">
+                    <div className="relative flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl md:grid md:h-[90vh] md:max-h-[90vh] md:min-h-0 md:grid-cols-12 md:items-stretch md:[grid-template-rows:4fr_1fr]">
                         <button 
                             onClick={closeModal}
                             className="absolute right-4 top-4 z-[110] rounded-full bg-black/10 p-2 transition-colors hover:bg-black/20 md:right-6 md:top-6"
@@ -159,7 +159,7 @@ export default function InstalacionesEscuelaPage() {
                             <X className="h-5 w-5 text-black md:h-6 md:w-6" />
                         </button>
 
-                        <div className="group/slider relative h-[300px] shrink-0 bg-black md:col-span-7 md:h-full">
+                        <div className="group/slider relative h-[300px] shrink-0 bg-black md:col-span-7 md:row-span-2 md:h-full">
                             <Image 
                                 src={selectedEnv.images[currentImgIndex]} 
                                 alt={selectedEnv.title} 
@@ -186,7 +186,7 @@ export default function InstalacionesEscuelaPage() {
                             </div>
                         </div>
 
-                        <div className="modal-scrollbar min-h-0 h-full overflow-y-auto bg-[#fdfaf1] p-6 [-webkit-overflow-scrolling:touch] md:col-span-5 md:self-stretch md:p-12 md:overflow-y-scroll md:pr-10">
+                        <div className="modal-scrollbar min-h-0 h-full overflow-y-auto bg-[#fdfaf1] p-6 [-webkit-overflow-scrolling:touch] md:col-span-5 md:row-start-2 md:self-stretch md:p-12 md:overflow-y-scroll md:pr-10">
                             <div className="space-y-8 md:space-y-10">
                                 <div className="space-y-3 md:space-y-4">
                                     <h3 className="text-2xl font-bold uppercase leading-tight text-black md:text-3xl">{selectedEnv.title}</h3>
