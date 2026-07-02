@@ -23,9 +23,7 @@ const INSTALLATIONS = [
             "/Impacto (3).jpg"
         ],
         annexes: [
-            { name: "Reglamento de Uso", file: "#", size: "1.2 MB" },
-            { name: "Especificaciones Técnicas", file: "#", size: "0.8 MB" },
-            { name: "Horarios de Reserva", file: "#", size: "0.5 MB" }
+            { name: "Documento PDF", file: "#", size: "1.2 MB" }
         ]
     },
     {
@@ -39,8 +37,7 @@ const INSTALLATIONS = [
             "/Impacto (6).jpg"
         ],
         annexes: [
-            { name: "Normas de Seguridad", file: "#", size: "1.5 MB" },
-            { name: "Guía de Materiales", file: "#", size: "2.1 MB" }
+            { name: "Documento PDF", file: "#", size: "1.5 MB" }
         ]
     },
     {
@@ -54,8 +51,7 @@ const INSTALLATIONS = [
             "/banner.jpeg"
         ],
         annexes: [
-            { name: "Catálogo de Tesis", file: "#", size: "3.4 MB" },
-            { name: "Guía de Investigación", file: "#", size: "1.1 MB" }
+            { name: "Documento PDF", file: "#", size: "3.4 MB" }
         ]
     },
 ];
@@ -155,7 +151,7 @@ export default function InstalacionesEscuelaPage() {
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-300">
                     <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" onClick={closeModal} />
                     
-                    <div className="relative flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl md:grid md:max-h-[90vh] md:grid-cols-12">
+                    <div className="relative flex max-h-[95vh] w-full max-w-6xl flex-col overflow-hidden rounded-[1.75rem] bg-white shadow-2xl md:grid md:h-[90vh] md:max-h-[90vh] md:min-h-0 md:grid-cols-12 md:items-stretch">
                         <button 
                             onClick={closeModal}
                             className="absolute right-4 top-4 z-[110] rounded-full bg-black/10 p-2 transition-colors hover:bg-black/20 md:right-6 md:top-6"
@@ -190,7 +186,7 @@ export default function InstalacionesEscuelaPage() {
                             </div>
                         </div>
 
-                        <div className="min-h-0 h-full overflow-y-auto bg-[#fdfaf1] p-6 md:col-span-5 md:p-12">
+                        <div className="modal-scrollbar min-h-0 h-full overflow-y-auto bg-[#fdfaf1] p-6 [-webkit-overflow-scrolling:touch] md:col-span-5 md:self-stretch md:p-12 md:overflow-y-scroll md:pr-10">
                             <div className="space-y-8 md:space-y-10">
                                 <div className="space-y-3 md:space-y-4">
                                     <h3 className="text-2xl font-bold uppercase leading-tight text-black md:text-3xl">{selectedEnv.title}</h3>

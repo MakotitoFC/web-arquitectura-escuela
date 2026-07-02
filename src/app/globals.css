@@ -192,4 +192,25 @@
 
   /* Utility to keep hero full-width while other pages use .page-container */
   .full-bleed { margin-left: calc(-1 * var(--tw-space-2)); margin-right: calc(-1 * var(--tw-space-2)); }
+
+  .modal-scrollbar {
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #8ebfa8 #f2ede0;
+  }
+
+  .modal-scrollbar::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  .modal-scrollbar::-webkit-scrollbar-track {
+    background: #f2ede0;
+  }
+
+  .modal-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #8ebfa8;
+    border-radius: 9999px;
+    border: 4px solid #f2ede0;
+    background-clip: content-box;
+  }
 }

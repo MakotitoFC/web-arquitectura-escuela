@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { Suspense, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
@@ -87,6 +87,14 @@ const CATEGORIES = [
 ];
 
 export default function GaleriaPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white flex items-center justify-center"><p className="text-sm font-medium text-slate-400">Cargando...</p></div>}>
+      <GaleriaContent />
+    </Suspense>
+  );
+}
+
+function GaleriaContent() {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
     const [selectedIndex, setSelectedIndex] = useState(0);
     const searchParams = useSearchParams();

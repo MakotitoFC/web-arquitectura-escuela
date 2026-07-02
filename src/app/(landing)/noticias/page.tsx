@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { Suspense, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { Search, Filter, ArrowRight, X, Calendar, Clock } from "lucide-react";
@@ -91,6 +91,14 @@ const NEWS_DATA = [
 const CATEGORIES = ["Todos", "Anuncios Oficiales", "Eventos", "Premios"];
 
 export default function NoticiasPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-[#f5f3ee] flex items-center justify-center"><p className="text-sm font-medium text-black/40">Cargando...</p></div>}>
+      <NoticiasContent />
+    </Suspense>
+  );
+}
+
+function NoticiasContent() {
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
     const [selectedIndex, setSelectedIndex] = useState(0);
     const searchParams = useSearchParams();

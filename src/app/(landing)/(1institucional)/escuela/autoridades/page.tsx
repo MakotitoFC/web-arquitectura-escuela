@@ -108,20 +108,7 @@ export default function AutoridadesEscuelaPage() {
                             </ul>
                         </div>
 
-                        <div className="rounded-[1.5rem] border border-black/10 bg-[#f9f4e8] p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0d0d0d]">
-                                Paginas relacionadas
-                            </p>
-                            <ul className="mt-3 space-y-2 text-sm text-foreground/72">
-                                {RESOURCES.map((resource) => (
-                                    <li key={resource.label}>
-                                        <a href={resource.href} className="underline-offset-4 hover:underline">
-                                            {resource.label}
-                                        </a>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                       
                     </aside>
                 </div>
             </section>
