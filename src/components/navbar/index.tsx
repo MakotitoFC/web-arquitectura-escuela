@@ -225,7 +225,7 @@ export const Navbar02 = React.forwardRef<HTMLElement, Navbar02Props>(
                 className={cn("w-full bg-transparent px-0 font-sans [&_*]:no-underline", className)}
                 {...props}
             >
-                <div className="container mx-auto flex h-12 max-w-screen-2xl items-center justify-center md:h-16">
+                <div className="container mx-auto flex h-12 max-w-screen-2xl items-center justify-start md:justify-center md:h-16">
                     {isMobile ? (
                         <Sheet>
                             <SheetTrigger asChild>

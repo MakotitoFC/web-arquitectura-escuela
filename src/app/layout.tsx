@@ -36,7 +36,7 @@ export default function RootLayout({
     <html lang="es" suppressHydrationWarning className={`${manrope.variable} ${libreBaskerville.variable}`}>
       <body className="antialiased bg-background text-foreground font-sans">
         <header className="sticky top-0 z-50 w-full border-b border-black/10 bg-[#f5f3ee]">
-          <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:py-4">
+          <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-3 md:justify-between md:py-4">
             <div className="flex shrink-0 items-center gap-3">
               <Image
                 src="/arqui-logo.svg"
@@ -52,7 +52,7 @@ export default function RootLayout({
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="hidden shrink-0 items-center gap-3 md:flex">
               <div className="hidden text-right text-[9px] font-bold uppercase leading-tight tracking-[0.1em] text-[#0d0d0d]/70 sm:block">
                 <span className="block">Universidad Nacional</span>
                 <span className="block">de Trujillo</span>
