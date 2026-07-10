@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 interface FooterLink {
@@ -57,7 +58,7 @@ export function Footer({ children }: FooterProps) {
 
                 <div className="flex gap-6 text-[10px] font-medium uppercase tracking-[0.12em] text-[#f5f3ee]/55">
                     <a href="#" className="transition-colors hover:text-[#f5f3ee]">Contacto</a>
-                    <a href="#" className="transition-colors hover:text-[#f5f3ee]">Intranet</a>
+                    <Link href="/admin/login" className="transition-colors hover:text-[#f5f3ee]">Intranet</Link>
                     <a href="#" className="transition-colors hover:text-[#f5f3ee]">Secretaría</a>
                 </div>
             </div>
