@@ -11,7 +11,7 @@ export default function LandingLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-4 px-4 py-3 md:justify-between md:py-4">
           <div className="flex shrink-0 items-center gap-3">
             <Image
-              src="/arqui-logo.svg"
+              src="/arqui-logo-sf.svg"
               alt="Logo Escuela de Arquitectura y Urbanismo"
               width={64}
               height={64}
