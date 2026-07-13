@@ -15,17 +15,17 @@ const SLIDE_DURATION = 7000;
 
 const SLIDES: Slide[] = [
   {
-    src: '/arqui-banner.jpeg',
+    src: '/arq1.jpg',
     title: 'Escuela de Arquitectura y Urbanismo',
     description: 'Innovacion, investigacion y compromiso con el entorno urbano.',
   },
   {
-    src: '/banner.jpeg',
+    src: '/arq2.jpg',
     title: 'Espacios para crear',
     description: 'Ambientes academicos y talleres disenados para potenciar tu creatividad.',
   },
   {
-    src: '/arqui-banner.jpeg',
+    src: '/arq3.jpg',
     title: 'Proyeccion internacional',
     description: 'Programas de movilidad y convenios con instituciones destacadas.',
   },

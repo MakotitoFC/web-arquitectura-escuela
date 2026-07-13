@@ -17,7 +17,7 @@ export default function FacultadPage() {
 
             <section className="relative h-[24vh] min-h-[220px] w-full overflow-hidden">
                 <Image
-                    src="/arqui-banner.jpeg"
+                    src="/Impacto (1).jpg"
                     alt="Banner Facultad de Ingenieria"
                     className="h-full w-full object-cover"
                     height={500}

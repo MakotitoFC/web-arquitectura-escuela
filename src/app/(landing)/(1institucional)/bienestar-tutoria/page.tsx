@@ -17,7 +17,7 @@ export default function BienestarTutoriaPage() {
 
       <section className="relative flex h-64 w-full items-center justify-center overflow-hidden">
         <Image
-          src="/arqui-banner.jpeg"
+          src="/ambiente.jpg"
           alt="Banner Bienestar y Tutoría"
           fill
           className="object-cover"

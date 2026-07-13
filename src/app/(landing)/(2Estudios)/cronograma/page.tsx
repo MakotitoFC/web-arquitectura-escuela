@@ -65,7 +65,7 @@ export default function PageCronograma() {
       {/* Banner */}
       <section className="relative h-[24vh] min-h-[220px] w-full overflow-hidden">
         <Image
-          src="/arqui-banner.jpeg"
+          src="/cronograma.jpg"
           alt="Banner Cronograma Académico"
           fill
           className="object-cover"

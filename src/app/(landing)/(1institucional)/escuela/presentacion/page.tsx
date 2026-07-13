@@ -11,8 +11,8 @@ export default function PresentacionEscuelaPage() {
 
             <section className="relative h-[24vh] min-h-[220px] w-full overflow-hidden">
                 <Image
-                    src="/arqui-banner.jpeg"
-                    alt="Banner Facultad de Ingenieria"
+                    src="/Impacto (2).jpg"
+                    alt="Banner Escuela de Arquitectura"
                     className="h-full w-full object-cover"
                     width={500}
                     height={500}

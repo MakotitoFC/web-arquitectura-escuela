@@ -79,7 +79,7 @@ export default function PageMovilidad() {
       {/* Banner */}
       <section className="relative h-[24vh] min-h-[220px] w-full overflow-hidden">
         <Image
-          src="/arqui-banner.jpeg"
+          src="/evento.jpg"
           alt="Banner Movilidad"
           fill
           className="object-cover"

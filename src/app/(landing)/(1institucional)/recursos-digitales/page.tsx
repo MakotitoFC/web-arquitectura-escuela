@@ -42,7 +42,7 @@ export default function RecursosDigitalesPage() {
 
       <section className="relative flex h-64 w-full items-center justify-center overflow-hidden">
         <Image
-          src="/arqui-banner.jpeg"
+          src="/equipo.jfif"
           alt="Banner Recursos Digitales"
           fill
           className="object-cover"

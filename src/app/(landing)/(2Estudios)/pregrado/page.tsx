@@ -8,14 +8,7 @@ const page = () => {
 */
 
 "use client";
-import {
-  Landmark,
-  Ruler,
-  Hammer,
-  Shield,
-  Palette,
-  Cpu
-} from "lucide-react";
+import { ClipboardList, HardHat, MapPin, ShieldCheck, Trees, Armchair } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -27,29 +20,39 @@ const COLOR_TIPOS = {
   electivo: "bg-[#5a7f6d] text-white",
 };
 
-// MALLA CURRICULAR (10 ciclos = 5 años)
+// MALLA CURRICULAR (10 ciclos = 5 años) — Malla 2018
 const MALLA_ARQ = [
   {
     anio: "1er Año",
     ciclos: [
       {
-        ciclo: "Nivel 1",
-        creditos: 18,
+        ciclo: "Ciclo I",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 1", codigo: "1ARC58", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Representación 1", codigo: "1ARC52", creditos: 3, tipo: "especifico" as const },
-          { nombre: "Introducción a la Arquitectura", codigo: "1ARC42", creditos: 3, tipo: "general" as const },
-          { nombre: "Matemáticas 1", codigo: "MAT116", creditos: 4, tipo: "general" as const },
+          { nombre: "Dibujo Arquitectónico I", codigo: "101", creditos: 4, tipo: "general" as const },
+          { nombre: "Introducción al Diseño Arquitectónico", codigo: "102", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Introducción al Análisis Matemático", codigo: "103", creditos: 4, tipo: "general" as const },
+          { nombre: "Desarrollo del Pensamiento Lógico Matemático", codigo: "104", creditos: 3, tipo: "general" as const },
+          { nombre: "Desarrollo Personal", codigo: "105", creditos: 3, tipo: "general" as const },
+          { nombre: "Lectura Crítica y Redacción de Textos", codigo: "106", creditos: 3, tipo: "general" as const },
+          { nombre: "Música", codigo: "107", creditos: 1, tipo: "electivo" as const },
+          { nombre: "Liderazgo", codigo: "108", creditos: 1, tipo: "electivo" as const },
+          { nombre: "Comunicación Eficaz", codigo: "109", creditos: 1, tipo: "electivo" as const },
         ],
       },
       {
-        ciclo: "Nivel 2",
-        creditos: 18,
+        ciclo: "Ciclo II",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 2", codigo: "1ARC59", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Representación 2", codigo: "1ARC53", creditos: 3, tipo: "especifico" as const },
-          { nombre: "Matemáticas 2", codigo: "MAT146", creditos: 4, tipo: "general" as const },
-          { nombre: "Argumentación", codigo: "HUM113", creditos: 3, tipo: "general" as const },
+          { nombre: "Dibujo Arquitectónico II", codigo: "201", creditos: 4, tipo: "general" as const },
+          { nombre: "Diseño Arquitectónico I", codigo: "202", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Análisis Matemático", codigo: "203", creditos: 4, tipo: "general" as const },
+          { nombre: "Ética y Convivencia", codigo: "204", creditos: 3, tipo: "general" as const },
+          { nombre: "Sociedad, Cultura y Ecología", codigo: "205", creditos: 3, tipo: "general" as const },
+          { nombre: "Cultura Investigativa", codigo: "206", creditos: 3, tipo: "general" as const },
+          { nombre: "Danza", codigo: "207", creditos: 1, tipo: "electivo" as const },
+          { nombre: "Deporte", codigo: "208", creditos: 1, tipo: "electivo" as const },
+          { nombre: "TICs", codigo: "209", creditos: 1, tipo: "electivo" as const },
         ],
       },
     ],
@@ -59,23 +62,27 @@ const MALLA_ARQ = [
     anio: "2do Año",
     ciclos: [
       {
-        ciclo: "Nivel 3",
-        creditos: 18,
+        ciclo: "Ciclo III",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 3", codigo: "ARC223", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Representación 3", codigo: "1ARC54", creditos: 3, tipo: "especifico" as const },
-          { nombre: "Edificación y Sostenibilidad 1", codigo: "1ARC45", creditos: 4, tipo: "especialidad" as const },
-          { nombre: "Población y Territorio", codigo: "URB103", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Geometría Descriptiva", codigo: "301", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Diseño Arquitectónico II", codigo: "302", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Topografía y Planimetría", codigo: "303", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Física General", codigo: "304", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Diseño Urbano I", codigo: "305", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Territorio y Civilización Prehispánica", codigo: "306", creditos: 3, tipo: "especifico" as const },
         ],
       },
       {
-        ciclo: "Nivel 4",
-        creditos: 18,
+        ciclo: "Ciclo IV",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 4", codigo: "ARC224", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Estructuras 1", codigo: "1CIV95", creditos: 4, tipo: "especialidad" as const },
-          { nombre: "Representación 4", codigo: "1ARC55", creditos: 3, tipo: "especifico" as const },
-          { nombre: "Sistemas Formales", codigo: "1ARC47", creditos: 3, tipo: "general" as const },
+          { nombre: "Dibujo Arquitectónico III", codigo: "401", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Diseño Arquitectónico III", codigo: "402", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Acondicionamiento Ambiental", codigo: "403", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Orientación Estructural", codigo: "404", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Diseño Urbano II", codigo: "405", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Historia de la Arquitectura I", codigo: "406", creditos: 3, tipo: "especifico" as const },
         ],
       },
     ],
@@ -85,23 +92,28 @@ const MALLA_ARQ = [
     anio: "3er Año",
     ciclos: [
       {
-        ciclo: "Nivel 5",
-        creditos: 17,
+        ciclo: "Ciclo V",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 5", codigo: "ARC325", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Construcción 1", codigo: "1ARC60", creditos: 4, tipo: "especialidad" as const },
-          { nombre: "Estructuras 2", codigo: "1CIV120", creditos: 4, tipo: "especialidad" as const },
-          { nombre: "Historia de la Arquitectura 3", codigo: "1ARC61", creditos: 3, tipo: "general" as const },
+          { nombre: "Diseño Asistido por Computadora I", codigo: "501", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Diseño Arquitectónico IV", codigo: "502", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Construcción I", codigo: "503", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Estructura I", codigo: "504", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Diseño Urbano III", codigo: "505", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Historia de la Arquitectura II", codigo: "506", creditos: 3, tipo: "especifico" as const },
         ],
       },
       {
-        ciclo: "Nivel 6",
-        creditos: 18,
+        ciclo: "Ciclo VI",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 6", codigo: "ARC326", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Construcción 2", codigo: "1ARC62", creditos: 4, tipo: "especialidad" as const },
-          { nombre: "Instalaciones Eléctricas", codigo: "1ELE90", creditos: 3, tipo: "especialidad" as const },
-          { nombre: "Planificación Urbana", codigo: "URB210", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Diseño Asistido por Computadora II", codigo: "601", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Diseño Arquitectónico V", codigo: "602", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Construcción II", codigo: "603", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Estructuras II", codigo: "604", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Planeamiento Urbano I", codigo: "605", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Escultura Arquitectónica", codigo: "606", creditos: 3, tipo: "electivo" as const },
+          { nombre: "Fotografía y Pintura", codigo: "607", creditos: 3, tipo: "electivo" as const },
         ],
       },
     ],
@@ -111,23 +123,29 @@ const MALLA_ARQ = [
     anio: "4to Año",
     ciclos: [
       {
-        ciclo: "Nivel 7",
-        creditos: 18,
+        ciclo: "Ciclo VII",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 7", codigo: "ARC423", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Estructuras 3", codigo: "1CIV150", creditos: 4, tipo: "especialidad" as const },
-          { nombre: "Gestión del Proyecto Arquitectónico", codigo: "1ARC80", creditos: 3, tipo: "especialidad" as const },
-          { nombre: "Confort Ambiental", codigo: "1ARC75", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Diseño Arquitectónico VI", codigo: "701", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Construcción III", codigo: "702", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Construcción y Estructuras Especiales", codigo: "703", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Planeamiento Urbano II", codigo: "704", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Arquitectura Nacional", codigo: "705", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Arquitectura de Madera", codigo: "706", creditos: 3, tipo: "electivo" as const },
+          { nombre: "Arquitectura Paisajística", codigo: "707", creditos: 3, tipo: "electivo" as const },
         ],
       },
       {
-        ciclo: "Nivel 8",
-        creditos: 18,
+        ciclo: "Ciclo VIII",
+        creditos: 22,
         cursos: [
-          { nombre: "Taller 8", codigo: "ARC424", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Sostenibilidad Arquitectónica", codigo: "1ARC95", creditos: 4, tipo: "especialidad" as const },
-          { nombre: "Metodología de la Investigación", codigo: "1INV40", creditos: 3, tipo: "general" as const },
-          { nombre: "Electivo 1", codigo: "ELEC01", creditos: 3, tipo: "electivo" as const },
+          { nombre: "Marketing Inmobiliario", codigo: "801", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Metodología de la Investigación Científica", codigo: "802", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Diseño Arquitectónico VII", codigo: "803", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Acondicionamiento Tecnológico Ambiental", codigo: "804", creditos: 4, tipo: "especifico" as const },
+          { nombre: "Taller de Conservación del Patrimonio", codigo: "805", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Diseño de Interior y Mobiliario", codigo: "806", creditos: 3, tipo: "electivo" as const },
+          { nombre: "Infraestructura Ecológica", codigo: "807", creditos: 3, tipo: "electivo" as const },
         ],
       },
     ],
@@ -137,23 +155,31 @@ const MALLA_ARQ = [
     anio: "5to Año",
     ciclos: [
       {
-        ciclo: "Nivel 9",
-        creditos: 17,
+        ciclo: "Ciclo IX",
+        creditos: 31,
         cursos: [
-          { nombre: "Taller 9", codigo: "ARC523", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Paisajismo", codigo: "1ARC110", creditos: 3, tipo: "especialidad" as const },
-          { nombre: "Diseño de Interiores", codigo: "1ARC120", creditos: 3, tipo: "especialidad" as const },
-          { nombre: "Electivo 2", codigo: "ELEC02", creditos: 3, tipo: "electivo" as const },
+          { nombre: "Gestión de Proyectos I", codigo: "901", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Prácticas Pre-Profesionales I", codigo: "902", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Diseño Arquitectónico VIII - Tesis I", codigo: "903", creditos: 8, tipo: "especifico" as const },
+          { nombre: "Sem. Taller de Acondicionamiento y Tecnología Ambiental I", codigo: "904", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Construcción y Estructuras I", codigo: "905", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Urbanismo I", codigo: "906", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Arquitectura Contemporánea y Conservación I", codigo: "907", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Crítica y Teoría Arquitectónica I", codigo: "908", creditos: 3, tipo: "especialidad" as const },
         ],
       },
       {
-        ciclo: "Nivel 10",
-        creditos: 17,
+        ciclo: "Ciclo X",
+        creditos: 31,
         cursos: [
-          { nombre: "Taller 10", codigo: "ARC524", creditos: 8, tipo: "especifico" as const },
-          { nombre: "Gestión Profesional", codigo: "1ARC130", creditos: 3, tipo: "general" as const },
-          { nombre: "Electivo 3", codigo: "ELEC03", creditos: 3, tipo: "electivo" as const },
-          { nombre: "Electivo 4", codigo: "ELEC04", creditos: 3, tipo: "electivo" as const },
+          { nombre: "Gestión de Proyectos II", codigo: "1001", creditos: 3, tipo: "especifico" as const },
+          { nombre: "Prácticas Pre-Profesionales II", codigo: "1002", creditos: 5, tipo: "especifico" as const },
+          { nombre: "Diseño Arquitectónico IX - Tesis II", codigo: "1003", creditos: 8, tipo: "especifico" as const },
+          { nombre: "Sem. Taller de Acondicionamiento y Tecnología Ambiental II", codigo: "1004", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Construcción y Estructuras II", codigo: "1005", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Urbanismo II", codigo: "1006", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Arquitectura Contemporánea y Conservación II", codigo: "1007", creditos: 3, tipo: "especialidad" as const },
+          { nombre: "Sem. Taller de Crítica y Teoría Arquitectónica II", codigo: "1008", creditos: 3, tipo: "especialidad" as const },
         ],
       },
     ],
@@ -162,6 +188,7 @@ const MALLA_ARQ = [
 
 export default function Page() {
   const [activeTab, setActiveTab] = useState(1);
+  const [mallaIndex, setMallaIndex] = useState(0);
 
   return (
     <main className="w-full bg-[#f5f3ee] text-foreground">
@@ -174,7 +201,7 @@ export default function Page() {
       {/* Banner */}
       <section className="relative h-[24vh] min-h-[220px] w-full overflow-hidden">
         <Image
-          src="/arqui-banner.jpeg"
+          src="/Impacto (3).jpg"
           alt="Banner Arquitectura"
           fill
           className="object-cover"
@@ -198,8 +225,8 @@ export default function Page() {
         <div className="flex flex-wrap justify-center gap-4 border-b border-black/10 pb-6">
           {[
             { id: 1, label: "Información" },
-            { id: 2, label: "Temas Clave" },
-            { id: 3, label: "Impacto Social" },
+            { id: 2, label: "Perfil del Ingresante" },
+            { id: 3, label: "Perspectivas Ocupacionales" },
             { id: 4, label: "Perfil del Egresado" },
           ].map((tab) => (
             <button
@@ -251,6 +278,26 @@ export default function Page() {
               condiciones de equilibrio ecológico, sin dejar de lado la conservación de
               monumentos arquitectónicos para integrarlos al contexto contemporáneo.
             </p>
+
+            {/* Datos de la Carrera */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+              <div className="rounded-[1.25rem] border border-black/10 bg-white p-5 shadow-[0_4px_12px_rgba(13,13,13,0.06)] text-center">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#d94e5a] mb-1">Duración</p>
+                <p className="text-lg font-bold">10 Semestres</p>
+                <p className="text-sm text-foreground/60">Académicos</p>
+              </div>
+              <div className="rounded-[1.25rem] border border-black/10 bg-white p-5 shadow-[0_4px_12px_rgba(13,13,13,0.06)] text-center">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8ebfa8] mb-1">Grado</p>
+                <p className="text-lg font-bold">Bachiller</p>
+                <p className="text-sm text-foreground/60">en Arquitectura y Urbanismo</p>
+              </div>
+              <div className="rounded-[1.25rem] border border-black/10 bg-white p-5 shadow-[0_4px_12px_rgba(13,13,13,0.06)] text-center">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#f2d785] mb-1">Título</p>
+                <p className="text-lg font-bold">Arquitecto (a)</p>
+                <p className="text-sm text-foreground/60">Título Profesional</p>
+              </div>
+            </div>
+
             {/* Imagen decorativa */}
             <div className="w-full flex justify-center">
               <div className="overflow-hidden rounded-[1.5rem] border border-black/10">
@@ -280,165 +327,60 @@ export default function Page() {
 
         )}
 
-        {/* TAB 2 – Temas Clave con Tarjetas */}
+        {/* TAB 2 – Perfil del Ingresante */}
         {activeTab === 2 && (
           <div className="space-y-6 animate-fadeIn mt-8">
-            <h2 className="text-xl font-semibold">Temas y Competencias Clave</h2>
+            <h2 className="text-xl font-semibold">Perfil del Ingresante</h2>
 
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
+            <p className="text-justify leading-8 text-[15px] text-foreground/78">
+              El ingresante debe poseer las siguientes capacidades, actitudes y estar dispuesto a afrontar el desafío de su formación para incorporarse al aparato productivo del País. Posee un conjunto de atributos éticos, socio-afectivo, cognoscitivo y motores que le permitan alcanzar adecuadamente esta meta.
+            </p>
 
-              {/* Card 1 */}
-              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-                <Landmark className="h-8 w-8 text-[#d94e5a] mb-3" />
-                <h4 className="text-base font-semibold text-foreground mb-1">Infraestructura Moderna</h4>
-                <p className="text-sm leading-7 text-foreground/72">
-                  Construcciones con instalaciones civiles avanzadas y sistemas sanitarios y eléctricos de primera clase.
-                </p>
-              </div>
-
-              {/* Card 2 */}
-              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-                <Ruler className="h-8 w-8 text-[#d94e5a] mb-3" />
-                <h4 className="text-base font-semibold text-foreground mb-1">Análisis del Terreno</h4>
-                <p className="text-sm leading-7 text-foreground/72">
-                  Evaluación del terreno y recursos disponibles en zonas urbanas y rurales.
-                </p>
-              </div>
-
-              {/* Card 3 */}
-              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-                <Hammer className="h-8 w-8 text-[#d94e5a] mb-3" />
-                <h4 className="text-base font-semibold text-foreground mb-1">Diseño Constructivo</h4>
-                <p className="text-sm leading-7 text-foreground/72">
-                  Estructuras interiores y exteriores con materiales modernos y prefabricados.
-                </p>
-              </div>
-
-              {/* Card 4 */}
-              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-                <Shield className="h-8 w-8 text-[#d94e5a] mb-3" />
-                <h4 className="text-base font-semibold text-foreground mb-1">Seguridad y Normativa</h4>
-                <p className="text-sm leading-7 text-foreground/72">
-                  Seguridad en la construcción, seguridad vial y normativa técnica aplicada.
-                </p>
-              </div>
-
-              {/* Card 5 */}
-              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-                <Palette className="h-8 w-8 text-[#d94e5a] mb-3" />
-                <h4 className="text-base font-semibold text-foreground mb-1">Estilos Arquitectónicos</h4>
-                <p className="text-sm leading-7 text-foreground/72">
-                  Estilos, estructuras especiales y tendencias contemporáneas.
-                </p>
-              </div>
-
-              {/* Card 6 */}
-              <div className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
-                <Cpu className="h-8 w-8 text-[#d94e5a] mb-3" />
-                <h4 className="text-base font-semibold text-foreground mb-1">Tecnologías Digitales</h4>
-                <p className="text-sm leading-7 text-foreground/72">
-                  Visitas virtuales, modelado previo y herramientas digitales aplicadas al diseño.
-                </p>
-              </div>
-
+            <div className="space-y-4 mt-6">
+              {[
+                "Tiene disposición de adaptación a circunstancias imprevistas",
+                "Retiene mentalmente imágenes de objetos en el espacio",
+                "Establece analogías y las emplea como herramienta de potenciación de su creatividad",
+                "Conocimiento de expresión escrita, matemáticas, ingeniería básica, dibujo y diseño arquitectónico",
+                "Habilidades y destrezas para emplear las relaciones espaciales en la propuesta creativa de proyectos arquitectónicos",
+                "Capacidad de planificación y organización, trabajo en equipo, motivación por el autoaprendizaje en el ámbito de las enseñanzas técnicas y artísticas",
+              ].map((atributo, i) => (
+                <div key={i} className="flex items-start gap-3 rounded-[1.25rem] border border-black/10 bg-white p-4 shadow-[0_4px_12px_rgba(13,13,13,0.06)]">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#d94e5a] text-[11px] font-bold text-white">
+                    {i + 1}
+                  </span>
+                  <p className="text-[15px] leading-7 text-foreground/78">{atributo}</p>
+                </div>
+              ))}
             </div>
           </div>
         )}
 
-        {/* TAB 3 – Impacto Social */}
+        {/* TAB 3 – Perspectivas Ocupacionales */}
         {activeTab === 3 && (
           <div className="space-y-6 animate-fadeIn mt-8">
-            <h2 className="text-xl font-semibold">Impacto y Aporte Social</h2>
+            <h2 className="text-xl font-semibold">Perspectivas Ocupacionales</h2>
 
             <p className="text-justify leading-8 text-[15px] text-foreground/78">
-              La aportación de los arquitectos en nuestra sociedad es evidente a través de sus obras,
-              siempre orientadas al servicio público o privado, ya sea desarrolladas por iniciativa
-              del Estado o de particulares. Conforme a la magnitud y complejidad del proyecto, se
-              exige un alto grado de conocimiento y profesionalismo.
+              Como Arquitecto, el egresado podrá ejercer la profesión en áreas de:
             </p>
-            {/* Mosaico de imágenes */}
-            {/* Mosaico interactivo */}
-            {/* Mosaico interactivo */}
-            <div className="grid grid-cols-1 gap-4 mt-10 md:grid-cols-3">
+
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
               {[
-                {
-                  src: "/Impacto (1).jpg",
-                  titulo: "Integración Urbana",
-                  desc: "Proyectos que mejoran la convivencia y movilidad de la ciudad.",
-                },
-                {
-                  src: "/Impacto (2).jpg",
-                  titulo: "Patrimonio Cultural",
-                  desc: "Preservación y puesta en valor de edificios históricos.",
-                },
-                {
-                  src: "/Impacto (3).jpg",
-                  titulo: "Arquitectura Sostenible",
-                  desc: "Soluciones ecológicas para el desarrollo urbano responsable.",
-                },
-              ].map((item, index) => (
-                <div
-                  key={index}
-                  className="relative overflow-hidden h-56 rounded-xl shadow-lg group"
-                >
-                  {/* Imagen */}
-                  <Image
-                    src={item.src}
-                    alt={item.titulo}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-125 group-hover:origin-left"
-                  />
-
-                  {/* Pestaña inicial con ícono (solo visible sin hover) */}
-                  <div
-                    className="
-          absolute inset-y-0 left-0 w-12 
-          bg-black/40 backdrop-blur-sm
-          flex items-center justify-center
-          text-white
-          transition-all duration-500
-          group-hover:-translate-x-full
-          z-20
-        "
-                  >
-                    <svg
-                      xmlns='http://www.w3.org/2000/svg'
-                      className='h-6 w-6 opacity-90'
-                      fill='none'
-                      viewBox='0 0 24 24'
-                      stroke='currentColor'
-                      strokeWidth={2}
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        d='M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 00-9.95 9h.02A10 10 0 1112 22a10 10 0 000-20z'
-                      />
-                    </svg>
-                  </div>
-
-                  {/* Overlay con texto (solo aparece en hover) */}
-                  <div
-                    className="
-          absolute inset-y-0 left-0 w-0 
-          group-hover:w-full 
-          transition-all duration-500 
-          bg-black/70 
-          flex flex-col justify-center 
-          px-6 text-[#f5f3ee]
-          overflow-hidden
-          opacity-0 group-hover:opacity-100
-        "
-                  >
-                    <h4 className="mb-1 text-lg font-bold text-[#f5f3ee] drop-shadow-sm">{item.titulo}</h4>
-                    <p className="text-sm text-[#f5f3ee]/90 drop-shadow-sm">{item.desc}</p>
-                  </div>
+                { icono: ClipboardList, titulo: "Gestión de Proyecto", desc: "Documentación y administración de proyectos arquitectónicos." },
+                { icono: HardHat, titulo: "Desarrollo de Proyecto", desc: "Inversión privada o pública en proyectos de arquitectura." },
+                { icono: MapPin, titulo: "Proyectista Urbano", desc: "Diseño y planificación de espacios urbanos." },
+                { icono: ShieldCheck, titulo: "Supervisor de Infraestructura", desc: "Supervisión y control de obras de infraestructura." },
+                { icono: Trees, titulo: "Arquitecto Paisajista", desc: "Diseño de espacios exteriores y paisajismo." },
+                { icono: Armchair, titulo: "Arquitecto Mobiliario", desc: "Diseño de mobiliario y espacios interiores." },
+              ].map((area, i) => (
+                <div key={i} className="rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_16px_36px_rgba(13,13,13,0.08)]">
+                  <area.icono className="h-8 w-8 text-[#d94e5a] mb-3" />
+                  <h4 className="text-base font-semibold text-foreground mb-1">{area.titulo}</h4>
+                  <p className="text-sm leading-7 text-foreground/72">{area.desc}</p>
                 </div>
               ))}
             </div>
-
-
-
           </div>
         )}
 
@@ -447,19 +389,19 @@ export default function Page() {
           <div className="mt-8 space-y-4 text-foreground/78 leading-8 text-[15px]">
             <h2 className="text-xl font-semibold text-foreground">Perfil del Egresado de Arquitectura y Urbanismo</h2>
             <div className="border-l-4 border-[#d94e5a] pl-4">
-              • Diseña, gestiona e investiga proyectos urbano–arquitectónicos con visión inclusiva e innovadora.
+              Diseña, gestiona e investiga proyectos urbano-arquitectónicos con carácter inclusivo, innovador y sostenible, que contribuyan a mejorar la calidad de vida que demanda nuestra sociedad.
             </div>
 
             <div className="border-l-4 border-[#8ebfa8] pl-4">
-              • Aplica teorías, métodos y normas del diseño arquitectónico con criterio técnico.
+              Comprende, analiza y aplica las teorías, métodos, técnicas, convenciones y normas del proyecto urbano-arquitectónico.
             </div>
 
             <div className="border-l-4 border-[#f2d785] pl-4">
-              • Analiza el impacto social y ambiental de los proyectos que desarrolla.
+              Se desempeña con pensamiento crítico y alto compromiso socio ambiental.
             </div>
 
             <div className="border-l-4 border-[#0d0d0d] pl-4">
-              • Muestra ética profesional, pensamiento crítico y compromiso socioambiental.
+              Actúa con ética profesional, responsabilidad y vocación de servicio en el desarrollo de su profesión.
             </div>
           </div>
 
@@ -483,7 +425,7 @@ export default function Page() {
 
           {/* CARRUSEL */}
           <div className="relative w-full overflow-hidden">
-            <div className="flex transition-transform duration-300" style={{ transform: `translateX(-${(activeTab - 1) * 100}%)` }}>
+            <div className="flex transition-transform duration-300" style={{ transform: `translateX(-${mallaIndex * 100}%)` }}>
               {MALLA_ARQ.map((anio, index) => (
                 <div key={index} className="min-w-full px-4">
                   <h3 className="text-center font-bold text-xl mb-6">{anio.anio}</h3>
@@ -516,14 +458,14 @@ export default function Page() {
             {/* Flechas */}
             <div className="flex justify-between mt-6">
               <button
-                onClick={() => setActiveTab((prev) => Math.max(prev - 1, 1))}
+                onClick={() => setMallaIndex((prev) => Math.max(prev - 1, 0))}
                 className="border border-black bg-black px-6 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
               >
                 ◀
               </button>
 
               <button
-                onClick={() => setActiveTab((prev) => Math.min(prev + 1, MALLA_ARQ.length))}
+                onClick={() => setMallaIndex((prev) => Math.min(prev + 1, MALLA_ARQ.length - 1))}
                 className="border border-black bg-black px-6 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#f5f3ee] transition-colors hover:bg-[#d94e5a] hover:border-[#d94e5a]"
               >
                 ▶
@@ -534,9 +476,9 @@ export default function Page() {
             <div className="mt-10 text-center">
               <h3 className="font-bold text-lg mb-4 uppercase tracking-[0.06em]">Leyenda</h3>
               <div className="flex justify-center gap-6 flex-wrap">
-                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#f2d785]" /> Curso General</span>
-                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#8ebfa8]" /> Curso Específico</span>
-                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#d94e5a]" /> Especialidad</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#f2d785]" /> Formación General</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#8ebfa8]" /> Formación Específica</span>
+                <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#d94e5a]" /> Seminarios de Especialización</span>
                 <span className="flex items-center gap-2 text-sm"><div className="h-4 w-4 rounded-sm bg-[#2d4a3e]" /> Electivo</span>
               </div>
             </div>
