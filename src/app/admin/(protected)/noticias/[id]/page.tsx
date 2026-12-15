@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { query } from "@/lib/db";
+import { NEWS_SELECT } from "@/lib/content";
+import { getCategories } from "@/lib/categories";
+import type { News } from "@/lib/types";
 import { getPublicImageUrl } from "@/lib/storage";
 import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
 import { NewsForm } from "@/components/admin/news-form";
@@ -10,10 +13,10 @@ export default async function EditarNoticiaPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const supabase = await createClient();
-  const { data: news } = await supabase.from("news").select("*").eq("id", id).single();
+  const [news] = await query<News>(`${NEWS_SELECT} WHERE n.id = $1`, [id]).catch(() => []);
 
   if (!news) notFound();
+  const categories = await getCategories("news");
 
   return (
     <div className="flex flex-col gap-6">
@@ -28,6 +31,7 @@ export default async function EditarNoticiaPage({
         <h1 className="font-display text-2xl font-bold uppercase">Editar noticia</h1>
       </div>
       <NewsForm
+        categories={categories}
         newsId={news.id}
         defaultValues={{
           category: news.category,

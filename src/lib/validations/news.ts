@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { NEWS_CATEGORIES } from "@/lib/types";
 
 export const newsFormSchema = z.object({
-  category: z.enum(NEWS_CATEGORIES),
+  category: z.string().trim().min(1, "Selecciona una categoría"),
   title: z
     .string()
     .trim()

@@ -1,15 +1,17 @@
-import { createClient } from "@/lib/supabase/server";
+import { query } from "@/lib/db";
+import { NEWS_SELECT } from "@/lib/content";
+import { getCategories } from "@/lib/categories";
+import type { News } from "@/lib/types";
 import { getPublicImageUrl } from "@/lib/storage";
 import { NoticiasContent, type NewsItem } from "./noticias-content";
 
 export default async function NoticiasPage() {
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("news")
-    .select("*")
-    .order("publication_date", { ascending: false });
+  const categories = await getCategories("news");
+  const data = await query<Omit<News, "publication_date"> & { publication_date: string }>(
+    `${NEWS_SELECT} ORDER BY n.publication_date DESC`,
+  );
 
-  const items: NewsItem[] = (data ?? []).map((row) => ({
+  const items: NewsItem[] = data.map((row) => ({
     id: row.id,
     category: "NOTICIA",
     title: row.title,
@@ -25,5 +27,5 @@ export default async function NoticiasPage() {
     cuerpo: row.content,
   }));
 
-  return <NoticiasContent items={items} />;
+  return <NoticiasContent items={items} categories={categories} />;
 }

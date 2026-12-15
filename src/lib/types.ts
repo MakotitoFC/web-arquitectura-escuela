@@ -1,18 +1,6 @@
-export const GALLERY_CATEGORIES = [
-  "Investigaciones",
-  "Seminarios",
-  "Trabajos Académicos",
-] as const;
+export type GalleryCategory = string;
 
-export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
-
-export const NEWS_CATEGORIES = [
-  "Anuncios Oficiales",
-  "Eventos",
-  "Premios",
-] as const;
-
-export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
+export type NewsCategory = string;
 
 export type Gallery = {
   id: string;

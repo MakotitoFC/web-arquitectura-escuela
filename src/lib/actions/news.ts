@@ -2,7 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
-import { requireAdmin } from "@/lib/auth/require-admin";
+import { query } from "@/lib/db";
+import { getCategoryId } from "@/lib/categories";
+import { requirePermission } from "@/lib/auth/require-admin";
 import { newsFormSchema } from "@/lib/validations/news";
 import { newsFolder, removeImages, uploadImage } from "@/lib/storage";
 
@@ -16,13 +18,8 @@ function extractImageFile(formData: FormData, field: string): File | null {
   return value instanceof File && value.size > 0 ? value : null;
 }
 
-export async function createNews(
-  _prevState: NewsActionState,
-  formData: FormData,
-): Promise<NewsActionState> {
-  const { supabase } = await requireAdmin();
-
-  const parsed = newsFormSchema.safeParse({
+function parseForm(formData: FormData) {
+  return newsFormSchema.safeParse({
     category: formData.get("category"),
     title: formData.get("title"),
     short_description: formData.get("short_description"),
@@ -30,9 +27,30 @@ export async function createNews(
     author: formData.get("author"),
     content: formData.get("content"),
   });
+}
 
+async function findNewsImage(id: string): Promise<{ image_path: string } | null> {
+  try {
+    const [row] = await query<{ image_path: string }>("SELECT image_path FROM news WHERE id = $1", [id]);
+    return row ?? null;
+  } catch {
+    return null;
+  }
+}
+
+export async function createNews(
+  _prevState: NewsActionState,
+  formData: FormData,
+): Promise<NewsActionState> {
+  const { user } = await requirePermission("news.create");
+
+  const parsed = parseForm(formData);
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
+  }
+  const categoryId = await getCategoryId("news", parsed.data.category);
+  if (!categoryId) {
+    return { fieldErrors: { category: ["La categoría seleccionada no existe."] } };
   }
 
   const image = extractImageFile(formData, "image");
@@ -40,21 +58,21 @@ export async function createNews(
     return { error: "La imagen destacada es obligatoria." };
   }
 
-  const folder = newsFolder(parsed.data.category);
   let image_path: string;
-
   try {
-    image_path = await uploadImage(image, folder);
+    image_path = await uploadImage(image, newsFolder(parsed.data.category));
   } catch (err) {
     return { error: err instanceof Error ? err.message : "No se pudo subir la imagen." };
   }
 
-  const { error } = await supabase.from("news").insert({
-    ...parsed.data,
-    image_path,
-  });
-
-  if (error) {
+  try {
+    const d = parsed.data;
+    await query(
+      `INSERT INTO news (category_id, title, short_description, publication_date, author, content, image_path, created_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [categoryId, d.title, d.short_description, d.publication_date, d.author, d.content, image_path, user.id],
+    );
+  } catch {
     await removeImages([image_path]);
     return { error: "No se pudo crear la noticia." };
   }
@@ -69,52 +87,44 @@ export async function updateNews(
   _prevState: NewsActionState,
   formData: FormData,
 ): Promise<NewsActionState> {
-  const { supabase } = await requireAdmin();
+  await requirePermission("news.update");
 
-  const parsed = newsFormSchema.safeParse({
-    category: formData.get("category"),
-    title: formData.get("title"),
-    short_description: formData.get("short_description"),
-    publication_date: formData.get("publication_date"),
-    author: formData.get("author"),
-    content: formData.get("content"),
-  });
-
+  const parsed = parseForm(formData);
   if (!parsed.success) {
     return { fieldErrors: parsed.error.flatten().fieldErrors };
   }
+  const categoryId = await getCategoryId("news", parsed.data.category);
+  if (!categoryId) {
+    return { fieldErrors: { category: ["La categoría seleccionada no existe."] } };
+  }
 
-  const { data: existing, error: fetchError } = await supabase
-    .from("news")
-    .select("image_path")
-    .eq("id", id)
-    .single();
-
-  if (fetchError || !existing) {
+  const existing = await findNewsImage(id);
+  if (!existing) {
     return { error: "No se encontró la noticia a editar." };
   }
 
-  const folder = newsFolder(parsed.data.category);
   const newImage = extractImageFile(formData, "image");
-
-  let image_path = existing.image_path as string;
+  let image_path = existing.image_path;
   let stalePath: string | null = null;
 
   if (newImage) {
     try {
       stalePath = image_path;
-      image_path = await uploadImage(newImage, folder);
+      image_path = await uploadImage(newImage, newsFolder(parsed.data.category));
     } catch (err) {
       return { error: err instanceof Error ? err.message : "No se pudo subir la imagen." };
     }
   }
 
-  const { error } = await supabase
-    .from("news")
-    .update({ ...parsed.data, image_path })
-    .eq("id", id);
-
-  if (error) {
+  try {
+    const d = parsed.data;
+    await query(
+      `UPDATE news SET category_id = $1, title = $2, short_description = $3, publication_date = $4,
+              author = $5, content = $6, image_path = $7, updated_at = now()
+       WHERE id = $8`,
+      [categoryId, d.title, d.short_description, d.publication_date, d.author, d.content, image_path, id],
+    );
+  } catch {
     if (newImage) await removeImages([image_path]);
     return { error: "No se pudo actualizar la noticia." };
   }
@@ -127,17 +137,13 @@ export async function updateNews(
 }
 
 export async function removeNews(id: string): Promise<{ error?: string }> {
-  const { supabase } = await requireAdmin();
+  await requirePermission("news.delete");
 
-  const { data: existing } = await supabase
-    .from("news")
-    .select("image_path")
-    .eq("id", id)
-    .single();
+  const existing = await findNewsImage(id);
 
-  const { error } = await supabase.from("news").delete().eq("id", id);
-
-  if (error) {
+  try {
+    await query("DELETE FROM news WHERE id = $1", [id]);
+  } catch {
     return { error: "No se pudo eliminar la noticia." };
   }
 

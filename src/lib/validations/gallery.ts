@@ -1,8 +1,7 @@
 import { z } from "zod";
-import { GALLERY_CATEGORIES } from "@/lib/types";
 
 export const galleryFormSchema = z.object({
-  category: z.enum(GALLERY_CATEGORIES),
+  category: z.string().trim().min(1, "Selecciona una categoría"),
   title: z
     .string()
     .trim()

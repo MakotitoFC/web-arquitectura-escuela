@@ -24,8 +24,6 @@ const HERO_SLIDES = [
     },
 ];
 
-const CATEGORIES = ["Todos", "Anuncios Oficiales", "Eventos", "Premios"];
-
 export type NewsItem = {
     id: string;
     category: string;
@@ -38,15 +36,16 @@ export type NewsItem = {
     cuerpo: string;
 };
 
-export function NoticiasContent({ items }: { items: NewsItem[] }) {
+export function NoticiasContent({ items, categories }: { items: NewsItem[]; categories: string[] }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-[#f5f3ee] flex items-center justify-center"><p className="text-sm font-medium text-black/40">Cargando...</p></div>}>
-      <NoticiasInner items={items} />
+      <NoticiasInner items={items} categories={categories} />
     </Suspense>
   );
 }
 
-function NoticiasInner({ items }: { items: NewsItem[] }) {
+function NoticiasInner({ items, categories }: { items: NewsItem[]; categories: string[] }) {
+    const CATEGORIES = ["Todos", ...categories];
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
     const [selectedIndex, setSelectedIndex] = useState(0);
     const searchParams = useSearchParams();

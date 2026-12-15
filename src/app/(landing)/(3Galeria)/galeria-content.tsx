@@ -12,12 +12,21 @@ const HERO = [
     { id: 2, title: 'Investigaciones y Eventos', subtitle: 'Documentación visual de nuestras actividades', image: '/Impacto (1).jpg' }
 ];
 
-const CATEGORIES = [
-    { key: 'Todos', label: 'Todos', icon: <Grid className="w-4 h-4" /> },
-    { key: 'Investigaciones', label: 'Investigaciones', icon: <BookOpen className="w-4 h-4" /> },
-    { key: 'Seminarios', label: 'Seminarios', icon: <CalendarIcon className="w-4 h-4" /> },
-    { key: 'Trabajos Académicos', label: 'Trabajos Académicos', icon: <Layers className="w-4 h-4" /> },
-];
+const CATEGORY_ICONS: Record<string, React.ReactNode> = {
+    Investigaciones: <BookOpen className="w-4 h-4" />,
+    Seminarios: <CalendarIcon className="w-4 h-4" />,
+};
+
+function buildCategories(names: string[]) {
+    return [
+        { key: 'Todos', label: 'Todos', icon: <Grid className="w-4 h-4" /> },
+        ...names.map((name) => ({
+            key: name,
+            label: name,
+            icon: CATEGORY_ICONS[name] ?? <Layers className="w-4 h-4" />,
+        })),
+    ];
+}
 
 export type GallerySlide = {
     image: string;
@@ -33,15 +42,16 @@ export type GalleryItem = {
     slides: GallerySlide[];
 };
 
-export function GaleriaContent({ items }: { items: GalleryItem[] }) {
+export function GaleriaContent({ items, categories }: { items: GalleryItem[]; categories: string[] }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-white flex items-center justify-center"><p className="text-sm font-medium text-slate-400">Cargando...</p></div>}>
-      <GaleriaInner items={items} />
+      <GaleriaInner items={items} categories={categories} />
     </Suspense>
   );
 }
 
-function GaleriaInner({ items }: { items: GalleryItem[] }) {
+function GaleriaInner({ items, categories }: { items: GalleryItem[]; categories: string[] }) {
+    const CATEGORIES = React.useMemo(() => buildCategories(categories), [categories]);
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true });
     const [selectedIndex, setSelectedIndex] = useState(0);
     const searchParams = useSearchParams();

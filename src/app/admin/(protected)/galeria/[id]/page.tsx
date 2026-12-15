@@ -1,5 +1,8 @@
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { query } from "@/lib/db";
+import { GALLERY_SELECT } from "@/lib/content";
+import { getCategories } from "@/lib/categories";
+import type { Gallery } from "@/lib/types";
 import { getPublicImageUrl } from "@/lib/storage";
 import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
 import { GalleryForm } from "@/components/admin/gallery-form";
@@ -10,10 +13,10 @@ export default async function EditarGaleriaPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const supabase = await createClient();
-  const { data: gallery } = await supabase.from("galleries").select("*").eq("id", id).single();
+  const [gallery] = await query<Gallery>(`${GALLERY_SELECT} WHERE g.id = $1`, [id]).catch(() => []);
 
   if (!gallery) notFound();
+  const categories = await getCategories("gallery");
 
   return (
     <div className="flex flex-col gap-6">
@@ -28,6 +31,7 @@ export default async function EditarGaleriaPage({
         <h1 className="font-display text-2xl font-bold uppercase">Editar galería</h1>
       </div>
       <GalleryForm
+        categories={categories}
         galleryId={gallery.id}
         defaultValues={{
           category: gallery.category,

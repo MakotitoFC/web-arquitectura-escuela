@@ -1,15 +1,15 @@
 import Link from "next/link";
 import { Images, Newspaper } from "lucide-react";
-import { createClient } from "@/lib/supabase/server";
+import { query } from "@/lib/db";
 import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
 
 export default async function AdminDashboardPage() {
-  const supabase = await createClient();
-
-  const [{ count: galleriesCount }, { count: newsCount }] = await Promise.all([
-    supabase.from("galleries").select("*", { count: "exact", head: true }),
-    supabase.from("news").select("*", { count: "exact", head: true }),
+  const [[galleries], [news]] = await Promise.all([
+    query<{ count: number }>("SELECT count(*)::int AS count FROM galleries"),
+    query<{ count: number }>("SELECT count(*)::int AS count FROM news"),
   ]);
+  const galleriesCount = galleries.count;
+  const newsCount = news.count;
 
   return (
     <div className="flex flex-col gap-6">

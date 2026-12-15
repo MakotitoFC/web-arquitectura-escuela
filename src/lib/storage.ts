@@ -1,29 +1,27 @@
 import { randomUUID } from "node:crypto";
-import { createClient } from "@/lib/supabase/server";
+import { query } from "@/lib/db";
 import type { GalleryCategory, NewsCategory } from "@/lib/types";
 
-const BUCKET = "architecture-web";
 const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
 const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
 
-const GALLERY_CATEGORY_SLUGS: Record<GalleryCategory, string> = {
-  Investigaciones: "investigaciones",
-  Seminarios: "seminarios",
-  "Trabajos Académicos": "trabajos-academicos",
-};
-
-const NEWS_CATEGORY_SLUGS: Record<NewsCategory, string> = {
-  "Anuncios Oficiales": "anuncios-oficiales",
-  Eventos: "eventos",
-  Premios: "premios",
-};
+function slugify(value: string) {
+  return (
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "general"
+  );
+}
 
 export function galleryFolder(category: GalleryCategory) {
-  return `gallery/${GALLERY_CATEGORY_SLUGS[category]}`;
+  return `gallery/${slugify(category)}`;
 }
 
 export function newsFolder(category: NewsCategory) {
-  return `news/${NEWS_CATEGORY_SLUGS[category]}`;
+  return `news/${slugify(category)}`;
 }
 
 export function validateImageFile(file: File): string | null {
@@ -46,14 +44,15 @@ export async function uploadImage(file: File, folder: string): Promise<string> {
   const extension = file.name.split(".").pop()!.toLowerCase();
   const path = `${folder}/${randomUUID()}.${extension}`;
 
-  const supabase = await createClient();
-  const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
-    contentType: file.type,
-    upsert: false,
-  });
-
-  if (error) {
-    throw new Error(`No se pudo subir la imagen: ${error.message}`);
+  const data = Buffer.from(await file.arrayBuffer());
+  try {
+    await query("INSERT INTO images (path, content_type, data) VALUES ($1, $2, $3)", [
+      path,
+      file.type || "application/octet-stream",
+      data,
+    ]);
+  } catch (err) {
+    throw new Error(`No se pudo subir la imagen: ${err instanceof Error ? err.message : "error"}`);
   }
 
   return path;
@@ -63,11 +62,9 @@ export async function removeImages(paths: Array<string | null | undefined>): Pro
   const validPaths = paths.filter((path): path is string => Boolean(path));
   if (validPaths.length === 0) return;
 
-  const supabase = await createClient();
-  await supabase.storage.from(BUCKET).remove(validPaths);
+  await query("DELETE FROM images WHERE path = ANY($1::text[])", [validPaths]);
 }
 
 export function getPublicImageUrl(path: string): string {
-  const base = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-  return `${base}/storage/v1/object/public/${BUCKET}/${path}`;
+  return `/api/images/${path}`;
 }
