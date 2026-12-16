@@ -10,9 +10,8 @@ export const NEWS_SELECT = `
 
 export const GALLERY_SELECT = `
   SELECT g.id, c.name AS category, g.title, g.short_description,
-         (SELECT image_path FROM gallery_images WHERE gallery_id = g.id AND position = 1) AS image1_path,
-         (SELECT image_path FROM gallery_images WHERE gallery_id = g.id AND position = 2) AS image2_path,
-         (SELECT image_path FROM gallery_images WHERE gallery_id = g.id AND position = 3) AS image3_path,
+         (SELECT coalesce(json_agg(gi.image_path ORDER BY gi.position), '[]'::json)
+          FROM gallery_images gi WHERE gi.gallery_id = g.id) AS image_paths,
          g.created_at, g.updated_at
   FROM galleries g
   JOIN categories c ON c.id = g.category_id`;

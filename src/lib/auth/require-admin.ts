@@ -11,7 +11,8 @@ export type PermissionCode =
   | "gallery.update"
   | "gallery.delete"
   | "categories.create"
-  | "users.manage";
+  | "users.manage"
+  | "settings.manage";
 
 /** Exige sesión iniciada y el permiso `admin.access` (entrar al panel). */
 export async function requireAdmin() {

@@ -3,6 +3,13 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
 
+  experimental: {
+    serverActions: {
+      // Las galerías envían hasta 3 imágenes de 5 MB (+ campos del formulario).
+      bodySizeLimit: "20mb",
+    },
+  },
+
   async headers() {
     return [
       {

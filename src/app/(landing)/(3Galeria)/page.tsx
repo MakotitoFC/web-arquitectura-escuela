@@ -2,8 +2,14 @@ import { query } from "@/lib/db";
 import { GALLERY_SELECT } from "@/lib/content";
 import { getCategories } from "@/lib/categories";
 import type { Gallery } from "@/lib/types";
-import { getPublicImageUrl } from "@/lib/storage";
+import { getPublicImageUrl, getThumbUrl } from "@/lib/storage";
+
+const NO_IMAGES = [null];
+import { LiveRefresh } from "@/components/live-refresh";
 import { GaleriaContent, type GalleryItem } from "./galeria-content";
+
+// Respaldo: como máximo 60 s de antigüedad aunque nadie guarde desde el panel.
+export const revalidate = 60;
 
 export default async function GaleriaPage() {
   const categories = await getCategories("gallery");
@@ -21,10 +27,17 @@ export default async function GaleriaPage() {
       year: "numeric",
     }),
     description: row.short_description,
-    slides: [row.image1_path, row.image2_path, row.image3_path]
-      .filter((path): path is string => Boolean(path))
-      .map((path) => ({ image: getPublicImageUrl(path), description: row.short_description })),
+    slides: (row.image_paths.length > 0 ? row.image_paths : NO_IMAGES).map((path) => ({
+      image: getPublicImageUrl(path),
+      thumb: getThumbUrl(path),
+      description: row.short_description,
+    })),
   }));
 
-  return <GaleriaContent items={items} categories={categories} />;
+  return (
+    <>
+      <LiveRefresh />
+      <GaleriaContent items={items} categories={categories} />
+    </>
+  );
 }

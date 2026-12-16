@@ -31,6 +31,7 @@ export type NewsItem = {
     date: string;
     description: string;
     image: string;
+    thumb: string;
     fullCategory: string;
     autor: string;
     cuerpo: string;
@@ -176,9 +177,10 @@ function NoticiasInner({ items, categories }: { items: NewsItem[]; categories: s
                         <article key={news.id} className="group flex flex-col bg-white rounded-3xl overflow-hidden transition-all duration-500 hover:-translate-y-2">
                             <div className="relative aspect-[4/3] mb-8 overflow-hidden rounded-3xl">
                                 <Image
-                                    src={news.image}
+                                    src={news.thumb}
                                     alt={news.title}
                                     fill
+                                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                                 />
                                 <div className="absolute top-0 right-0 bg-white px-5 py-2 text-[9px] font-black tracking-[0.2em] shadow-sm uppercase">
@@ -226,7 +228,7 @@ function NoticiasInner({ items, categories }: { items: NewsItem[]; categories: s
                         <button onClick={() => setSelectedNews(null)} className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/10 text-xl transition-colors hover:bg-black/20 md:right-6 md:top-6">×</button>
 
                         <div className="relative h-72 shrink-0 md:h-full">
-                            <Image src={selectedNews.image} alt={selectedNews.title} fill className="object-cover" />
+                            <Image src={selectedNews.image} alt={selectedNews.title} fill sizes="(min-width: 768px) 60vw, 100vw" className="object-cover" />
                             <div className="absolute left-6 top-6">
                                 <span className="rounded-2xl bg-white/95 px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] shadow-2xl backdrop-blur-md">
                                     {selectedNews.fullCategory}

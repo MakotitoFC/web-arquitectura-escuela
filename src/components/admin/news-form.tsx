@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "sonner";
 import type { NewsCategory } from "@/lib/types";
 import { createNews, updateNews, type NewsActionState } from "@/lib/actions/news";
 import { SubmitProgress } from "@/components/admin/submit-progress";
@@ -12,6 +13,7 @@ import { ImageUploadField } from "@/components/admin/image-upload-field";
 
 type NewsFormProps = {
   categories: string[];
+  imageRequired: boolean;
   newsId?: string;
   defaultValues?: {
     category: NewsCategory;
@@ -20,15 +22,22 @@ type NewsFormProps = {
     publication_date: string;
     author: string;
     content: string;
-    imageUrl: string;
+    imageUrl: string | null;
   };
 };
 
 const initialState: NewsActionState = null;
 
-export function NewsForm({ categories, newsId, defaultValues }: NewsFormProps) {
+export function NewsForm({ categories, imageRequired, newsId, defaultValues }: NewsFormProps) {
   const action = newsId ? updateNews.bind(null, newsId) : createNews;
   const [state, formAction] = useActionState(action, initialState);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!state) return;
+    if (state.error) toast.error(state.error, { id: "save" });
+    else if (state.fieldErrors) toast.error("Revisa los campos marcados en rojo.", { id: "save" });
+  }, [state]);
 
   return (
     <form action={formAction} className="flex max-w-2xl flex-col gap-6">
@@ -103,8 +112,11 @@ export function NewsForm({ categories, newsId, defaultValues }: NewsFormProps) {
       <div className="rounded-lg border p-4">
         <ImageUploadField
           name="image"
+          thumbName="image_thumb"
+          onBusyChange={setBusy}
           label="Imagen destacada"
-          required={!defaultValues}
+          required={imageRequired}
+          removable={!imageRequired}
           defaultImageUrl={defaultValues?.imageUrl}
         />
       </div>
@@ -112,6 +124,7 @@ export function NewsForm({ categories, newsId, defaultValues }: NewsFormProps) {
       {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
 
       <SubmitProgress
+        disabled={busy}
         label={newsId ? "Guardar cambios" : "Crear noticia"}
         pendingLabel="Guardando..."
       />

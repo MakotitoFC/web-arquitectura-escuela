@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { query } from "@/lib/db";
 import { GALLERY_SELECT } from "@/lib/content";
 import { getCategories } from "@/lib/categories";
+import { getSettings } from "@/lib/settings";
 import type { Gallery } from "@/lib/types";
-import { getPublicImageUrl } from "@/lib/storage";
+import { getThumbUrl } from "@/lib/storage";
 import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
 import { GalleryForm } from "@/components/admin/gallery-form";
 
@@ -16,7 +17,7 @@ export default async function EditarGaleriaPage({
   const [gallery] = await query<Gallery>(`${GALLERY_SELECT} WHERE g.id = $1`, [id]).catch(() => []);
 
   if (!gallery) notFound();
-  const categories = await getCategories("gallery");
+  const [categories, settings] = await Promise.all([getCategories("gallery"), getSettings()]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -32,14 +33,13 @@ export default async function EditarGaleriaPage({
       </div>
       <GalleryForm
         categories={categories}
+        imageRequired={settings.galleryImageRequired}
         galleryId={gallery.id}
         defaultValues={{
           category: gallery.category,
           title: gallery.title,
           short_description: gallery.short_description,
-          image1Url: getPublicImageUrl(gallery.image1_path),
-          image2Url: gallery.image2_path ? getPublicImageUrl(gallery.image2_path) : null,
-          image3Url: gallery.image3_path ? getPublicImageUrl(gallery.image3_path) : null,
+          images: gallery.image_paths.map((path) => ({ path, url: getThumbUrl(path) })),
         }}
       />
     </div>

@@ -35,7 +35,24 @@ export function validateImageFile(file: File): string | null {
   return null;
 }
 
-export async function uploadImage(file: File, folder: string): Promise<string> {
+const MAX_THUMB_BYTES = 1024 * 1024; // 1 MB
+
+const CONTENT_TYPES: Record<string, string> = {
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  png: "image/png",
+  webp: "image/webp",
+};
+
+/**
+ * Guarda la imagen (y su miniatura, si viene) y devuelve su ruta.
+ * El navegador ya las comprime a WebP antes de enviarlas.
+ */
+export async function uploadImage(
+  file: File,
+  folder: string,
+  thumb?: File | null,
+): Promise<string> {
   const validationError = validateImageFile(file);
   if (validationError) {
     throw new Error(validationError);
@@ -43,14 +60,23 @@ export async function uploadImage(file: File, folder: string): Promise<string> {
 
   const extension = file.name.split(".").pop()!.toLowerCase();
   const path = `${folder}/${randomUUID()}.${extension}`;
+  const contentType = CONTENT_TYPES[extension];
 
-  const data = Buffer.from(await file.arrayBuffer());
+  const validThumb =
+    thumb && thumb.size > 0 && thumb.size <= MAX_THUMB_BYTES && thumb.type === file.type
+      ? thumb
+      : null;
+
+  const [data, thumbData] = await Promise.all([
+    file.arrayBuffer().then((b) => Buffer.from(b)),
+    validThumb ? validThumb.arrayBuffer().then((b) => Buffer.from(b)) : null,
+  ]);
+
   try {
-    await query("INSERT INTO images (path, content_type, data) VALUES ($1, $2, $3)", [
-      path,
-      file.type || "application/octet-stream",
-      data,
-    ]);
+    await query(
+      "INSERT INTO images (path, content_type, data, thumb_data) VALUES ($1, $2, $3, $4)",
+      [path, contentType, data, thumbData],
+    );
   } catch (err) {
     throw new Error(`No se pudo subir la imagen: ${err instanceof Error ? err.message : "error"}`);
   }
@@ -65,6 +91,14 @@ export async function removeImages(paths: Array<string | null | undefined>): Pro
   await query("DELETE FROM images WHERE path = ANY($1::text[])", [validPaths]);
 }
 
-export function getPublicImageUrl(path: string): string {
-  return `/api/images/${path}`;
+/** Imagen que se muestra cuando una noticia o galería no tiene foto. */
+export const PLACEHOLDER_IMAGE = "/sin-imagen.webp";
+
+export function getPublicImageUrl(path: string | null | undefined): string {
+  return path ? `/api/images/${path}` : PLACEHOLDER_IMAGE;
+}
+
+/** Miniatura ligera (~480 px) para listas y tarjetas. */
+export function getThumbUrl(path: string | null | undefined): string {
+  return path ? `/api/thumbs/${path}` : PLACEHOLDER_IMAGE;
 }

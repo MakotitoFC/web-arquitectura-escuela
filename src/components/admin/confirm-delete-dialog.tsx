@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import { notifyContentChanged } from "@/lib/live-content";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -37,6 +38,7 @@ export function ConfirmDeleteDialog({
         return;
       }
       toast.success("Eliminado correctamente.");
+      notifyContentChanged();
       setOpen(false);
     });
   }

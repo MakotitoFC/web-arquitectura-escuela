@@ -7,9 +7,8 @@ export type Gallery = {
   category: GalleryCategory;
   title: string;
   short_description: string;
-  image1_path: string;
-  image2_path: string | null;
-  image3_path: string | null;
+  /** Rutas ordenadas; la primera es la portada (máx. 10). */
+  image_paths: string[];
   created_at: string;
   updated_at: string;
 };
@@ -22,7 +21,8 @@ export type News = {
   publication_date: string;
   author: string;
   content: string;
-  image_path: string;
+  /** Puede ser null si la configuración no exige imagen. */
+  image_path: string | null;
   created_at: string;
   updated_at: string;
 };

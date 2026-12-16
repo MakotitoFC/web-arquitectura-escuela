@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 
@@ -11,13 +12,37 @@ import { Progress } from "@/components/ui/progress";
  * porcentaje es una estimación (según el peso de las imágenes) que avanza
  * hasta 95 % y se completa cuando el servidor responde.
  */
-export function SubmitProgress({ label, pendingLabel }: { label: string; pendingLabel: string }) {
+export function SubmitProgress({
+  label,
+  pendingLabel,
+  disabled = false,
+}: {
+  label: string;
+  pendingLabel: string;
+  disabled?: boolean;
+}) {
   const { pending, data } = useFormStatus();
   const [progress, setProgress] = useState(0);
 
   const bytes = data
     ? Array.from(data.values()).reduce<number>((sum, v) => sum + (v instanceof File ? v.size : 0), 0)
     : 0;
+
+  // Un solo aviso: "Guardando…" mientras dura el envío. El éxito lo muestra
+  // FlashToast (reemplazándolo) y los errores los muestran los formularios.
+  const wasPending = useRef(false);
+  useEffect(() => {
+    if (pending) {
+      wasPending.current = true;
+      toast.loading("Guardando…", { id: "save" });
+      return;
+    }
+    if (!wasPending.current) return;
+    // Si el envío terminó y seguimos en esta pantalla (no hubo redirección ni
+    // error mostrado), no dejamos el aviso "Guardando…" colgado.
+    const timer = setTimeout(() => toast.dismiss("save"), 5000);
+    return () => clearTimeout(timer);
+  }, [pending]);
 
   useEffect(() => {
     if (!pending) {
@@ -37,7 +62,7 @@ export function SubmitProgress({ label, pendingLabel }: { label: string; pending
 
   return (
     <div className="flex max-w-2xl flex-col gap-3">
-      <Button type="submit" disabled={pending} className="w-fit">
+      <Button type="submit" disabled={pending || disabled} className="w-fit">
         {pending ? pendingLabel : label}
       </Button>
       {pending && (

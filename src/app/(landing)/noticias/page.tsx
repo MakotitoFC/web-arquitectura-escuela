@@ -2,8 +2,12 @@ import { query } from "@/lib/db";
 import { NEWS_SELECT } from "@/lib/content";
 import { getCategories } from "@/lib/categories";
 import type { News } from "@/lib/types";
-import { getPublicImageUrl } from "@/lib/storage";
+import { getPublicImageUrl, getThumbUrl } from "@/lib/storage";
+import { LiveRefresh } from "@/components/live-refresh";
 import { NoticiasContent, type NewsItem } from "./noticias-content";
+
+// Respaldo: como máximo 60 s de antigüedad aunque nadie guarde desde el panel.
+export const revalidate = 60;
 
 export default async function NoticiasPage() {
   const categories = await getCategories("news");
@@ -22,10 +26,16 @@ export default async function NoticiasPage() {
     }),
     description: row.short_description,
     image: getPublicImageUrl(row.image_path),
+    thumb: getThumbUrl(row.image_path),
     fullCategory: row.category,
     autor: row.author,
     cuerpo: row.content,
   }));
 
-  return <NoticiasContent items={items} categories={categories} />;
+  return (
+    <>
+      <LiveRefresh />
+      <NoticiasContent items={items} categories={categories} />
+    </>
+  );
 }

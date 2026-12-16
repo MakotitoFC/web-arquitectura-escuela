@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { query } from "@/lib/db";
 import { NEWS_SELECT } from "@/lib/content";
 import { getCategories } from "@/lib/categories";
+import { getSettings } from "@/lib/settings";
 import type { News } from "@/lib/types";
 import { getPublicImageUrl } from "@/lib/storage";
 import { AdminBreadcrumb } from "@/components/admin/admin-breadcrumb";
@@ -16,7 +17,7 @@ export default async function EditarNoticiaPage({
   const [news] = await query<News>(`${NEWS_SELECT} WHERE n.id = $1`, [id]).catch(() => []);
 
   if (!news) notFound();
-  const categories = await getCategories("news");
+  const [categories, settings] = await Promise.all([getCategories("news"), getSettings()]);
 
   return (
     <div className="flex flex-col gap-6">
@@ -32,6 +33,7 @@ export default async function EditarNoticiaPage({
       </div>
       <NewsForm
         categories={categories}
+        imageRequired={settings.newsImageRequired}
         newsId={news.id}
         defaultValues={{
           category: news.category,
@@ -40,7 +42,7 @@ export default async function EditarNoticiaPage({
           publication_date: news.publication_date,
           author: news.author,
           content: news.content,
-          imageUrl: getPublicImageUrl(news.image_path),
+          imageUrl: news.image_path ? getPublicImageUrl(news.image_path) : null,
         }}
       />
     </div>

@@ -29,7 +29,8 @@ INSERT INTO permissions (code, description) VALUES
   ('gallery.update', 'Editar galerías'),
   ('gallery.delete', 'Eliminar galerías'),
   ('categories.create', 'Crear categorías'),
-  ('users.manage', 'Gestionar usuarios, roles y permisos')
+  ('users.manage', 'Gestionar usuarios, roles y permisos'),
+  ('settings.manage', 'Cambiar la configuración y gestionar categorías')
 ON CONFLICT DO NOTHING;
 
 INSERT INTO roles (name, description) VALUES
@@ -58,6 +59,7 @@ CREATE TABLE IF NOT EXISTS images (
   path         text PRIMARY KEY,
   content_type text NOT NULL,
   data         bytea NOT NULL,
+  thumb_data   bytea,
   created_at   timestamptz NOT NULL DEFAULT now()
 );
 
@@ -78,7 +80,7 @@ CREATE TABLE IF NOT EXISTS news (
   publication_date  date NOT NULL,
   author            text NOT NULL,
   content           text NOT NULL,
-  image_path        text NOT NULL REFERENCES images (path) ON DELETE RESTRICT,
+  image_path        text REFERENCES images (path) ON DELETE RESTRICT, -- opcional según la configuración
   created_by        uuid REFERENCES users (id) ON DELETE SET NULL,
   created_at        timestamptz NOT NULL DEFAULT now(),
   updated_at        timestamptz NOT NULL DEFAULT now()
@@ -98,10 +100,10 @@ CREATE TABLE IF NOT EXISTS galleries (
 CREATE INDEX IF NOT EXISTS galleries_created_at_idx ON galleries (created_at DESC);
 CREATE INDEX IF NOT EXISTS galleries_category_idx ON galleries (category_id);
 
--- Hasta 3 imágenes por galería; la posición 1 es la principal.
+-- Hasta 10 imágenes por galería; la posición 1 es la portada.
 CREATE TABLE IF NOT EXISTS gallery_images (
   gallery_id uuid NOT NULL REFERENCES galleries (id) ON DELETE CASCADE,
-  position   smallint NOT NULL CHECK (position BETWEEN 1 AND 3),
+  position   smallint NOT NULL CHECK (position BETWEEN 1 AND 10),
   image_path text NOT NULL REFERENCES images (path) ON DELETE RESTRICT,
   PRIMARY KEY (gallery_id, position)
 );
@@ -109,4 +111,16 @@ CREATE TABLE IF NOT EXISTS gallery_images (
 INSERT INTO categories (kind, name) VALUES
   ('news', 'Anuncios Oficiales'), ('news', 'Eventos'), ('news', 'Premios'),
   ('gallery', 'Investigaciones'), ('gallery', 'Seminarios'), ('gallery', 'Trabajos Académicos')
+ON CONFLICT DO NOTHING;
+
+-- Configuración simple (clave/valor)
+CREATE TABLE IF NOT EXISTS settings (
+  key        text PRIMARY KEY,
+  value      jsonb NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+INSERT INTO settings (key, value) VALUES
+  ('news.image_required', 'true'),
+  ('gallery.image_required', 'true')
 ON CONFLICT DO NOTHING

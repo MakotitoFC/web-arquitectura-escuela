@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTransition } from "react";
-import { LayoutDashboard, Images, Newspaper, LogOut, Globe } from "lucide-react";
+import { LayoutDashboard, Images, Newspaper, LogOut, Globe, Settings } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -25,7 +25,9 @@ const NAV_ITEMS = [
   { href: "/admin/noticias", label: "Noticias", icon: Newspaper },
 ];
 
-export function AdminSidebar() {
+const CONFIG_ITEM = { href: "/admin/configuracion", label: "Configuración", icon: Settings, exact: false };
+
+export function AdminSidebar({ canConfigure = false }: { canConfigure?: boolean }) {
   const pathname = usePathname();
   const [isPending, startTransition] = useTransition();
 
@@ -43,7 +45,7 @@ export function AdminSidebar() {
           <SidebarGroupLabel>Contenido</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {NAV_ITEMS.map((item) => {
+              {(canConfigure ? [...NAV_ITEMS, CONFIG_ITEM] : NAV_ITEMS).map((item) => {
                 const isActive = item.exact
                   ? pathname === item.href
                   : pathname.startsWith(item.href);

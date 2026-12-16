@@ -4,7 +4,7 @@ import React, { Suspense, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import useEmblaCarousel from "embla-carousel-react";
-import { Search, Filter, ArrowRight, BookOpen, Calendar as CalendarIcon, Layers, Grid, Files } from "lucide-react";
+import { Search, Filter, ArrowRight, BookOpen, Calendar as CalendarIcon, Layers, Grid, Files, ChevronLeft, ChevronRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 
 const HERO = [
@@ -30,6 +30,7 @@ function buildCategories(names: string[]) {
 
 export type GallerySlide = {
     image: string;
+    thumb: string;
     description: string;
 };
 
@@ -166,14 +167,18 @@ function GaleriaInner({ items, categories }: { items: GalleryItem[]; categories:
             {selectedItem && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8">
                     <div className="absolute inset-0 bg-black/90" onClick={() => { setSelectedItem(null); document.body.style.overflow='unset'; }} />
-                    <div className="relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-[20px] bg-white shadow-2xl md:grid md:max-h-[85vh] md:grid-cols-2">
+                    <div className="relative flex max-h-[92vh] w-fit max-w-[95vw] flex-col overflow-hidden rounded-[20px] bg-white shadow-2xl md:max-h-[90vh] md:flex-row">
                         <button onClick={() => { setSelectedItem(null); document.body.style.overflow='unset'; }} className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-black/10 text-xl transition-colors hover:bg-black/20 md:right-6 md:top-6">×</button>
 
-                        <div className="relative h-72 shrink-0 md:h-full">
-                            <Image src={selectedItem.slides[currentImgIndex].image} alt={selectedItem.title} fill className="object-cover" />
-                        </div>
+                        <ModalCarousel
+                            slides={selectedItem.slides}
+                            title={selectedItem.title}
+                            index={currentImgIndex}
+                            onIndexChange={setCurrentImgIndex}
+                            onClose={() => { setSelectedItem(null); document.body.style.overflow = 'unset'; }}
+                        />
 
-                        <div className="overflow-y-auto p-6 md:p-10">
+                        <div className="w-full min-w-0 overflow-y-auto p-6 md:w-[360px] md:shrink-0 md:p-10">
                             <div className="space-y-6">
                                 <div>
                                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">{selectedItem.category}</span>
@@ -185,7 +190,7 @@ function GaleriaInner({ items, categories }: { items: GalleryItem[]; categories:
                                 <div className="flex flex-wrap items-center gap-3">
                                     {selectedItem.slides.map((slide, i) => (
                                         <button key={slide.image} onClick={() => setCurrentImgIndex(i)} className={`relative h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 transition-all md:h-16 md:w-16 ${currentImgIndex === i ? 'border-[#d94e5a] ring-1 ring-[#d94e5a]' : 'border-black/10 opacity-70 hover:opacity-100'}`}>
-                                            <Image src={slide.image} alt={`thumb-${i}`} fill className="object-cover" />
+                                            <Image src={slide.thumb} alt={`thumb-${i}`} fill sizes="64px" className="object-cover" />
                                         </button>
                                     ))}
                                 </div>
@@ -211,9 +216,10 @@ function GalleryCard({
         >
             <div className="relative aspect-[4/3] mb-8 overflow-hidden rounded-3xl">
                 <Image
-                    src={item.slides[0].image}
+                    src={item.slides[0].thumb}
                     alt={item.title}
                     fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
@@ -222,10 +228,10 @@ function GalleryCard({
                 {item.slides.length > 1 && (
                     <div className="absolute inset-x-0 bottom-0 z-20 px-5 pb-5 pt-10 opacity-0 translate-y-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
                         <div className="rounded-2xl bg-black/70 backdrop-blur-md px-4 py-3 text-white shadow-2xl border border-white/10">
-                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/50 mb-2">
+                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 mb-2">
                                 {item.category}
                             </p>
-                            <p className="text-sm leading-relaxed font-medium">
+                            <p className="text-sm leading-relaxed font-medium text-gray-200">
                                 {item.slides[0].description}
                             </p>
                         </div>
@@ -266,5 +272,207 @@ function GalleryCard({
                 </button>
             </div>
         </article>
+    );
+}
+
+const RESIZE_MS = 450;
+
+/** Tamaño con el que cabe la imagen en pantalla (sin agrandarla más de su tamaño real). */
+function fitSize(natural: { w: number; h: number }) {
+    const mobile = window.innerWidth < 768;
+    const maxW = mobile ? window.innerWidth * 0.95 : Math.min(window.innerWidth * 0.62, 1100);
+    const maxH = mobile ? window.innerHeight * 0.55 : window.innerHeight * 0.9;
+    const scale = Math.min(maxW / natural.w, maxH / natural.h, 1);
+    return {
+        w: Math.max(Math.round(natural.w * scale), mobile ? 240 : 320),
+        h: Math.max(Math.round(natural.h * scale), mobile ? 200 : 280),
+    };
+}
+
+function ModalCarousel({
+    slides,
+    title,
+    index,
+    onIndexChange,
+    onClose,
+}: {
+    slides: GallerySlide[];
+    title: string;
+    index: number;
+    onIndexChange: (index: number) => void;
+    onClose: () => void;
+}) {
+    const many = slides.length > 1;
+    const slide = slides[Math.min(index, slides.length - 1)];
+    const touchStartX = React.useRef<number | null>(null);
+
+    const naturalSizes = React.useRef(new Map<string, { w: number; h: number }>());
+    const shownRef = React.useRef<string | null>(null);
+    const [shown, setShown] = useState<string | null>(null); // imagen visible
+    const [leaving, setLeaving] = useState<string | null>(null); // imagen que se desvanece
+    const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+    const [animate, setAnimate] = useState(false); // la primera vez no se anima
+
+    const go = useCallback(
+        (next: number) => {
+            if (next >= 0 && next < slides.length) onIndexChange(next);
+        },
+        [slides.length, onIndexChange],
+    );
+
+    const loadNatural = useCallback((src: string) => {
+        const cached = naturalSizes.current.get(src);
+        if (cached) return Promise.resolve(cached);
+        return new Promise<{ w: number; h: number }>((resolve) => {
+            const img = new window.Image();
+            img.decoding = 'async';
+            img.onload = () => {
+                const natural = { w: img.naturalWidth, h: img.naturalHeight };
+                naturalSizes.current.set(src, natural);
+                resolve(natural);
+            };
+            img.onerror = () => resolve({ w: 800, h: 600 });
+            img.src = src;
+        });
+    }, []);
+
+    // Al cambiar de imagen: se carga, y entonces el recuadro se transforma al nuevo
+    // tamaño mientras la imagen anterior se desvanece y la nueva aparece.
+    useEffect(() => {
+        let cancelled = false;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        loadNatural(slide.image).then((natural) => {
+            if (cancelled) return;
+            const previous = shownRef.current;
+            shownRef.current = slide.image;
+            if (previous && previous !== slide.image) {
+                setAnimate(true);
+                setLeaving(previous);
+                timer = setTimeout(() => setLeaving(null), RESIZE_MS);
+            }
+            setShown(slide.image);
+            setSize(fitSize(natural));
+        });
+        return () => {
+            cancelled = true;
+            if (timer) clearTimeout(timer);
+        };
+    }, [slide.image, loadNatural]);
+
+    // Si se redimensiona la ventana, se recalcula sin animar
+    useEffect(() => {
+        const onResize = () => {
+            const current = shownRef.current && naturalSizes.current.get(shownRef.current);
+            if (current) {
+                setAnimate(false);
+                setSize(fitSize(current));
+            }
+        };
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
+    }, []);
+
+    // Precarga SOLO la siguiente, cuando la actual ya se mostró (no compite por la red)
+    useEffect(() => {
+        if (!size || !slides[index + 1]) return;
+        void loadNatural(slides[index + 1].image);
+    }, [size, index, slides, loadNatural]);
+
+    // Teclado: flechas para navegar, Escape para cerrar
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'ArrowLeft') go(index - 1);
+            else if (e.key === 'ArrowRight') go(index + 1);
+            else if (e.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [go, index, onClose]);
+
+    return (
+        <div
+            className="relative shrink-0 overflow-hidden bg-[#111]"
+            style={{
+                width: size?.w ?? 320,
+                height: size?.h ?? 240,
+                transition: animate
+                    ? `width ${RESIZE_MS}ms cubic-bezier(0.4, 0, 0.2, 1), height ${RESIZE_MS}ms cubic-bezier(0.4, 0, 0.2, 1)`
+                    : undefined,
+            }}
+            onTouchStart={(e) => { touchStartX.current = e.touches[0].clientX; }}
+            onTouchEnd={(e) => {
+                if (touchStartX.current === null) return;
+                const dx = e.changedTouches[0].clientX - touchStartX.current;
+                touchStartX.current = null;
+                if (Math.abs(dx) > 50) go(dx < 0 ? index + 1 : index - 1);
+            }}
+        >
+            {leaving && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    key={`out-${leaving}`}
+                    src={leaving}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full object-contain animate-out fade-out fill-mode-forwards"
+                    style={{ animationDuration: `${RESIZE_MS}ms` }}
+                />
+            )}
+            {shown && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                    key={shown}
+                    src={shown}
+                    alt={`${title} (${index + 1} de ${slides.length})`}
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-contain animate-in fade-in"
+                    style={{ animationDuration: `${RESIZE_MS}ms` }}
+                />
+            )}
+            {!size && (
+                <div className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                    <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/20 border-t-white" />
+                </div>
+            )}
+
+            {many && (
+                <>
+                    <button
+                        type="button"
+                        onClick={() => go(index - 1)}
+                        disabled={index === 0}
+                        aria-label="Imagen anterior"
+                        className="absolute left-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-lg transition hover:bg-white disabled:opacity-30"
+                    >
+                        <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => go(index + 1)}
+                        disabled={index === slides.length - 1}
+                        aria-label="Imagen siguiente"
+                        className="absolute right-3 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-black shadow-lg transition hover:bg-white disabled:opacity-30"
+                    >
+                        <ChevronRight className="h-5 w-5" />
+                    </button>
+
+                    <div className="absolute inset-x-0 bottom-3 z-10 flex justify-center gap-1.5">
+                        {slides.map((_, i) => (
+                            <button
+                                key={i}
+                                type="button"
+                                onClick={() => go(i)}
+                                aria-label={`Ir a la imagen ${i + 1}`}
+                                className={`h-2 rounded-full transition-all ${i === index ? 'w-6 bg-[#d94e5a]' : 'w-2 bg-white/60 hover:bg-white'}`}
+                            />
+                        ))}
+                    </div>
+
+                    <span className="absolute left-3 top-3 z-10 rounded-full bg-black/60 px-2.5 py-1 text-[10px] font-bold tracking-widest text-white">
+                        {index + 1} / {slides.length}
+                    </span>
+                </>
+            )}
+        </div>
     );
 }

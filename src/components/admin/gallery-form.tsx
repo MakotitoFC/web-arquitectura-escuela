@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
+import { toast } from "sonner";
 import type { GalleryCategory } from "@/lib/types";
 import { createGallery, updateGallery, type GalleryActionState } from "@/lib/actions/galleries";
 import { SubmitProgress } from "@/components/admin/submit-progress";
@@ -8,26 +9,32 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { CategorySelect } from "@/components/admin/category-select";
-import { ImageUploadField } from "@/components/admin/image-upload-field";
+import { MultiImageUpload, type ExistingImage } from "@/components/admin/multi-image-upload";
 
 type GalleryFormProps = {
   categories: string[];
+  imageRequired: boolean;
   galleryId?: string;
   defaultValues?: {
     category: GalleryCategory;
     title: string;
     short_description: string;
-    image1Url: string;
-    image2Url: string | null;
-    image3Url: string | null;
+    images: ExistingImage[];
   };
 };
 
 const initialState: GalleryActionState = null;
 
-export function GalleryForm({ categories, galleryId, defaultValues }: GalleryFormProps) {
+export function GalleryForm({ categories, imageRequired, galleryId, defaultValues }: GalleryFormProps) {
   const action = galleryId ? updateGallery.bind(null, galleryId) : createGallery;
   const [state, formAction] = useActionState(action, initialState);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (!state) return;
+    if (state.error) toast.error(state.error, { id: "save" });
+    else if (state.fieldErrors) toast.error("Revisa los campos marcados en rojo.", { id: "save" });
+  }, [state]);
 
   return (
     <form action={formAction} className="flex max-w-2xl flex-col gap-6">
@@ -60,31 +67,14 @@ export function GalleryForm({ categories, galleryId, defaultValues }: GalleryFor
         )}
       </div>
 
-      <div className="flex flex-col gap-4 rounded-lg border p-4">
-        <p className="text-sm font-medium">Imágenes</p>
-        <ImageUploadField
-          name="image1"
-          label="Imagen 1"
-          required={!defaultValues}
-          defaultImageUrl={defaultValues?.image1Url}
-        />
-        <ImageUploadField
-          name="image2"
-          label="Imagen 2"
-          removable
-          defaultImageUrl={defaultValues?.image2Url}
-        />
-        <ImageUploadField
-          name="image3"
-          label="Imagen 3"
-          removable
-          defaultImageUrl={defaultValues?.image3Url}
-        />
+      <div className="rounded-lg border p-4">
+        <MultiImageUpload required={imageRequired} existing={defaultValues?.images} onBusyChange={setBusy} />
       </div>
 
       {state?.error && <p className="text-sm text-destructive">{state.error}</p>}
 
       <SubmitProgress
+        disabled={busy}
         label={galleryId ? "Guardar cambios" : "Crear galería"}
         pendingLabel="Guardando..."
       />

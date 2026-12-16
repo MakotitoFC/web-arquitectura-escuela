@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { query } from "@/lib/db";
+import { getSettings } from "@/lib/settings";
 import { getCategoryId } from "@/lib/categories";
 import { requirePermission } from "@/lib/auth/require-admin";
 import { newsFormSchema } from "@/lib/validations/news";
@@ -29,9 +30,9 @@ function parseForm(formData: FormData) {
   });
 }
 
-async function findNewsImage(id: string): Promise<{ image_path: string } | null> {
+async function findNewsImage(id: string): Promise<{ image_path: string | null } | null> {
   try {
-    const [row] = await query<{ image_path: string }>("SELECT image_path FROM news WHERE id = $1", [id]);
+    const [row] = await query<{ image_path: string | null }>("SELECT image_path FROM news WHERE id = $1", [id]);
     return row ?? null;
   } catch {
     return null;
@@ -54,15 +55,22 @@ export async function createNews(
   }
 
   const image = extractImageFile(formData, "image");
-  if (!image) {
+  const { newsImageRequired } = await getSettings();
+  if (!image && newsImageRequired) {
     return { error: "La imagen destacada es obligatoria." };
   }
 
-  let image_path: string;
-  try {
-    image_path = await uploadImage(image, newsFolder(parsed.data.category));
-  } catch (err) {
-    return { error: err instanceof Error ? err.message : "No se pudo subir la imagen." };
+  let image_path: string | null = null;
+  if (image) {
+    try {
+      image_path = await uploadImage(
+        image,
+        newsFolder(parsed.data.category),
+        extractImageFile(formData, "image_thumb"),
+      );
+    } catch (err) {
+      return { error: err instanceof Error ? err.message : "No se pudo subir la imagen." };
+    }
   }
 
   try {
@@ -79,7 +87,7 @@ export async function createNews(
 
   revalidatePath("/admin/noticias");
   revalidatePath("/noticias");
-  redirect("/admin/noticias");
+  redirect("/admin/noticias?ok=created");
 }
 
 export async function updateNews(
@@ -104,13 +112,26 @@ export async function updateNews(
   }
 
   const newImage = extractImageFile(formData, "image");
+  const { newsImageRequired } = await getSettings();
   let image_path = existing.image_path;
   let stalePath: string | null = null;
+
+  if (!newImage && !newsImageRequired && formData.get("remove_image") === "1") {
+    stalePath = image_path;
+    image_path = null;
+  }
+  if (!newImage && !image_path && newsImageRequired) {
+    return { error: "La imagen destacada es obligatoria." };
+  }
 
   if (newImage) {
     try {
       stalePath = image_path;
-      image_path = await uploadImage(newImage, newsFolder(parsed.data.category));
+      image_path = await uploadImage(
+        newImage,
+        newsFolder(parsed.data.category),
+        extractImageFile(formData, "image_thumb"),
+      );
     } catch (err) {
       return { error: err instanceof Error ? err.message : "No se pudo subir la imagen." };
     }
@@ -133,7 +154,7 @@ export async function updateNews(
 
   revalidatePath("/admin/noticias");
   revalidatePath("/noticias");
-  redirect("/admin/noticias");
+  redirect("/admin/noticias?ok=updated");
 }
 
 export async function removeNews(id: string): Promise<{ error?: string }> {

@@ -13,7 +13,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ConfirmDeleteDialog } from "@/components/admin/confirm-delete-dialog";
 import { removeGallery } from "@/lib/actions/galleries";
-import { getPublicImageUrl } from "@/lib/storage";
+import { getThumbUrl } from "@/lib/storage";
 import type { Gallery } from "@/lib/types";
 
 export function GalleryTable({ items }: { items: Gallery[] }) {
@@ -43,7 +43,8 @@ export function GalleryTable({ items }: { items: Gallery[] }) {
               <TableCell>
                 <div className="relative h-12 w-12 overflow-hidden rounded-md border">
                   <Image
-                    src={getPublicImageUrl(item.image1_path)}
+                    src={getThumbUrl(item.image_paths[0] ?? null)}
+                    sizes="48px"
                     alt={item.title}
                     fill
                     className="object-cover"
